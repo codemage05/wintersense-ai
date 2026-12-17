@@ -1,0 +1,68 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: WinterSense AI backend for controlled demonstrations
+Parameters:
+  AllowedOrigin:
+    Type: String
+    Default: http://127.0.0.1:8787
+    AllowedPattern: '^https?://[a-zA-Z0-9.-]+(:[0-9]+)?$'
+Resources:
+  Gateway:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      StageName: '$default'
+      DefinitionBody:
+        openapi: '3.0.1'
+        info: {title: WinterSense, version: '1'}
+        paths: {}
+      CorsConfiguration:
+        AllowOrigins: [!Ref AllowedOrigin]
+        AllowMethods: [GET, POST, OPTIONS]
+        AllowHeaders: [Content-Type]
+      DefaultRouteSettings:
+        ThrottlingRateLimit: 1
+        ThrottlingBurstLimit: 3
+  Cache:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: WinterSenseForecast
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - {AttributeName: city, AttributeType: S}
+      KeySchema:
+        - {AttributeName: city, KeyType: HASH}
+      TimeToLiveSpecification: {AttributeName: expires, Enabled: true}
+  Logs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/wintersense-planner
+      RetentionInDays: 3
+  Planner:
+    Type: AWS::Serverless::Function
+    DependsOn: Logs
+    Properties:
+      FunctionName: wintersense-planner
+      Runtime: python3.12
+      Architectures: [x86_64]
+      Handler: backend.api.handler
+      CodeUri: ../.aws-sam/package/
+      Timeout: 24
+      MemorySize: 256
+      Role: !Sub 'arn:${AWS::Partition}:iam::${AWS::AccountId}:role/WinterSenseRuntime'
+      Environment:
+        Variables:
+          FORECAST_TABLE: !Ref Cache
+          EXPLANATION_PROVIDER: deterministic
+      Events:
+        Health:
+          Type: HttpApi
+          Properties: {ApiId: !Ref Gateway, Path: /health, Method: GET, PayloadFormatVersion: '2.0'}
+        Locations:
+          Type: HttpApi
+          Properties: {ApiId: !Ref Gateway, Path: /locations, Method: GET, PayloadFormatVersion: '2.0'}
+        Recommendations:
+          Type: HttpApi
+          Properties: {ApiId: !Ref Gateway, Path: /recommendations, Method: POST, PayloadFormatVersion: '2.0'}
+Outputs:
+  Endpoint:
+    Value: !Sub 'https://${Gateway}.execute-api.${AWS::Region}.${AWS::URLSuffix}'
