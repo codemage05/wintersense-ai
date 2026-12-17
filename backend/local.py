@@ -23,7 +23,12 @@ class Local(BaseHTTPRequestHandler):
         path = urlsplit(self.path).path
         if self.command == "GET" and (path == "/" or path.startswith("/assets/")):
             file = (ROOT / ("index.html" if path == "/" else path[1:])).resolve()
-            types = {".html": "text/html", ".js": "text/javascript", ".css": "text/css"}
+            types = {
+                ".html": "text/html",
+                ".js": "text/javascript",
+                ".css": "text/css",
+                ".woff2": "font/woff2",
+            }
             if file.is_relative_to(ROOT) and file.is_file() and file.suffix in types:
                 return self.reply(200, file.read_bytes(), types[file.suffix])
             return self.reply(

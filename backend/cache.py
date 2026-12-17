@@ -42,6 +42,7 @@ def cached(city, now):
             "DynamoDB Local" if os.environ.get("DYNAMODB_LOCAL") == "1" else "DynamoDB"
         )
         old = MEMORY.get(city)
+        hit_store = "Memory"
         if table:
             try:
                 row = (
@@ -51,6 +52,7 @@ def cached(city, now):
                 )
                 if row:
                     old = Forecast.model_validate_json(row["payload"]["S"])
+                    hit_store = store
             except Exception:
                 logging.warning("Forecast cache read failed")
                 table = None
@@ -59,7 +61,7 @@ def cached(city, now):
         ):
             old = None
         if old and now - old.fetched < timedelta(minutes=15):
-            return old, (store if table else "Memory") + " hit"
+            return old, hit_store + " hit"
         try:
             f = fetch(city)
         except Unavailable:

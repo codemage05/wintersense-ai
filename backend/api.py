@@ -49,12 +49,14 @@ def recommend(plan, now):
             provenance.update(cache=cache)
             now = datetime.now(UTC)
         provenance.update(
-            retrieved=f.retrieval,
+            retrieved={k: t.isoformat() for k, t in f.retrieval.items()},
             grid=f.grid,
-            as_of=now,
+            as_of=now.isoformat(),
             age_minutes=round((now - f.fetched).total_seconds() / 60, 1),
-            valid_from=min(h.start for h in f.hours),
-            valid_until=max(h.start for h in f.hours) + timedelta(hours=1),
+            valid_from=min(h.start for h in f.hours).isoformat(),
+            valid_until=(
+                max(h.start for h in f.hours) + timedelta(hours=1)
+            ).isoformat(),
         )
         decision = rank(plan, f, now)
         if "failed" in provenance["cache"]:
