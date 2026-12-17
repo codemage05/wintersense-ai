@@ -18,8 +18,12 @@ AWS milestone • infrastructure/template.yaml passed cfn-lint in us-east-1. Bui
 
 ## Current handoff
 
-53 tests passed including explicit precipitation alignment, strict date format and unavailable preferences. Clean startup verified in a separate directory using bash start.sh, Python 3.12.16 and Node 24.24.0. Recheck on Riyaz’s Node 22.24.0 laptop. Vite reports non-fatal client directive warnings in Lucide. The browser tests passed. There is no public repository, public URL, uploaded video or submission yet. The runtime account has not been accessed from Work.
+53 tests passed including explicit precipitation alignment, strict date format and unavailable preferences. Clean startup verified in a separate directory using bash start.sh, Python 3.12.16 and Node 24.24.0. The laptop build subsequently passed on Pop!_OS with all 53 original tests. Vite reports non-fatal client directive warnings in Lucide. The browser tests passed. There is no public repository, public URL, uploaded video or submission yet. The runtime account has not been accessed from Work.
 
-**Next milestone** • Run the local smoke test on Pop!_OS, confirm event check-in and review a tightly scoped cloud deployment. Before any billable action confirm credit eligibility, expiry, account plan, relevant roles and explicit approval. Bedrock verification remains pending. Keep the existing 19:12 IST reminder. Never commit credentials.
+**Laptop verified, 17 December around 18:06 IST** • Riyaz confirmed a working Hyderabad replay and supplied New Delhi screenshots. The live request used forecasts retrieved at 18:04 IST from process memory. All 43 candidate starts fit the initial limits. The 90-minute optimum scored 51.75 µg·h/m³ compared with 114.30 for 07:00 and 53.50 for the lowest starting concentration. With a 1 µg/m³ ceiling all windows failed. These are forecast comparisons. The memory hit establishes local cache use only. No provider snapshots or laptop data were added to the benchmark.
+
+**Read-only readiness check** • Added infrastructure/preflight.py and tests/test_preflight.py. All 56 tests passed in Work, including three simulated CLI tests. No live AWS access from this workspace. See docs/AWS.md for the laptop check and permission boundaries.
+
+**Next milestone** • Run the AWS review under the local hackathon profile, confirm event check-in and review a tightly scoped cloud deployment. Before any billable action confirm credit eligibility, expiry, account plan, relevant roles and explicit approval. Bedrock verification remains pending. Keep the existing 19:12 IST reminder. Never commit credentials.
 
 **Schedule in IST** • Dec 17 evening verify the laptop and review IAM. Dec 18 test the approved AWS route and decide on Nova based on actual access. Dec 19 verify cache and failure paths, rehearse and freeze features. Dec 20 morning regress and record, afternoon review links and submit before 20:00. Preserve overnight breaks.

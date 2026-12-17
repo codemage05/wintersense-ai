@@ -1,5 +1,13 @@
 # AWS review • no cloud resources deployed
 
+## Read-only account review
+
+Keep the server running. From a separate terminal in the project root run `python3 -m infrastructure.preflight`. It needs the AWS CLI and Python standard library only. It uses the existing hackathon profile in us-east-1. It prints fixed descriptions and discards raw account information. Do not send debug logs, credentials, account IDs or the raw CLI replies.
+
+The check stops if the active identity is not the expected IAM user hackathon-dev. If the login has expired, renew it using `aws login --profile hackathon --region us-east-1` and run again. An access denial means the resource state is unknown. An absent resource is expected for a new stack. If a named resource exists, verify ownership before reusing it. The proposed provisioning role is WinterSenseProvisioner. The template expects the separate WinterSenseRuntime role.
+
+The final lines use the [IAM simulator](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_testing-policies.html) for two candidate permissions against an example stack ARN and the proposed provisioning role. CreateChangeSet would let the deployer prepare a proposed stack change. PassRole would let the deployer designate that role for CloudFormation. No real change set or role is created or passed. Simulated results can differ from real authorisation. An unavailable simulation does not imply the underlying actions are denied. Do not add permissions solely to run this review. This check cannot establish billing coverage, full deployment access, Bedrock verification or provider connectivity.
+
 ## What works now
 
 The same handler handles an API Gateway HTTP API v2 event and the local development server's JSON requests through one dispatcher. The packaged Python 3.12 handler returned the expected Hyderabad replay in isolation. The SAM template passed cfn-lint 1.63.0 in us-east-1. Those are local checks. API Gateway routing, CORS, CloudWatch, identity and actual Lambda execution still require cloud verification.
