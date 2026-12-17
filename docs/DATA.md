@@ -1,0 +1,7 @@
+# Forecast data and credits
+
+[Open-Meteo](https://open-meteo.com/) distributes the data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [CAMS](https://ads.atmosphere.copernicus.eu/) global atmospheric composition forecasts supply Indian pollution values. Credit also to CAMS ENSEMBLE as requested by [the air API](https://open-meteo.com/en/docs/air-quality-api). No European ensemble was used for India. [Weather](https://open-meteo.com/en/docs) uses the default forecast model selection. [Geocoding](https://open-meteo.com/en/docs/geocoding-api) is based on [GeoNames](https://www.geonames.org/). The catalogue contains the first India-filtered match for each of eight city names retrieved on 17 December 2026.
+
+The files in backend/snapshots are transformed API responses captured that day, with separate UTC receipt times and grid centres preserved. We joined UTC rows, shifted preceding-hour precipitation to interval start, renamed fields and retained nulls. They are forecasts, never actual observations. Replay freezes the decision clock near capture time. Live mode never silently falls back to them.
+
+Use the [free service](https://open-meteo.com/en/terms) for this noncommercial student demonstration only. Stay below 600 calls/minute, 5,000/hour, 10,000/day and 300,000/month. Shared IPs may be limited earlier. Each uncached request calls two endpoints. Keep attribution visible, identify transformations and review terms again before commercial use.
