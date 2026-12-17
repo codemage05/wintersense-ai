@@ -1,0 +1,15 @@
+.venv/
+.env*
+!.env.example
+*.pem
+*.key
+.aws/
+.aws-sam/
+node_modules/
+dist/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.log
+.coverage
+.DS_Store
