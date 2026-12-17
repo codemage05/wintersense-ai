@@ -1,0 +1,47 @@
+# Decision path
+
+The UI and backend run together on loopback for local testing. The proposed AWS route replaces only the transport.
+
+```mermaid
+flowchart TD
+  UI[React planner] --> L[Local HTTP server]
+  UI -. planned .-> G[API Gateway]
+  G --> F[Lambda handler]
+  L --> D[Python dispatcher]
+  F --> D
+  D --> R{Mode}
+  R -->|Replay| S[Recorded forecasts]
+  R -->|Live| C{Fresh city cache?}
+  C -->|Yes| H[Aligned UTC intervals]
+  C -->|No| O[Open-Meteo air and weather]
+  O --> V[Check units and timestamps]
+  V --> H
+  V --> W[Update memory or DynamoDB]
+  S --> H
+  H --> E[Rank windows]
+  E --> A[Abstain with reason]
+  E --> B[Best and alternatives]
+  B --> X[Select evidence]
+  X --> P[JSON response]
+  A --> P
+```
+
+Lambda fits brief, sporadic requests. The API is stateless. A city cache can serve different activities and survive Lambda cold starts with DynamoDB. We keep a 15-minute refresh policy and allow cached forecasts up to 60 minutes old only after refresh failure. DynamoDB TTL aids storage cleanup. Application timestamps enforce freshness even when deletion lags. The provider client uses parallel calls with eight-second network timeouts and no automatic retries. The UI permits explicit retry.
+
+## Time and optimisation
+
+Use [start, end) intervals. Turn each UTC timestamp into a one-hour block. PM2.5 and wind are samples at the left edge, held constant until the next hour for scoring. Precipitation is a preceding-hour total, so attach the value at the right edge. A UTC hour starts at minute 30 in India. For example, 06:00–07:30 IST intersects 05:30–06:30 for 30 minutes and 06:30–07:30 for 60. If the PM2.5 samples are 10 and 40, the synthetic example gives 10 × 0.5 + 40 × 1 = 45 µg·h/m³. Its time-weighted mean is 30 µg/m³.
+
+1. Validate the listed location, date, clock grid, duration and limits. Exclude past starts in live mode. The replay clock is the later receipt time of the pair.
+2. Enumerate all starts in 15-minute steps with room to finish. Reject a start when any overlapping hour lacks PM2.5, wind or precipitation. Missing PM10 and temperature never affect ranking.
+3. Compare each full hourly precipitation total and sampled wind against the user's limits, including partially overlapping hours. Check the optional PM2.5 ceiling per hour. These are organiser constraints.
+4. Sum PM2.5 multiplied by overlap hours. Minimise this proxy, then distance to the requested start, then time. Show up to two non-overlapping backups chosen greedily in rank order. No valid start means abstention. Rejection counts reflect the first failure only.
+5. Compare equal durations using preferred, earliest feasible and minimum starting PM2.5 baselines. A rejected preference gets a reason and no delta. Complexity is O(H + N × K + N log N) for H hourly samples, N candidate starts and K overlapping hours per session.
+
+## Reliability and explanation
+
+CAMS Global has about 45 km underlying spatial resolution and three-hour temporal resolution. Values served hourly can be interpolated. A 15-minute scheduling grid only represents organiser availability. Neither campus sensors nor quarter-hour forecasts are implied. Retrieval age is distinct from model issue age. Open-Meteo generationtime_ms measures API processing time. Model issue time stays unknown. No confidence percentage is calibrated. A full set of readings can still be wrong or elevated.
+
+The deterministic provider renders verified evidence. The optional Amazon Nova 2 Lite provider uses Converse to select one extra fact by index from an allowlist. All numerical text comes from Python. Invalid outputs or exceptions yield an explicit deterministic fallback. The model never ranks sessions or writes arbitrary user-facing claims. Selection and failure paths have mock tests only. The current planner uses no trained local model and makes no claims of live generative AI.
+
+Key limitations include correlated forecasts, a single-day IST form, eight fixed cities, no personal exposure model, no direct observation validation and no absolute pollution warning threshold. The UI shows the predicted range and whether a user ceiling is set. Consider postponing or moving indoors if options are unsuitable.

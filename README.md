@@ -1,0 +1,51 @@
+# WinterSense AI
+
+**Better winter decisions, not just air-quality numbers.**
+
+A college captain needs 90 minutes of cricket practice between 06:00 and 18:00. WinterSense checks the whole session against regional PM2.5, precipitation and wind forecasts. It ranks viable starts, compares a preferred time and explains when it cannot recommend a window.
+
+**Status on 17 December 2026** • Working local React and Python application. Eight Indian cities. Live Open-Meteo and clearly labelled forecast replay. DynamoDB Local verified. AWS deployment and real Bedrock inference remain unverified.
+
+## Run on Pop!_OS
+
+From the extracted project folder, use Python 3.12 with venv, Node 22.24 or compatible and npm. No AWS credentials are needed. The first run needs internet for dependencies.
+
+```bash
+bash start.sh
+```
+
+Open [the planner](http://127.0.0.1:8787). The script creates a virtual environment, installs pinned packages, runs tests, builds the UI and starts a loopback server. Stop with Ctrl+C. For subsequent runs without dependency or UI changes use `.venv/bin/python -m backend.local`. Replay works offline after setup. Live requests require internet. If venv reports that ensurepip is missing on Pop!_OS, install the matching python3.12-venv package.
+
+## Three checks to try
+
+1. Open the default Hyderabad replay for 18 December. The preferred 07:00 session has a predicted concentration-time proxy of 66.55 µg·h/m³. The 11:30–13:00 window scores 51.90 across the full 90 minutes. Open the evidence panel to see all three baselines.
+2. Expand Weather & air limits. Set the PM2.5 ceiling to 1 and select Find best window. The engine abstains. This deliberately restrictive setting is a test input, not health advice.
+3. Reset and switch to Live forecast. Choose a listed city and date. Repeat the request and check the cache label. A failed provider never triggers a silent switch to replay.
+
+## Development
+
+```bash
+source .venv/bin/activate
+python -m pytest -q
+ruff check backend tests evaluation infrastructure
+python -m evaluation.benchmark
+git log --oneline
+```
+
+For React hot reload, leave the Python server running and use `npm --prefix frontend run dev` in another terminal. Open the URL Vite prints. Production builds use `npm --prefix frontend run build`. The default API origin is same-origin.
+
+## How it works
+
+The activity label records organiser intent. All activities use the same environmental calculation. Only required duration, availability, preference and explicit limits affect the choice. An organiser can optionally supply a PM2.5 ceiling. No medical thresholds are built in. A comparatively lower exposure proxy cannot establish safety.
+
+- [Architecture and algorithm](docs/ARCHITECTURE.md) covers time alignment, missing data, assumptions, tie breaks and limitations.
+- [API](docs/API.md) defines the HTTP contract. [Data](docs/DATA.md) records provenance, attribution and terms.
+- [Evaluation](evaluation/README.md) documents 96 scenarios and the actual independent checks.
+- [AWS review](docs/AWS.md) describes local DynamoDB, SAM configuration, runtime permissions, cost assumptions and cleanup.
+- [Project state](docs/PROJECT_STATE.md) and [demo checklist](docs/DEMO.md) support handoff.
+
+## Credits and disclosure
+
+Dudekula Riyaz is the solo participant. OpenAI ChatGPT Work / Codex assisted with architecture, source code, UI, testing, research and documentation. Initial commits use the workspace Codex identity. Preserve that history and disclose assistance in the submission.
+
+Data adapted from Open-Meteo, Copernicus CAMS Global and GeoNames under CC BY 4.0. CAMS ENSEMBLE credited as required by Open-Meteo. See the data notes for links. Direct dependencies include React and Vite (MIT), Lucide React (ISC and MIT), Manrope (SIL OFL), Pydantic (MIT), HTTPX (BSD), Boto3 (Apache-2.0), pytest and Ruff (MIT). Testing also used Playwright, Chromium, cfn-lint and Amazon DynamoDB Local. Third-party tools remain subject to their own licences. No licence for redistribution of original project code has been selected yet.
