@@ -19,3 +19,9 @@ All 61 recommendations met the constraints and matched the reference optimum. Al
 Positive differences mean the baseline proxy was greater. Infeasible preferences are excluded. These averages mix cities and durations and are sensitive to high forecast concentrations. The optimizer explicitly minimizes this metric. The figures do not measure real-world health outcomes or predictive accuracy.
 
 The 288 sequential local HTTP replay requests had a median of 2.570 ms and p95 of 3.847 ms. The figures exclude external APIs, the cloud network and cold starts. The raw scenarios and measurements summary are in results.json. A separate live Hyderabad smoke test wrote to Amazon DynamoDB Local 3.3.2, then read that item after restarting Python. One pair cannot establish typical cache latency.
+
+## Local Lambda ZIP comparison
+
+Run `python3 -m infrastructure.rehearse` and then `python3 -m evaluation.check_package` in a second project terminal with the virtual environment active. This exercises the packaged handler behind a local adapter for HTTP API events. All 96 scenarios are checked against the independent enumeration and compared with the stored case records, without changing them. Loopback timings exclude Lambda cold starts, API Gateway authorisation and network latency.
+
+In the 17 December 2026 run, the packaged handler matched all 96 stored cases, including 61 recommendations and 35 abstentions. A separate live request timed out, the next succeeded, and the DynamoDB Local record was reused after restarting Python. A single successful cache pair cannot establish typical performance.

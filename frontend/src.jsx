@@ -480,7 +480,12 @@ function Evidence({ r }) {
     </details>
   );
 }
-function Result({ r, run }) {
+function Result({ r, run, replay }) {
+  const canReplay =
+    r.request.mode === "live" &&
+    ["timeout", "rate_limited", "stale", "provider_error", "missing"].includes(
+      r.reason,
+    );
   const w = r.best,
     c = r.counts,
     pref = r.baselines.preferred,
@@ -513,6 +518,11 @@ function Result({ r, run }) {
                       ? "Same exposure proxy as "
                       : comp.delta.toFixed(2) + " µg·h/m³ lower than "}
                     {suffix}
+                    {comp.delta > 0 &&
+                      comp.window.proxy > 0 &&
+                      " (" +
+                        ((100 * comp.delta) / comp.window.proxy).toFixed(1) +
+                        "%)"}
                   </>
                 ) : (
                   <>Preferred time excluded · {reasons[comp.reason]}</>
@@ -545,11 +555,16 @@ function Result({ r, run }) {
       ) : (
         <section className="card empty">
           <TriangleAlert size={28} />
-          <h2>No recommendation</h2>
+          <h2>
+            {canReplay ? "Live forecast unavailable" : "No recommendation"}
+          </h2>
           <p>{r.explanation}</p>
-          <button className="link" onClick={run}>
-            Try again <RotateCcw size={15} />
-          </button>
+          <div className="retry-actions">
+            <button className="link" onClick={run}>
+              Try again <RotateCcw size={15} />
+            </button>
+            {canReplay && replay}
+          </div>
         </section>
       )}
       {r.warnings.map((s) => (
@@ -631,6 +646,8 @@ function App() {
     }
   }
   function set(next) {
+    seq.current += 1;
+    wait(false);
     setPlan(next);
     result(null);
     fail("");
@@ -644,6 +661,22 @@ function App() {
       })
       .catch(() => fail("Unable to load city list."));
   }, []);
+  const replayDate = catalog?.replay?.includes(p.date)
+    ? p.date
+    : catalog?.replay?.[0];
+  const replayAction = replayDate && p.mode === "live" && (
+    <button
+      className="link"
+      onClick={() => {
+        const next = { ...p, mode: "replay", date: replayDate };
+        set(next);
+        run(next);
+      }}
+    >
+      <History size={15} />
+      View replay for {day(replayDate)}
+    </button>
+  );
   return (
     <>
       <header>
@@ -665,6 +698,11 @@ function App() {
           <div>
             <h1>Practice planner</h1>
             <p>Compare air quality and weather across your outdoor session.</p>
+            {catalog?.execution === "Local Lambda package" && (
+              <small className="preview-label">
+                Local Lambda package · simulated API Gateway
+              </small>
+            )}
           </div>
           <div className="switch">
             {[
@@ -697,7 +735,7 @@ function App() {
             {p.mode === "replay" && (
               <div className="flag">
                 <History size={15} />
-                Replay · Forecasts captured 17 Dec 2026, not current conditions
+                Replay · Forecasts captured 17 Dec 2026
               </div>
             )}
             {error ? (
@@ -709,9 +747,10 @@ function App() {
                 >
                   Retry
                 </button>
+                {replayAction}
               </section>
             ) : r ? (
-              <Result r={r} run={() => run(p)} />
+              <Result r={r} run={() => run(p)} replay={replayAction} />
             ) : (
               <section className="card empty">
                 <CloudSun size={36} />

@@ -2,7 +2,7 @@
 
 [Event](https://www.wemakedevs.org/aws/winter) · [Rules](https://www.wemakedevs.org/aws/winter/rules)
 
-Confirm the Winter Hacks check-in in addition to tour registration. Student verification was reported complete. Preserve the genuine commit history. One solo submission through the event form. Internal deadline Sunday 20 December 2026 at 20:00 IST, four hours before the announced midnight close.
+Registration, student verification and event check-in have been confirmed by Riyaz. Preserve the genuine commit history. One solo submission through the event form. Internal deadline Sunday 20 December 2026 at 20:00 IST, four hours before the announced midnight close.
 
 ## Draft writeup
 
@@ -15,10 +15,10 @@ OpenAI ChatGPT Work / Codex assisted with planning, coding, testing, design and 
 ## Recording plan • aim for 2 minutes 50 seconds
 
 - 0:00–0:15 • Show the planner. A captain has a ground from 06:00 to 18:00 and wants 90 minutes of practice. How should they compare a whole session?
-- 0:15–0:50 • Show the labelled Hyderabad forecast replay. Select 07:00 as preferred. Read 11:30–13:00 and the alternatives. Show what the graph represents.
+- 0:15–0:50 • Show the labelled Hyderabad forecast replay. Select 07:00 as preferred. Read 11:30–13:00 and the alternatives. The predicted exposure proxy is 22.0% lower than at 07:00. Show what the graph represents.
 - 0:50–1:15 • Open the evidence panel. Compare 66.55 with 51.90 µg·h/m³. Explain overlap and the regional resolution. Avoid safety claims.
 - 1:15–1:35 • Set the PM2.5 ceiling to 1 as an intentionally strict test. Show abstention, then reset.
-- 1:35–2:15 • Show a real live request, the AWS service actually used and a repeated request that hits the cache. If still local, label DynamoDB Local explicitly. Never show credentials or account identifiers. Show the active explanation provider.
+- 1:35–2:15 • Show a real live request, the AWS service actually used and a repeated request that hits the cache. If still local, show the labelled package rehearsal on port 8789. Only call it DynamoDB Local if the evidence panel reports that store. If the provider is unavailable, use the dated replay and explain the limitation. Never show credentials or account identifiers. Show the active explanation provider.
 - 2:15–2:40 • Show evaluation results. Explain how 20 of 61 comparisons beat a start-only heuristic, with the rest tied.
 - 2:40–2:50 • Close on the decision and limitation. The captain can compare full practice windows and see when data is insufficient.
 
