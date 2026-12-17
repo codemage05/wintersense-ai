@@ -62,3 +62,25 @@ def test_outage(code, reason):
     with httpx.Client(transport=httpx.MockTransport(reply)) as client:
         with pytest.raises(Unavailable, match=reason):
             retrieve(client, "air", CITY)
+
+
+def test_precipitation_is_for_preceding_hour(monkeypatch):
+    from datetime import UTC, datetime, timedelta
+
+    from backend import forecast
+
+    t = datetime(2026, 12, 18, 0, tzinfo=UTC)
+    one = t + timedelta(hours=1)
+
+    def fake(client, source, place):
+        rows = (
+            {t: {"pm2_5": 10}, one: {"pm2_5": 20}}
+            if source == "air"
+            else {t: {"precipitation": 10}, one: {"precipitation": 0.1}}
+        )
+        return t, rows, (17, 78)
+
+    monkeypatch.setattr(forecast, "retrieve", fake)
+    f = forecast.fetch(1269843)
+    assert f.hours[0].pm25 == 10 and f.hours[0].precip == 0.1
+    assert f.hours[1].precip is None

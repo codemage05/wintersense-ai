@@ -118,3 +118,12 @@ def test_bedrock_selection():
 
     d = Decision.model_validate(post()[1])
     assert "66.55" in explain.BedrockExplanationProvider(Mock()).explain(d)
+
+
+def test_outside_preference_explained():
+    pref = post(preferred="17:00")[1]["baselines"]["preferred"]
+    assert pref["reason"] == "outside_hours" and pref["window"] is None
+
+
+def test_bad_date_format():
+    assert post(date="2026-12-18T00:00:00")[0] == 422

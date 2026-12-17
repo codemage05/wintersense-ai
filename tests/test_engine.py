@@ -17,7 +17,9 @@ BASE = dict(
 
 
 def plan(**kw):
-    return Plan(**(BASE | kw))
+    import json
+
+    return Plan.model_validate_json(json.dumps(BASE | kw))
 
 
 def data(pm=(10, 40, 20, 25)):

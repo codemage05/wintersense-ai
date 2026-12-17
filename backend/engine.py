@@ -15,7 +15,7 @@ Clock = Annotated[str, Field(pattern=r"^([01]\d|2[0-3]):(00|15|30|45)$")]
 class Plan(BaseModel):
     model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
     location_id: int = Field(strict=True)
-    date: Day
+    date: Day = Field(strict=True)
     earliest: Clock
     latest: Clock
     preferred: Clock | None = None
