@@ -1,5 +1,6 @@
 """Opt-in, loopback-only WinterSense client for the signed AWS demo stage."""
 
+import json
 import re
 from http.server import ThreadingHTTPServer
 
@@ -11,6 +12,7 @@ from botocore.exceptions import BotoCoreError, ClientError
 
 from backend.local import ROOT, Local
 
+from . import deploy
 from .preflight import PROFILE, REGION
 
 ADDRESS = ("127.0.0.1", 8788)
@@ -37,6 +39,13 @@ def discover(session):
         != f"arn:aws:lambda:{REGION}:{account}:function:wintersense-planner"
     ):
         raise ValueError("Unexpected function")
+    anchor = deploy.ROOT / "wintersense-iam/target.json"
+    if not anchor.is_file() or json.loads(anchor.read_text()) != {
+        "user": deploy.fingerprint(caller),
+        "api": outputs["ApiId"],
+    }:
+        raise ValueError("API or developer mismatch")
+    deploy.check_plan(session.client("freetier").get_account_plan_state(), account)
     return outputs["ApiId"]
 
 

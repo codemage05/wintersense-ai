@@ -150,16 +150,19 @@ def test_signed_planner_loopback(monkeypatch):
             thread.join()
 
 
-def test_discovery(monkeypatch):
+def test_discovery(monkeypatch, tmp_path):
     from types import SimpleNamespace
 
+    from infrastructure import deploy
     from infrastructure.cloud import discover
 
     account = "123456789012"
     responses = {
         "sts": SimpleNamespace(
             get_caller_identity=lambda: dict(
-                Account=account, Arn=f"arn:aws:iam::{account}:user/hackathon-dev"
+                Account=account,
+                UserId="DEV",
+                Arn=f"arn:aws:iam::{account}:user/hackathon-dev",
             )
         ),
         "cloudformation": SimpleNamespace(
@@ -179,8 +182,25 @@ def test_discovery(monkeypatch):
             }
         ),
     }
+    monkeypatch.setattr(deploy, "ROOT", tmp_path)
+    responses["freetier"] = SimpleNamespace(
+        get_account_plan_state=lambda: dict(
+            accountId=account, accountPlanType="FREE", accountPlanStatus="ACTIVE"
+        )
+    )
+    calls = []
+    monkeypatch.setattr(
+        deploy, "check_plan", lambda p, a: calls.append((p["accountPlanType"], a))
+    )
+    anchor = tmp_path / "wintersense-iam" / "target.json"
+    anchor.parent.mkdir()
     session = SimpleNamespace(client=responses.get)
+    with pytest.raises(ValueError, match="mismatch"):
+        discover(session)
+    target = deploy.fingerprint(responses["sts"].get_caller_identity())
+    anchor.write_text(json.dumps(dict(user=target, api="0123456789")))
     assert discover(session) == "0123456789"
+    assert calls == [("FREE", account)]
     monkeypatch.setattr(
         responses["sts"],
         "get_caller_identity",

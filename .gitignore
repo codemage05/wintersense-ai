@@ -16,3 +16,4 @@ __pycache__/
 
 # Local CloudShell handoff bound to this developer
 /wintersense-stack.py
+/wintersense-iam/

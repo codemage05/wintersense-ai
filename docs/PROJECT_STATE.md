@@ -1,4 +1,4 @@
-# WinterSense AI • 17 December 2026
+# WinterSense AI • 18 December 2026
 
 New local Git project in ChatGPT Work. Confirmed the Winter Hacks rules and inspected real Hyderabad data from all three Open-Meteo services. Riyaz has confirmed event check-in. Target submission on 20 December by 20:00 IST.
 
@@ -16,7 +16,7 @@ Evaluation milestone • 96 replay scenarios matched independent quarter-hour en
 
 AWS milestone • infrastructure/template.yaml passed cfn-lint in us-east-1. Built the Linux Lambda package locally and verified the replay response in isolation. See docs/AWS.md for estimates, role boundaries and cleanup. No upload, provisioned resources or permission changes.
 
-## Current handoff
+## Prior milestones
 
 53 tests passed including explicit precipitation alignment, strict date format and unavailable preferences. Clean startup verified in a separate directory using bash start.sh, Python 3.12.16 and Node 24.24.0. The laptop build subsequently passed on Pop!_OS with all 53 original tests. Vite reports non-fatal client directive warnings in Lucide. The browser tests passed. There is no public repository, public URL, uploaded video or submission yet. The runtime account has not been accessed from Work.
 
@@ -38,6 +38,14 @@ AWS milestone • infrastructure/template.yaml passed cfn-lint in us-east-1. Bui
 
 **CloudShell handoff** • infrastructure/stage.py checks the existing package and creates a local, ignored script with the reviewed template and a developer fingerprint. infrastructure/admin.py checks account, identity, active Free plan and template before an explicit create command. No change to the reviewed template or IAM grant. Tests in tests/test_stage.py include the generated script, blocked writes, sanitised failures and rollback handling. All 102 tests passed locally with AWS responses simulated. ZIP check, Ruff and cfn-lint passed. See docs/AWS.md for the deployment and teardown instructions.
 
-**Next milestone** • Use sections 3–5 of docs/AWS.md for the administrative stack and laptop release. Record actual CREATE_COMPLETE, the Lambda hash check and all signed responses, including a live DynamoDB hit. The cloud inventory remains unconfirmed since the earlier read-only check. No repeat approval is needed within the agreed scope.
+## Current handoff • 18 December IST
+
+**Cloud status** • Riyaz reported that CloudShell environment creation and Bedrock inference are blocked by account verification. The existing Pop!_OS CLI profile hackathon is authenticated as hackathon-dev. Do not repeat authentication setup. No evidence of a resource creation attempt in this account. Last observed AWS inventory was empty for the project. Never describe a simulated check as deployment evidence.
+
+**Local deployment change** • The historical CloudShell section above is superseded. Generate the new ignored launcher using infrastructure/stage.py. Infrastructure code now lives in infrastructure/deploy.py and infrastructure/policies.py. One customer-managed user policy goes from a tightly scoped tagged API create grant to an API ID-specific stack policy and finally signed demo access. The administrator creates the restricted Lambda runtime role manually. The revised infrastructure/template.yaml creates nine resources without creating IAM policies or roles. The HTTP API, runtime role and user policy need separate cleanup. See docs/AWS.md for the exact permissions, console instructions, local commands, cost estimate and deletion order. No new cloud service is needed for explanations.
+
+**Checks** • Deployment tests exercise the regenerated launcher against mocked CLI calls, including verification failure, denial, an expired plan, mismatched identity, nonempty gateway, role mismatch and stack rollback. The release and signed client check the saved API, identity and Free plan. No live IAM policy test has run. User approval covered restricted AWS access and eligible usage. The revised design requires temporary PassRole for just WinterSenseRuntime to Lambda and is presented for explicit administrator review before application. No administrator rights or IAM editing for the developer.
+
+**Next** • Keep developing on the laptop while verification is pending. If provisioning is available, follow the staged instructions in docs/AWS.md and capture actual stack status, code digest verification and signed cache results. Remove deployment grants after release. If creation is blocked, preserve the local evidence, do not claim cloud deployment and check the event requirements before final recording.
 
 **Schedule in IST** • Dec 17 evening verify the laptop and review IAM. Dec 18 test the approved AWS route and decide on Nova based on actual access. Dec 19 verify cache and failure paths, rehearse and freeze features. Dec 20 morning regress and record, afternoon review links and submit before 20:00. Preserve overnight breaks.

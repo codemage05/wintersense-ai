@@ -1,102 +1,154 @@
-# AWS demo setup and review
+# WinterSense AI · local terminal deployment
 
-**Current status** • Laptop identity, template validation and local ZIP confirmed on 17 December 2026. The Free Tier credit covers the core service categories. Stack creation and live AWS checks are pending. This plan replaces the earlier SAM deployment proposal. No SAM CLI, deployment bucket, developer PassRole or developer CloudFormation write permissions are needed.
+**18 December 2026, IST** · Keep the planner working while AWS reviews the account. CloudShell and Bedrock are blocked. Whether API Gateway, CloudFormation or Lambda will accept writes is unknown. No cloud resources were created by this update. The examples assume the existing Pop!_OS project, AWS CLI 2.44.2, profile `hackathon`, IAM user `hackathon-dev` and region `us-east-1`.
 
-## 1. Prepare locally now
+## 1. Run the app now, independently of AWS
 
-In the repository root run `bash infrastructure/prepare.sh`. This installs AWS CRT 0.38.0 for the laptop's pinned botocore login support, runs tests, builds Linux x86_64 dependencies in a temporary directory and verifies a replay through the packaged handler. It replaces the generated .aws-sam/planner.zip only on success. It uses PyPI and makes no AWS service calls. The ordinary local UI on port 8787 remains unchanged.
-
-Optional read-only account review with `python3 -m infrastructure.preflight` uses the AWS CLI profile hackathon, confirms hackathon-dev, checks the proposed resource names and simulates one code update permission. Never share credentials, account identifiers or login cache files. A simulation can be inconclusive. Absent resources are expected before creation. Existing resources require ownership review before any change.
-
-## 2. Billing review and the approved scope
-
-Review current credit coverage and service availability privately before considering deployment.
-
-Use only independently verified coverage. Do not enable deployment without separate review.
-
-Any expenditure or change to permissions requires prior review. No cloud actions are part of the local demo.
-
-These read-only checks are optional if console evidence and the local build are current.
+Use a new VS Code terminal. This reuses the existing frontend packages, virtual environment and Lambda ZIP. It can run alongside the standard server on port 8787.
 
 ```bash
-python3 -m infrastructure.credits
-.venv/bin/python -m infrastructure.release
+cd ~/Desktop/wintersense-ai
+source .venv/bin/activate
+unset VITE_API_BASE
+npm --prefix frontend run build && python3 -m infrastructure.rehearse
 ```
 
-The first command calls only STS GetCallerIdentity, Free Tier GetAccountPlanState and Billing GetCredits for the active account using the named CLI profile. It reports selected service names, plan status and amounts. It does not expose account numbers, credit identifiers or descriptions. The second command is offline and verifies the local ZIP structure, entry point and tracked backend source contents. It does not authenticate the origin of third-party wheels.
+Open [the local rehearsal](http://127.0.0.1:8789). The server runs the Linux package's actual `index.handler` with simulated API Gateway HTTP v2 events. Replay works offline. Live forecast needs Open-Meteo. A failed forecast offers a dated replay with the current city, duration and limits. The choice is explicit. The process uses deterministic explanations and memory caching by default. It removes AWS environment credentials and disables shared config and metadata lookup. It does not test cloud authorisation, network access from Lambda or production latency.
 
-If the billing read fails, use [Billing and Cost Management](https://console.aws.amazon.com/costmanagement/) → Credits → each relevant credit and check Status, Estimated amount remaining, Duration, Applicable products and any restrictions. Use an existing authorised billing session. Do not add billing access to hackathon-dev just for this check. Check the account plan, current bill and credit sharing. Never share codes, account IDs or credentials. A missing product match, missing end date or an older grant absent from this period needs manual review. An enabled status does not establish sufficient balance or eligibility. Verify coverage through teardown for Lambda, API Gateway, DynamoDB, CloudWatch including logs, and any chargeable data transfer. Review Bedrock separately before any inference.
+**Dependencies.** Linux x86_64, Python 3.12, the dependencies in requirements-dev.txt and infrastructure/cloud-requirements.txt (including Boto3, botocore, HTTPX, Pydantic, tzdata and AWS CRT 0.38.0 for the laptop login), a Node.js version compatible with the locked Vite build and npm. Tested with Node 24. The AWS path additionally uses the existing CLI v2 session. No CloudShell, Docker, SAM, Java or Bedrock required for ordinary rehearsal or release. Java is optional for the separate DynamoDB Local exercise.
 
-The [promotion terms](https://aws.amazon.com/awscredits/) exclude applicable transaction taxes. Free account plan limits and paid plan billing are different. A paid account balance is not a hard cap. If any amount may fall on a payment method, stay local until explicit spending approval or verified coverage. This includes the Bedrock retry. Do not upgrade the account.
+Only if dependencies are missing, use `python3 -m pip install -r requirements-dev.txt` and `npm --prefix frontend ci --no-audit --no-fund`. If the existing ZIP is missing, corrupt or stale, run `bash infrastructure/prepare.sh` from the project root. Only use packages built from trusted sources. The ZIP check compares the application sources and entry point, not the origin of third-party wheels.
 
-### Resource scope
+## 2. Review before any AWS write
 
-The original preflight found the target role, stack, table, log group and Lambda absent. Both proposed deployment permission simulations were inconclusive. Under the new plan the user does not need either simulated permission. The operator creates and removes the dedicated stack through an authorised administrative session. Do not grant AdministratorAccess to hackathon-dev.
+The former generated script assumed an administrator in CloudShell. It used the default CLI credentials and rejected the developer identity. Its template created an IAM role and a managed policy attached to that developer. Running it as the developer would have required IAM administration. Discard those instructions. Regenerate the local launcher in section 3. The new stack contains **no IAM role or user policy resources**.
 
-The sole infrastructure definition is infrastructure/template.yaml. Review its entire contents before approval. It creates the following in us-east-1.
+The terminal uses the existing identity throughout. One authorised IAM administrator must grant access in the [IAM console](https://console.aws.amazon.com/iam/home). The developer cannot self-grant. Do not create root keys, attach AdministratorAccess, disable verification, modify existing unrelated policies, or upgrade the account. The local script never submits an IAM mutation. Its only IAM call is GetRole. Passing the one role to Lambda is a permission check. CloudFormation uses the caller's temporary session and the supplied list of seven allowed resource types.
 
-| Resource | Effect |
+### Resource inventory
+
+| Ownership | Name and function |
 |---|---|
-| WinterSenseForecast | DynamoDB on demand. Eight city keys, TTL on expires. Lambda enforces age separately. No schedules stored. |
-| /aws/lambda/wintersense-planner | CloudWatch Logs with three-day retention. |
-| WinterSenseRuntime | Only Lambda may assume it. Grants dynamodb:GetItem and PutItem on that table, logs:CreateLogStream and PutLogEvents on its own log streams. No Bedrock grant. |
-| wintersense-planner | Lambda Python 3.12, x86_64, 256 MB, 24 second timeout, deterministic mode. Inline placeholder returns 503 until code is uploaded. |
-| wintersense-signed | HTTP API, demo stage, three AWS_IAM routes, integration and API-specific Lambda invoke permission. Target throttle 1 request/second with burst 4. |
-| DeveloperAccess | New managed policy attached to the existing hackathon-dev user. Adds lambda:GetFunctionConfiguration and lambda:UpdateFunctionCode on this function, cloudformation:DescribeStacks on this stack and execute-api:Invoke on only its three routes. No existing policy is replaced. |
+| Administrator | One customer-managed policy `WinterSenseTerminal` attached only to hackathon-dev. Its default version changes between the creation, deployment and demo phases. |
+| Administrator | `WinterSenseRuntime` at path /, trusted only by lambda.amazonaws.com. One inline policy `WinterSenseCacheAndLogs`. |
+| Laptop | One HTTP API `wintersense-signed`, tagged Project=WinterSense. Created empty so AWS can supply the exact ID for permissions. This API is outside the stack. API Gateway may automatically create its shared service-linked role AWSServiceRoleForAPIGateway on first use. |
+| Stack wintersense | On-demand DynamoDB table WinterSenseForecast with partition key city and expires TTL. The app stores forecast records by city. |
+| Stack wintersense | CloudWatch log group /aws/lambda/wintersense-planner with three-day retention. |
+| Stack wintersense | Python 3.12 x86_64 Lambda wintersense-planner, 256 MB, 24 seconds, index.handler. A placeholder returns 503 before code upload. |
+| Stack wintersense | One HTTP v2 proxy integration, one API-specific Lambda invoke permission, three AWS_IAM routes and demo stage. GET /health, GET /locations and POST /recommendations. Target rate 1 request/second, burst 4. |
 
-The API hostname is internet-reachable. All routes require valid SigV4 credentials and IAM authorisation. This is neither an anonymous website nor a private VPC endpoint. A developer allowed to change function code can run code with the runtime role's permissions. Keep that role narrow. Existing account policies still apply. Throttling is best effort. The local signer is intended only for a trusted single-user laptop. Never expose or tunnel its port.
+Nine stack resources in all. No S3 bucket, EC2, NAT gateway, public frontend hosting or model invocation. The API hostname is internet-reachable. Requests require signed AWS credentials and route authorisation. Keep the loopback signing server private.
 
-**Cost illustration** • For 1,000 small requests, 256 MB at one second billed on average, 3,000 strongly consistent read units, 120 write units, 2 MB logs and no Nova calls, the main request, compute and log charges total about USD 0.007 before free tier or credits. At 24 seconds each, Lambda compute alone would be about $0.10. This excludes data transfer, storage, taxes, retries and extra traffic. Alerts and throttles do not cap charges. This estimate assumes $0.0000166667 per GB-second, $0.20 per million Lambda invocations, $1 per million small HTTP calls, $0.125 and $0.625 per million DynamoDB read and write units respectively and $0.50 per GB of log ingestion. No continuously running compute or NAT gateway.
+### Exact permissions
 
-[HTTP API prices](https://aws.amazon.com/api-gateway/pricing/) · [Lambda prices](https://aws.amazon.com/lambda/pricing/) · [DynamoDB prices](https://aws.amazon.com/dynamodb/pricing/) · [CloudWatch prices](https://aws.amazon.com/cloudwatch/pricing/) · [IAM for HTTP APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-access-control-iam.html)
-
-## 3. Create the stack once
-
-On the Pop!_OS laptop, from the updated project root, run the following command. This validates the existing Lambda package and uses only STS GetCallerIdentity on the hackathon profile. If the ZIP is missing or stale, run `bash infrastructure/prepare.sh` and then repeat this step. If the session expired, use `aws login --profile hackathon` on this laptop.
+Inspect both user policy versions and the demo policy **offline**, before granting anything. The preview uses ACCOUNT_ID and API_ID placeholders. The generated files in section 3 contain real local identifiers and are ignored by Git. Never attach the preview.
 
 ```bash
-.venv/bin/python -m infrastructure.stage
+python3 -m infrastructure.policies
+cat infrastructure/runtime-trust.json infrastructure/runtime-policy.json
 ```
 
-The generated wintersense-stack.py contains human-readable Python, a fingerprint of the developer account and user, and the reviewed template. It contains no credentials or raw account IDs. Inspect the file in VS Code. Keep it out of the repository.
+The following table lists the permissions requested by this design including provision, read, rollback and teardown. The rendered JSON is authoritative for ARN patterns and conditions. These are proposed grants. Effective permissions, provider-dependent reads and service availability still require a live test. Existing policies, explicit denies and account restrictions continue to apply.
 
-1. In the same account use an authorised administrative console session. Prefer an existing administrative role. Never create root keys or give AdministratorAccess to hackathon-dev.
-2. Open [CloudShell in N. Virginia](https://us-east-1.console.aws.amazon.com/cloudshell/home?region=us-east-1), select **Actions → Upload file**, and choose the generated wintersense-stack.py at the top level of the laptop project. Leave the Lambda ZIP on the laptop.
-3. Run the following inside CloudShell. Omitting `--create` runs the checks alone.
+| Phase and scope | Exact IAM actions |
+|---|---|
+| Local preparation | STS GetCallerIdentity needs no grant. ZIP checks and policy preview do not need AWS. |
+| Every cloud phase | `freetier:GetAccountPlanState` on * |
+| 01 only | `apigateway:GET` for /apis, `apigateway:POST` on /apis constrained by Request/ApiName and Project tag. This authorises creating APIs with that name and tag while attached. The script refuses duplicates. |
+| 02 stack | `cloudformation:ValidateTemplate` in us-east-1. On wintersense only, `CreateStack`, `DescribeStacks`, `DescribeStackEvents`, `DeleteStack` in the cloudformation namespace. Creation requires the supplied resource-type allowlist and no execution role. |
+| 02 runtime role | `iam:GetRole` and `iam:PassRole` only for WinterSenseRuntime. PassRole is limited to lambda.amazonaws.com. |
+| 02 Lambda release | `lambda:GetFunctionConfiguration`, `lambda:UpdateFunctionCode` on wintersense-planner. Changing code can exercise the runtime role's privileges. |
+| 02 Lambda via CloudFormation | lambda namespace · CreateFunction, GetFunction, GetPolicy, DeleteFunction, GetFunctionCodeSigningConfig, GetRuntimeManagementConfig, GetFunctionRecursionConfig, TagResource, RemovePermission and AddPermission. AddPermission requires the API Gateway principal. |
+| 02 table via CloudFormation | dynamodb namespace · CreateTable, DeleteTable, DescribeTable, TagResource, ListTagsOfResource, UpdateTimeToLive, DescribeTimeToLive, DescribeContinuousBackups, DescribeContributorInsights, DescribeKinesisStreamingDestination and GetResourcePolicy on WinterSenseForecast. |
+| 02 logs via CloudFormation | logs namespace · DescribeLogGroups and DescribeResourcePolicies in us-east-1. CreateLogGroup, DeleteLogGroup, PutRetentionPolicy, ListTagsForResource, TagResource, GetDataProtectionPolicy and DescribeIndexPolicies on the named group. |
+| 02 HTTP API | apigateway namespace · GET on the saved API and selected child paths. Via CloudFormation, POST for integration, stage and AWS_IAM routes and DELETE for children. Direct DELETE on the exact tagged API for cleanup. |
+| 02 and 03 | `execute-api:Invoke` on the exact three demo method/path ARNs. The demo version keeps only these calls, plan read and `cloudformation:DescribeStacks` for wintersense. |
+| Lambda runtime | `dynamodb:GetItem`, `dynamodb:PutItem` on the table and `logs:CreateLogStream`, `logs:PutLogEvents` on its log streams. No Bedrock access. |
+| Administrator only | IAM lifecycle operations for this policy and role. CreatePolicy, AttachUserPolicy, CreatePolicyVersion with default selected, CreateRole and PutRolePolicy. Teardown uses DetachUserPolicy, DeletePolicyVersion, DeletePolicy, DeleteRolePolicy and DeleteRole. Console navigation can use existing list/read permissions. These actions are excluded from the developer grants. |
+
+If AWS explicitly denies creation of its API Gateway service-linked role, have the existing administrator review the specific `iam:CreateServiceLinkedRole` requirement for ops.apigateway.amazonaws.com. Do not give general role creation privileges to hackathon-dev.
+
+### Billing conditions
+
+Recheck applicable services, eligible usage, taxes and expiry in the account before considering deployment. A credit is never a spending cap.
+
+Avoid unapproved charges. Stop on a paid plan, an upgrade prompt or uncertain personal liability. At 1,000 small HTTP requests, 256 MB for one second each, 3,000 read units, 120 write units and 2 MB log ingestion, the estimate is about $0.007 before credits and free allowances. It excludes storage, extra traffic, retries, transfer and any applicable taxes. No significant extra expenditure is proposed.
+
+## 3. First cloud step from VS Code
+
+Use another terminal while the rehearsal keeps running.
 
 ```bash
-python3 -I "$HOME/wintersense-stack.py" --create
+cd ~/Desktop/wintersense-ai
+source .venv/bin/activate
+python3 -m infrastructure.stage
 ```
 
-CloudShell uses the existing console session and AWS CLI. It checks the current account, compares the existing IAM user to the laptop fingerprint, checks the Free plan status, and validates the pinned template. When AWS reports a plan end time or remaining credit balance, the script also checks those values. It does not modify billing. The only write request is CloudFormation CreateStack with CAPABILITY_NAMED_IAM for the role and developer policy above. Rollback is requested on failure. The script follows the returned stack ID and will not replace an existing stack.
+This checks the local ZIP, reads STS identity once and replaces the old generated launcher. It writes review files locally under `wintersense-iam/`. No AWS resources are changed. Keep this directory private, including target.json.
 
-Wait for **Stack | CREATE_COMPLETE** before continuing. For a timeout, inspect [CloudFormation stacks in N. Virginia](https://us-east-1.console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks) and check wintersense → Events. If the stack already exists, verify it before continuing. Stop on failure, rollback or unexpected resources. Keep the plan and IAM policies unchanged while diagnosing. Share only redacted status or error text. Do not create IAM roles manually.
-
-## 4. Approved upload and cloud verification
-
-After CREATE_COMPLETE and the billing review, run this on the laptop in the project directory. No developer IAM or CloudFormation writes are needed. The first command updates only wintersense-planner if the code SHA-256 differs. It checks the identity, stack outputs, fixed runtime settings and revision, waits for a successful update and checks the deployed code hash. It uses six signed API calls to test health, locations, replay, abstention and two live requests with DynamoDB reuse. The local client starts only on success. A failed test may leave the stack and new code in place. Investigate the failure and clean up when finished. The cloud client continues using the deterministic provider.
+1. In the authorised administrative IAM console, select **Policies → Create policy → JSON**. Paste the contents of **wintersense-iam/01-start.json**. Choose **Next**, name it **WinterSenseTerminal** and create it.
+2. Under **Users → hackathon-dev → Permissions → Add permissions → Attach policies directly**, attach only **WinterSenseTerminal**. Leave existing policies alone.
+3. In the laptop terminal, run the following. The first command checks the developer fingerprint and Free plan and inspects existing APIs. The second is the first resource write. No active routes are created yet.
 
 ```bash
-.venv/bin/python -m infrastructure.release --upload-and-test && .venv/bin/python -m infrastructure.cloud
+python3 -I wintersense-stack.py && python3 -I wintersense-stack.py --create-api
 ```
 
-This upload is outside CloudFormation. After stack changes verify the code hash again. To recover from a code regression, rebuild the previously verified revision locally and use the same revision-guarded release procedure. For a failed stack, check CloudFormation Events before any retry.
+If AWS reports a verification restriction, stop the AWS portion here. Use section 1. Do not repeatedly request creation or change identities. If AWS returns AccessDenied, identify the failed operation. A generic access denial by itself cannot distinguish an IAM deny from account restrictions. Inspect API Gateway once after an ambiguous timeout. Avoid duplicate creation. If the initial grant is no longer needed, detach it.
 
-The cloud client uses the named hackathon profile, checks the active IAM identity, reads the exact stack output, signs a health request, then serves the built UI on http://127.0.0.1:8788. No credentials enter the browser. The original local planner stays on 8787. Use the standard same-origin frontend build. Do not set VITE_API_BASE for this flow.
+## 4. Only after the empty API is confirmed
 
-Open port 8788 only after the signed health check passes. Verify the labelled replay, then switch to Live forecast and repeat the same city after several seconds. In the evidence panel look for DynamoDB write followed by DynamoDB hit. If the record is already fresh, the first call can also hit. A memory-only result is insufficient evidence of cloud caching. Inspect CloudWatch invocations and verify the application returns an abstention under the restrictive ceiling. Do not record account IDs, credentials or signed HTTP headers. Real AWS routing, costs, IAM propagation, cache behaviour and performance remain unverified until these checks run.
+The launcher records the API ID and generates the deployment and demo policies. The first grant alone cannot deploy the remaining resources.
 
-## 5. Cleanup after the demonstration
-
-Stop the local signing client with Ctrl+C. The administrator should first confirm the exact stack and authorise disposal of its cache and logs. From the same administrative CloudShell session run the following only when deletion is intended.
+1. In IAM **Roles → Create role → Custom trust policy**, paste **wintersense-iam/runtime-trust.json**. Leave managed permissions empty. Name the role **WinterSenseRuntime**. Confirm its ARN ends in `role/WinterSenseRuntime`. Stop if an unrelated role already has this name.
+2. Open that role → **Add permissions → Create inline policy → JSON**. Paste **wintersense-iam/runtime-policy.json**, name it **WinterSenseCacheAndLogs** and save. Do not attach any other policy.
+3. Under **Policies → WinterSenseTerminal → Edit → JSON**, replace the whole policy with **wintersense-iam/02-deploy.json** and save as the default version. This removes API creation and confines the subsequent API writes to the returned ID. Do not attach both versions separately.
+4. From the same laptop project run the following.
 
 ```bash
-aws cloudformation describe-stacks --stack-name wintersense --region us-east-1 --query 'Stacks[0].StackStatus'
-aws cloudformation delete-stack --stack-name wintersense --region us-east-1
-aws cloudformation wait stack-delete-complete --stack-name wintersense --region us-east-1
+python3 -I wintersense-stack.py --create
 ```
 
-After teardown you can remove the generated script from CloudShell and the laptop. Confirm the generated managed policy was detached, the role, table, log group, API and function are gone, and the existing IAM user remains. Review charges. No deployment bucket was created. Keep the stack while a working live demonstration is required.
+Wait for **Stack | CREATE_COMPLETE**. The script checks the saved developer and API, verifies that the API is empty, checks the exact role ARN, validates the template, requests rollback on failure and verifies the resulting stack ID and outputs. Review the role permissions in IAM before use. The script checks the ARN only. If creation stops, open [CloudFormation in N. Virginia](https://us-east-1.console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks) → wintersense → Events. Find the first failed resource, leaving account IDs and ARNs private. Rollback does not remove the API, role or user access.
+
+## 5. Release and verify
+
+After CREATE_COMPLETE only, use the laptop with the deployment policy active.
+
+```bash
+python3 -m infrastructure.release --upload-and-test
+```
+
+This verifies the account, API fingerprint, plan and Lambda configuration, publishes the ZIP only if the code hash differs, and checks the resulting hash. Six signed calls cover health, locations, Hyderabad replay, abstention and two live requests. The second live request must show a DynamoDB hit. A forecast outage can cause a live test failure after a successful upload. Do not recreate the stack in response.
+
+After the tests pass, the administrator can replace WinterSenseTerminal with **wintersense-iam/03-demo.json** to remove the temporary deployment permissions. Then run the following.
+
+```bash
+python3 -m infrastructure.cloud
+```
+
+Use [the signed local frontend](http://127.0.0.1:8788) after the health check. The user interface remains local. Only the backend runs on AWS. Record evidence of actual live AWS responses before describing the demo as deployed.
+
+## 6. Teardown after the demo
+
+These commands delete project data. Use only when ready for teardown. Stop the signer with Ctrl+C. Verify the stack and target API in the same account. Restore the 02 deployment policy for teardown if 03 is active. Preserve the role and deployment permissions until the stack is gone. Run only the steps for resources that exist.
+
+```bash
+aws cloudformation describe-stacks --stack-name wintersense --profile hackathon --region us-east-1 --query 'Stacks[0].StackStatus'
+```
+
+After verifying ownership, delete the stack and wait for completion.
+
+```bash
+aws cloudformation delete-stack --stack-name wintersense --profile hackathon --region us-east-1 &&
+aws cloudformation wait stack-delete-complete --stack-name wintersense --profile hackathon --region us-east-1
+```
+
+After successful deletion, or if only the empty API was created, open **API Gateway → APIs → wintersense-signed**. Compare its ID with the local target.json, confirm the Project tag and delete only that API. If only the first grant remains, use the authorised administrator for this cleanup. In IAM, delete the runtime inline policy and role, detach WinterSenseTerminal, remove its non-default versions and delete that policy. Keep hackathon-dev, its pre-existing policies, unrelated APIs and shared service-linked roles. Check billing and resource lists. Remove the generated launcher and private review directory after confirming teardown.
+
+## References
+
+[CloudFormation permissions](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-iam-servicerole.html) · [CreateStack](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/create-stack.html) · [HTTP API authorisation](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-access-control-iam.html) · [Management permissions](https://docs.aws.amazon.com/service-authorization/latest/reference/list_apigatewayv2.html) · [Service-linked role](https://docs.aws.amazon.com/apigateway/latest/developerguide/using-service-linked-roles.html) · [Free plan](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html) · [Lambda pricing](https://aws.amazon.com/lambda/pricing/) · [HTTP API pricing](https://aws.amazon.com/api-gateway/pricing/) · [DynamoDB pricing](https://aws.amazon.com/dynamodb/pricing/) · [CloudWatch pricing](https://aws.amazon.com/cloudwatch/pricing/)
 
 ## Optional DynamoDB Local demonstration
 
@@ -106,12 +158,12 @@ Only needed for a local cache demo. With Java 17+ and the [official downloadable
 java -Djava.library.path=./DynamoDBLocal_lib -jar DynamoDBLocal.jar -inMemory -sharedDb -disableTelemetry -port 8000
 ```
 
-Stop the default planner with Ctrl+C. From the project root run
+Stop the rehearsal with Ctrl+C. From the project root run
 
 ```bash
 source .venv/bin/activate
 python -m infrastructure.local_cache
-DYNAMODB_LOCAL=1 FORECAST_TABLE=WinterSenseLocal python -m backend.local
+python3 -m infrastructure.rehearse --dynamodb-local
 ```
 
 The setup script pins the endpoint to loopback. The literal dummy signing values for the local simulator cannot authenticate to AWS. Select Live forecast, then open the evidence panel. Restart just the Python server with the same variables and repeat the same city within 15 minutes. Look for DynamoDB Local write followed by DynamoDB Local hit. Ctrl+C stops both processes and discards the simulated table.

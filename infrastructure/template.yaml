@@ -1,5 +1,9 @@
 AWSTemplateFormatVersion: '2010-09-09'
-Description: WinterSense controlled demo. Requires an existing hackathon-dev IAM user in us-east-1.
+Description: WinterSense signed backend in us-east-1 with an existing empty project HTTP API and fixed execution role.
+Parameters:
+  Gateway:
+    Type: String
+    AllowedPattern: '[a-z0-9]{10}'
 Resources:
   Cache:
     Type: AWS::DynamoDB::Table
@@ -16,29 +20,9 @@ Resources:
     Properties:
       LogGroupName: /aws/lambda/wintersense-planner
       RetentionInDays: 3
-  Runtime:
-    Type: AWS::IAM::Role
-    Properties:
-      RoleName: WinterSenseRuntime
-      AssumeRolePolicyDocument:
-        Version: '2012-10-17'
-        Statement:
-          - Effect: Allow
-            Principal: {Service: lambda.amazonaws.com}
-            Action: sts:AssumeRole
-      Policies:
-        - PolicyName: WinterSenseCacheAndLogs
-          PolicyDocument:
-            Version: '2012-10-17'
-            Statement:
-              - Effect: Allow
-                Action: [dynamodb:GetItem, dynamodb:PutItem]
-                Resource: !GetAtt Cache.Arn
-              - Effect: Allow
-                Action: [logs:CreateLogStream, logs:PutLogEvents]
-                Resource: !Sub 'arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:${Logs}:log-stream:*'
   Planner:
     Type: AWS::Lambda::Function
+    DependsOn: Logs
     Properties:
       FunctionName: wintersense-planner
       Runtime: python3.12
@@ -46,7 +30,7 @@ Resources:
       Handler: index.handler
       Timeout: 24
       MemorySize: 256
-      Role: !GetAtt Runtime.Arn
+      Role: !Sub 'arn:${AWS::Partition}:iam::${AWS::AccountId}:role/WinterSenseRuntime'
       Environment:
         Variables:
           FORECAST_TABLE: !Ref Cache
@@ -55,11 +39,6 @@ Resources:
         ZipFile: |
           def handler(event, context):
               return {"statusCode":503,"body":'{"error":"Planner package pending"}'}
-  Gateway:
-    Type: AWS::ApiGatewayV2::Api
-    Properties:
-      Name: wintersense-signed
-      ProtocolType: HTTP
   Integration:
     Type: AWS::ApiGatewayV2::Integration
     Properties:
@@ -106,26 +85,6 @@ Resources:
       StageName: demo
       AutoDeploy: true
       DefaultRouteSettings: {ThrottlingRateLimit: 1, ThrottlingBurstLimit: 4}
-  DeveloperAccess:
-    Type: AWS::IAM::ManagedPolicy
-    Properties:
-      Description: WinterSense demo code publisher and signed client
-      Users: [hackathon-dev]
-      PolicyDocument:
-        Version: '2012-10-17'
-        Statement:
-          - Effect: Allow
-            Action: [lambda:GetFunctionConfiguration, lambda:UpdateFunctionCode]
-            Resource: !GetAtt Planner.Arn
-          - Effect: Allow
-            Action: cloudformation:DescribeStacks
-            Resource: !Ref AWS::StackId
-          - Effect: Allow
-            Action: execute-api:Invoke
-            Resource:
-              - !Sub 'arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${Gateway}/demo/GET/health'
-              - !Sub 'arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${Gateway}/demo/GET/locations'
-              - !Sub 'arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${Gateway}/demo/POST/recommendations'
 Outputs:
   ApiId:
     Value: !Ref Gateway
