@@ -11,3 +11,5 @@ Engine milestone • backend/engine.py ranks 15-minute starts using full-window 
 API milestone • backend/api.py serves local and Lambda requests, with cache.py and explain.py. 50 tests passed. A real Open-Meteo request wrote to DynamoDB Local 3.3.2 and a restarted Python server read the same record. No AWS cloud calls or Nova inference. Next verify the React planner.
 
 UI milestone • React/Vite production build passed. Chromium verified the saved Hyderabad scenario, PM ceiling abstention, reset, help and live request. Reviewed layouts at 1360 and 390 pixels. Next cross-check schedules against an independent implementation.
+
+Evaluation milestone • 96 replay scenarios matched independent quarter-hour enumeration. 288 local HTTP requests. See evaluation/results.json. Next prepare the AWS deployment review.

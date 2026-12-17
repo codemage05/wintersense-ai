@@ -1,0 +1,2586 @@
+{
+  "measured_at": "2026-12-17T12:09:28.870953+00:00",
+  "cases_checked": 96,
+  "correct_recommendations": 61,
+  "correct_abstentions": 35,
+  "comparisons": {
+    "preferred": {
+      "pairs": 49,
+      "mean_delta": 46.912,
+      "strictly_lower": 49
+    },
+    "earliest": {
+      "pairs": 61,
+      "mean_delta": 36.813,
+      "strictly_lower": 52
+    },
+    "lowest_start": {
+      "pairs": 61,
+      "mean_delta": 0.377,
+      "strictly_lower": 20
+    }
+  },
+  "local_http": {
+    "requests": 288,
+    "p50_ms": 2.57,
+    "p95_ms": 3.847
+  },
+  "cases": [
+    {
+      "city": "Hyderabad",
+      "request": {
+        "location_id": 1269843,
+        "mode": "replay",
+        "date": "2026-12-18",
+        "duration": 90,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 30,
+        "max_precip_mm": 0.5,
+        "max_pm25": null
+      },
+      "feasible": 43,
+      "answer": {
+        "start": "2026-12-18T11:30:00+05:30",
+        "end": "2026-12-18T13:00:00+05:30",
+        "mean_pm25": 34.6,
+        "proxy": 51.9,
+        "peak_wind": 2.4,
+        "peak_precip": 0.0,
+        "start_pm25": 34.5
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 5.45,
+        "lowest_start": 0.0,
+        "preferred": 14.65
+      }
+    },
+    {
+      "city": "Hyderabad",
+      "request": {
+        "location_id": 1269843,
+        "mode": "replay",
+        "date": "2026-12-18",
+        "duration": 60,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 10,
+        "max_precip_mm": 0,
+        "max_pm25": null
+      },
+      "feasible": 45,
+      "answer": {
+        "start": "2026-12-18T11:30:00+05:30",
+        "end": "2026-12-18T12:30:00+05:30",
+        "mean_pm25": 34.5,
+        "proxy": 34.5,
+        "peak_wind": 2.4,
+        "peak_precip": 0.0,
+        "start_pm25": 34.5
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 3.2,
+        "lowest_start": 0.0,
+        "preferred": 8.6
+      }
+    },
+    {
+      "city": "Hyderabad",
+      "request": {
+        "location_id": 1269843,
+        "mode": "replay",
+        "date": "2026-12-18",
+        "duration": 120,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 20,
+        "max_precip_mm": 0.1,
+        "max_pm25": 40
+      },
+      "feasible": 27,
+      "answer": {
+        "start": "2026-12-18T11:30:00+05:30",
+        "end": "2026-12-18T13:30:00+05:30",
+        "mean_pm25": 34.65,
+        "proxy": 69.3,
+        "peak_wind": 2.4,
+        "peak_precip": 0.0,
+        "start_pm25": 34.5
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 3.0,
+        "lowest_start": 0.0,
+        "preferred": null
+      }
+    },
+    {
+      "city": "Hyderabad",
+      "request": {
+        "location_id": 1269843,
+        "mode": "replay",
+        "date": "2026-12-18",
+        "duration": 90,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 30,
+        "max_precip_mm": 0.5,
+        "max_pm25": 1
+      },
+      "feasible": 0,
+      "answer": null,
+      "reason": "pm_limit",
+      "deltas": {}
+    },
+    {
+      "city": "Hyderabad",
+      "request": {
+        "location_id": 1269843,
+        "mode": "replay",
+        "date": "2026-12-19",
+        "duration": 90,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 30,
+        "max_precip_mm": 0.5,
+        "max_pm25": null
+      },
+      "feasible": 43,
+      "answer": {
+        "start": "2026-12-19T06:00:00+05:30",
+        "end": "2026-12-19T07:30:00+05:30",
+        "mean_pm25": 39.7667,
+        "proxy": 59.65,
+        "peak_wind": 4.8,
+        "peak_precip": 0.0,
+        "start_pm25": 37.1
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 0.0,
+        "lowest_start": 0.0,
+        "preferred": 8.4
+      }
+    },
+    {
+      "city": "Hyderabad",
+      "request": {
+        "location_id": 1269843,
+        "mode": "replay",
+        "date": "2026-12-19",
+        "duration": 60,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 10,
+        "max_precip_mm": 0,
+        "max_pm25": null
+      },
+      "feasible": 45,
+      "answer": {
+        "start": "2026-12-19T06:00:00+05:30",
+        "end": "2026-12-19T07:00:00+05:30",
+        "mean_pm25": 39.1,
+        "proxy": 39.1,
+        "peak_wind": 4.8,
+        "peak_precip": 0.0,
+        "start_pm25": 37.1
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 0.0,
+        "lowest_start": 0.0,
+        "preferred": 5.2
+      }
+    },
+    {
+      "city": "Hyderabad",
+      "request": {
+        "location_id": 1269843,
+        "mode": "replay",
+        "date": "2026-12-19",
+        "duration": 120,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 20,
+        "max_precip_mm": 0.1,
+        "max_pm25": 40
+      },
+      "feasible": 0,
+      "answer": null,
+      "reason": "pm_limit",
+      "deltas": {}
+    },
+    {
+      "city": "Hyderabad",
+      "request": {
+        "location_id": 1269843,
+        "mode": "replay",
+        "date": "2026-12-19",
+        "duration": 90,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 30,
+        "max_precip_mm": 0.5,
+        "max_pm25": 1
+      },
+      "feasible": 0,
+      "answer": null,
+      "reason": "pm_limit",
+      "deltas": {}
+    },
+    {
+      "city": "Hyderabad",
+      "request": {
+        "location_id": 1269843,
+        "mode": "replay",
+        "date": "2026-12-20",
+        "duration": 90,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 30,
+        "max_precip_mm": 0.5,
+        "max_pm25": null
+      },
+      "feasible": 43,
+      "answer": {
+        "start": "2026-12-20T16:30:00+05:30",
+        "end": "2026-12-20T18:00:00+05:30",
+        "mean_pm25": 34.9667,
+        "proxy": 52.45,
+        "peak_wind": 7.4,
+        "peak_precip": 0.0,
+        "start_pm25": 34.7
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 30.2,
+        "lowest_start": 0.0,
+        "preferred": 28.7
+      }
+    },
+    {
+      "city": "Hyderabad",
+      "request": {
+        "location_id": 1269843,
+        "mode": "replay",
+        "date": "2026-12-20",
+        "duration": 60,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 10,
+        "max_precip_mm": 0,
+        "max_pm25": null
+      },
+      "feasible": 45,
+      "answer": {
+        "start": "2026-12-20T16:30:00+05:30",
+        "end": "2026-12-20T17:30:00+05:30",
+        "mean_pm25": 34.7,
+        "proxy": 34.7,
+        "peak_wind": 7.2,
+        "peak_precip": 0.0,
+        "start_pm25": 34.7
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 20.7,
+        "lowest_start": 0.0,
+        "preferred": 19.5
+      }
+    },
+    {
+      "city": "Hyderabad",
+      "request": {
+        "location_id": 1269843,
+        "mode": "replay",
+        "date": "2026-12-20",
+        "duration": 120,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 20,
+        "max_precip_mm": 0.1,
+        "max_pm25": 40
+      },
+      "feasible": 11,
+      "answer": {
+        "start": "2026-12-20T16:00:00+05:30",
+        "end": "2026-12-20T18:00:00+05:30",
+        "mean_pm25": 35.2,
+        "proxy": 70.4,
+        "peak_wind": 7.4,
+        "peak_precip": 0.0,
+        "start_pm25": 35.9
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 5.5,
+        "lowest_start": 0.2,
+        "preferred": null
+      }
+    },
+    {
+      "city": "Hyderabad",
+      "request": {
+        "location_id": 1269843,
+        "mode": "replay",
+        "date": "2026-12-20",
+        "duration": 90,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 30,
+        "max_precip_mm": 0.5,
+        "max_pm25": 1
+      },
+      "feasible": 0,
+      "answer": null,
+      "reason": "pm_limit",
+      "deltas": {}
+    },
+    {
+      "city": "New Delhi",
+      "request": {
+        "location_id": 1261481,
+        "mode": "replay",
+        "date": "2026-12-18",
+        "duration": 90,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 30,
+        "max_precip_mm": 0.5,
+        "max_pm25": null
+      },
+      "feasible": 43,
+      "answer": {
+        "start": "2026-12-18T15:00:00+05:30",
+        "end": "2026-12-18T16:30:00+05:30",
+        "mean_pm25": 34.5,
+        "proxy": 51.75,
+        "peak_wind": 10.1,
+        "peak_precip": 0.0,
+        "start_pm25": 34.9
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 56.25,
+        "lowest_start": 1.75,
+        "preferred": 62.55
+      }
+    },
+    {
+      "city": "New Delhi",
+      "request": {
+        "location_id": 1261481,
+        "mode": "replay",
+        "date": "2026-12-18",
+        "duration": 60,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 10,
+        "max_precip_mm": 0,
+        "max_pm25": null
+      },
+      "feasible": 38,
+      "answer": {
+        "start": "2026-12-18T15:30:00+05:30",
+        "end": "2026-12-18T16:30:00+05:30",
+        "mean_pm25": 34.3,
+        "proxy": 34.3,
+        "peak_wind": 9.1,
+        "peak_precip": 0.0,
+        "start_pm25": 34.3
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 37.4,
+        "lowest_start": 0.0,
+        "preferred": 41.0
+      }
+    },
+    {
+      "city": "New Delhi",
+      "request": {
+        "location_id": 1261481,
+        "mode": "replay",
+        "date": "2026-12-18",
+        "duration": 120,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 20,
+        "max_precip_mm": 0.1,
+        "max_pm25": 40
+      },
+      "feasible": 9,
+      "answer": {
+        "start": "2026-12-18T14:30:00+05:30",
+        "end": "2026-12-18T16:30:00+05:30",
+        "mean_pm25": 34.6,
+        "proxy": 69.2,
+        "peak_wind": 10.1,
+        "peak_precip": 0.0,
+        "start_pm25": 34.9
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 5.3,
+        "lowest_start": 3.5,
+        "preferred": null
+      }
+    },
+    {
+      "city": "New Delhi",
+      "request": {
+        "location_id": 1261481,
+        "mode": "replay",
+        "date": "2026-12-18",
+        "duration": 90,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 30,
+        "max_precip_mm": 0.5,
+        "max_pm25": 1
+      },
+      "feasible": 0,
+      "answer": null,
+      "reason": "pm_limit",
+      "deltas": {}
+    },
+    {
+      "city": "New Delhi",
+      "request": {
+        "location_id": 1261481,
+        "mode": "replay",
+        "date": "2026-12-19",
+        "duration": 90,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 30,
+        "max_precip_mm": 0.5,
+        "max_pm25": null
+      },
+      "feasible": 43,
+      "answer": {
+        "start": "2026-12-19T15:00:00+05:30",
+        "end": "2026-12-19T16:30:00+05:30",
+        "mean_pm25": 42.7,
+        "proxy": 64.05,
+        "peak_wind": 4.2,
+        "peak_precip": 0.0,
+        "start_pm25": 43.5
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 70.2,
+        "lowest_start": 1.7,
+        "preferred": 84.5
+      }
+    },
+    {
+      "city": "New Delhi",
+      "request": {
+        "location_id": 1261481,
+        "mode": "replay",
+        "date": "2026-12-19",
+        "duration": 60,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 10,
+        "max_precip_mm": 0,
+        "max_pm25": null
+      },
+      "feasible": 45,
+      "answer": {
+        "start": "2026-12-19T15:30:00+05:30",
+        "end": "2026-12-19T16:30:00+05:30",
+        "mean_pm25": 42.3,
+        "proxy": 42.3,
+        "peak_wind": 4.2,
+        "peak_precip": 0.0,
+        "start_pm25": 42.3
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 46.3,
+        "lowest_start": 0.0,
+        "preferred": 54.8
+      }
+    },
+    {
+      "city": "New Delhi",
+      "request": {
+        "location_id": 1261481,
+        "mode": "replay",
+        "date": "2026-12-19",
+        "duration": 120,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 20,
+        "max_precip_mm": 0.1,
+        "max_pm25": 40
+      },
+      "feasible": 0,
+      "answer": null,
+      "reason": "pm_limit",
+      "deltas": {}
+    },
+    {
+      "city": "New Delhi",
+      "request": {
+        "location_id": 1261481,
+        "mode": "replay",
+        "date": "2026-12-19",
+        "duration": 90,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 30,
+        "max_precip_mm": 0.5,
+        "max_pm25": 1
+      },
+      "feasible": 0,
+      "answer": null,
+      "reason": "pm_limit",
+      "deltas": {}
+    },
+    {
+      "city": "New Delhi",
+      "request": {
+        "location_id": 1261481,
+        "mode": "replay",
+        "date": "2026-12-20",
+        "duration": 90,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 30,
+        "max_precip_mm": 0.5,
+        "max_pm25": null
+      },
+      "feasible": 43,
+      "answer": {
+        "start": "2026-12-20T15:00:00+05:30",
+        "end": "2026-12-20T16:30:00+05:30",
+        "mean_pm25": 48.0,
+        "proxy": 72.0,
+        "peak_wind": 8.1,
+        "peak_precip": 0.0,
+        "start_pm25": 48.8
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 48.25,
+        "lowest_start": 1.45,
+        "preferred": 55.1
+      }
+    },
+    {
+      "city": "New Delhi",
+      "request": {
+        "location_id": 1261481,
+        "mode": "replay",
+        "date": "2026-12-20",
+        "duration": 60,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 10,
+        "max_precip_mm": 0,
+        "max_pm25": null
+      },
+      "feasible": 45,
+      "answer": {
+        "start": "2026-12-20T15:30:00+05:30",
+        "end": "2026-12-20T16:30:00+05:30",
+        "mean_pm25": 47.6,
+        "proxy": 47.6,
+        "peak_wind": 8.1,
+        "peak_precip": 0.0,
+        "start_pm25": 47.6
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 32.15,
+        "lowest_start": 0.0,
+        "preferred": 36.2
+      }
+    },
+    {
+      "city": "New Delhi",
+      "request": {
+        "location_id": 1261481,
+        "mode": "replay",
+        "date": "2026-12-20",
+        "duration": 120,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 20,
+        "max_precip_mm": 0.1,
+        "max_pm25": 40
+      },
+      "feasible": 0,
+      "answer": null,
+      "reason": "pm_limit",
+      "deltas": {}
+    },
+    {
+      "city": "New Delhi",
+      "request": {
+        "location_id": 1261481,
+        "mode": "replay",
+        "date": "2026-12-20",
+        "duration": 90,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 30,
+        "max_precip_mm": 0.5,
+        "max_pm25": 1
+      },
+      "feasible": 0,
+      "answer": null,
+      "reason": "pm_limit",
+      "deltas": {}
+    },
+    {
+      "city": "Kolkata",
+      "request": {
+        "location_id": 1275004,
+        "mode": "replay",
+        "date": "2026-12-18",
+        "duration": 90,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 30,
+        "max_precip_mm": 0.5,
+        "max_pm25": null
+      },
+      "feasible": 43,
+      "answer": {
+        "start": "2026-12-18T14:30:00+05:30",
+        "end": "2026-12-18T16:00:00+05:30",
+        "mean_pm25": 100.1333,
+        "proxy": 150.2,
+        "peak_wind": 4.0,
+        "peak_precip": 0.0,
+        "start_pm25": 99.9
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 172.75,
+        "lowest_start": 0.0,
+        "preferred": 166.9
+      }
+    },
+    {
+      "city": "Kolkata",
+      "request": {
+        "location_id": 1275004,
+        "mode": "replay",
+        "date": "2026-12-18",
+        "duration": 60,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 10,
+        "max_precip_mm": 0,
+        "max_pm25": null
+      },
+      "feasible": 45,
+      "answer": {
+        "start": "2026-12-18T14:30:00+05:30",
+        "end": "2026-12-18T15:30:00+05:30",
+        "mean_pm25": 99.9,
+        "proxy": 99.9,
+        "peak_wind": 3.8,
+        "peak_precip": 0.0,
+        "start_pm25": 99.9
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 114.55,
+        "lowest_start": 0.0,
+        "preferred": 112.9
+      }
+    },
+    {
+      "city": "Kolkata",
+      "request": {
+        "location_id": 1275004,
+        "mode": "replay",
+        "date": "2026-12-18",
+        "duration": 120,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 20,
+        "max_precip_mm": 0.1,
+        "max_pm25": 40
+      },
+      "feasible": 0,
+      "answer": null,
+      "reason": "pm_limit",
+      "deltas": {}
+    },
+    {
+      "city": "Kolkata",
+      "request": {
+        "location_id": 1275004,
+        "mode": "replay",
+        "date": "2026-12-18",
+        "duration": 90,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 30,
+        "max_precip_mm": 0.5,
+        "max_pm25": 1
+      },
+      "feasible": 0,
+      "answer": null,
+      "reason": "pm_limit",
+      "deltas": {}
+    },
+    {
+      "city": "Kolkata",
+      "request": {
+        "location_id": 1275004,
+        "mode": "replay",
+        "date": "2026-12-19",
+        "duration": 90,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 30,
+        "max_precip_mm": 0.5,
+        "max_pm25": null
+      },
+      "feasible": 43,
+      "answer": {
+        "start": "2026-12-19T13:30:00+05:30",
+        "end": "2026-12-19T15:00:00+05:30",
+        "mean_pm25": 64.5,
+        "proxy": 96.75,
+        "peak_wind": 9.1,
+        "peak_precip": 0.0,
+        "start_pm25": 64.5
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 206.65,
+        "lowest_start": 0.0,
+        "preferred": 229.0
+      }
+    },
+    {
+      "city": "Kolkata",
+      "request": {
+        "location_id": 1275004,
+        "mode": "replay",
+        "date": "2026-12-19",
+        "duration": 60,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 10,
+        "max_precip_mm": 0,
+        "max_pm25": null
+      },
+      "feasible": 45,
+      "answer": {
+        "start": "2026-12-19T13:30:00+05:30",
+        "end": "2026-12-19T14:30:00+05:30",
+        "mean_pm25": 64.5,
+        "proxy": 64.5,
+        "peak_wind": 8.7,
+        "peak_precip": 0.0,
+        "start_pm25": 64.5
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 134.35,
+        "lowest_start": 0.0,
+        "preferred": 150.65
+      }
+    },
+    {
+      "city": "Kolkata",
+      "request": {
+        "location_id": 1275004,
+        "mode": "replay",
+        "date": "2026-12-19",
+        "duration": 120,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 20,
+        "max_precip_mm": 0.1,
+        "max_pm25": 40
+      },
+      "feasible": 0,
+      "answer": null,
+      "reason": "pm_limit",
+      "deltas": {}
+    },
+    {
+      "city": "Kolkata",
+      "request": {
+        "location_id": 1275004,
+        "mode": "replay",
+        "date": "2026-12-19",
+        "duration": 90,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 30,
+        "max_precip_mm": 0.5,
+        "max_pm25": 1
+      },
+      "feasible": 0,
+      "answer": null,
+      "reason": "pm_limit",
+      "deltas": {}
+    },
+    {
+      "city": "Kolkata",
+      "request": {
+        "location_id": 1275004,
+        "mode": "replay",
+        "date": "2026-12-20",
+        "duration": 90,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 30,
+        "max_precip_mm": 0.5,
+        "max_pm25": null
+      },
+      "feasible": 43,
+      "answer": {
+        "start": "2026-12-20T14:30:00+05:30",
+        "end": "2026-12-20T16:00:00+05:30",
+        "mean_pm25": 56.4,
+        "proxy": 84.6,
+        "peak_wind": 7.6,
+        "peak_precip": 0.0,
+        "start_pm25": 56.3
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 204.6,
+        "lowest_start": 0.0,
+        "preferred": 187.1
+      }
+    },
+    {
+      "city": "Kolkata",
+      "request": {
+        "location_id": 1275004,
+        "mode": "replay",
+        "date": "2026-12-20",
+        "duration": 60,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 10,
+        "max_precip_mm": 0,
+        "max_pm25": null
+      },
+      "feasible": 45,
+      "answer": {
+        "start": "2026-12-20T14:30:00+05:30",
+        "end": "2026-12-20T15:30:00+05:30",
+        "mean_pm25": 56.3,
+        "proxy": 56.3,
+        "peak_wind": 7.6,
+        "peak_precip": 0.0,
+        "start_pm25": 56.3
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 137.2,
+        "lowest_start": 0.0,
+        "preferred": 127.4
+      }
+    },
+    {
+      "city": "Kolkata",
+      "request": {
+        "location_id": 1275004,
+        "mode": "replay",
+        "date": "2026-12-20",
+        "duration": 120,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 20,
+        "max_precip_mm": 0.1,
+        "max_pm25": 40
+      },
+      "feasible": 0,
+      "answer": null,
+      "reason": "pm_limit",
+      "deltas": {}
+    },
+    {
+      "city": "Kolkata",
+      "request": {
+        "location_id": 1275004,
+        "mode": "replay",
+        "date": "2026-12-20",
+        "duration": 90,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 30,
+        "max_precip_mm": 0.5,
+        "max_pm25": 1
+      },
+      "feasible": 0,
+      "answer": null,
+      "reason": "pm_limit",
+      "deltas": {}
+    },
+    {
+      "city": "Mumbai",
+      "request": {
+        "location_id": 1275339,
+        "mode": "replay",
+        "date": "2026-12-18",
+        "duration": 90,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 30,
+        "max_precip_mm": 0.5,
+        "max_pm25": null
+      },
+      "feasible": 43,
+      "answer": {
+        "start": "2026-12-18T06:00:00+05:30",
+        "end": "2026-12-18T07:30:00+05:30",
+        "mean_pm25": 29.7667,
+        "proxy": 44.65,
+        "peak_wind": 6.2,
+        "peak_precip": 0.0,
+        "start_pm25": 29.9
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 0.0,
+        "lowest_start": 1.0,
+        "preferred": 2.1
+      }
+    },
+    {
+      "city": "Mumbai",
+      "request": {
+        "location_id": 1275339,
+        "mode": "replay",
+        "date": "2026-12-18",
+        "duration": 60,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 10,
+        "max_precip_mm": 0,
+        "max_pm25": null
+      },
+      "feasible": 31,
+      "answer": {
+        "start": "2026-12-18T06:30:00+05:30",
+        "end": "2026-12-18T07:30:00+05:30",
+        "mean_pm25": 29.7,
+        "proxy": 29.7,
+        "peak_wind": 6.2,
+        "peak_precip": 0.0,
+        "start_pm25": 29.7
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 0.1,
+        "lowest_start": 0.0,
+        "preferred": 1.1
+      }
+    },
+    {
+      "city": "Mumbai",
+      "request": {
+        "location_id": 1275339,
+        "mode": "replay",
+        "date": "2026-12-18",
+        "duration": 120,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 20,
+        "max_precip_mm": 0.1,
+        "max_pm25": 40
+      },
+      "feasible": 27,
+      "answer": {
+        "start": "2026-12-18T06:00:00+05:30",
+        "end": "2026-12-18T08:00:00+05:30",
+        "mean_pm25": 30.3,
+        "proxy": 60.6,
+        "peak_wind": 7.2,
+        "peak_precip": 0.0,
+        "start_pm25": 29.9
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 0.0,
+        "lowest_start": 1.0,
+        "preferred": 3.4
+      }
+    },
+    {
+      "city": "Mumbai",
+      "request": {
+        "location_id": 1275339,
+        "mode": "replay",
+        "date": "2026-12-18",
+        "duration": 90,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 30,
+        "max_precip_mm": 0.5,
+        "max_pm25": 1
+      },
+      "feasible": 0,
+      "answer": null,
+      "reason": "pm_limit",
+      "deltas": {}
+    },
+    {
+      "city": "Mumbai",
+      "request": {
+        "location_id": 1275339,
+        "mode": "replay",
+        "date": "2026-12-19",
+        "duration": 90,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 30,
+        "max_precip_mm": 0.5,
+        "max_pm25": null
+      },
+      "feasible": 43,
+      "answer": {
+        "start": "2026-12-19T06:00:00+05:30",
+        "end": "2026-12-19T07:30:00+05:30",
+        "mean_pm25": 49.9667,
+        "proxy": 74.95,
+        "peak_wind": 3.3,
+        "peak_precip": 0.0,
+        "start_pm25": 48.1
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 0.0,
+        "lowest_start": 0.0,
+        "preferred": 6.5
+      }
+    },
+    {
+      "city": "Mumbai",
+      "request": {
+        "location_id": 1275339,
+        "mode": "replay",
+        "date": "2026-12-19",
+        "duration": 60,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 10,
+        "max_precip_mm": 0,
+        "max_pm25": null
+      },
+      "feasible": 39,
+      "answer": {
+        "start": "2026-12-19T06:00:00+05:30",
+        "end": "2026-12-19T07:00:00+05:30",
+        "mean_pm25": 49.5,
+        "proxy": 49.5,
+        "peak_wind": 3.3,
+        "peak_precip": 0.0,
+        "start_pm25": 48.1
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 0.0,
+        "lowest_start": 0.0,
+        "preferred": 3.95
+      }
+    },
+    {
+      "city": "Mumbai",
+      "request": {
+        "location_id": 1275339,
+        "mode": "replay",
+        "date": "2026-12-19",
+        "duration": 120,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 20,
+        "max_precip_mm": 0.1,
+        "max_pm25": 40
+      },
+      "feasible": 0,
+      "answer": null,
+      "reason": "pm_limit",
+      "deltas": {}
+    },
+    {
+      "city": "Mumbai",
+      "request": {
+        "location_id": 1275339,
+        "mode": "replay",
+        "date": "2026-12-19",
+        "duration": 90,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 30,
+        "max_precip_mm": 0.5,
+        "max_pm25": 1
+      },
+      "feasible": 0,
+      "answer": null,
+      "reason": "pm_limit",
+      "deltas": {}
+    },
+    {
+      "city": "Mumbai",
+      "request": {
+        "location_id": 1275339,
+        "mode": "replay",
+        "date": "2026-12-20",
+        "duration": 90,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 30,
+        "max_precip_mm": 0.5,
+        "max_pm25": null
+      },
+      "feasible": 43,
+      "answer": {
+        "start": "2026-12-20T06:00:00+05:30",
+        "end": "2026-12-20T07:30:00+05:30",
+        "mean_pm25": 53.1667,
+        "proxy": 79.75,
+        "peak_wind": 7.7,
+        "peak_precip": 0.0,
+        "start_pm25": 52.3
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 0.0,
+        "lowest_start": 0.0,
+        "preferred": 5.05
+      }
+    },
+    {
+      "city": "Mumbai",
+      "request": {
+        "location_id": 1275339,
+        "mode": "replay",
+        "date": "2026-12-20",
+        "duration": 60,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 10,
+        "max_precip_mm": 0,
+        "max_pm25": null
+      },
+      "feasible": 35,
+      "answer": {
+        "start": "2026-12-20T06:00:00+05:30",
+        "end": "2026-12-20T07:00:00+05:30",
+        "mean_pm25": 52.95,
+        "proxy": 52.95,
+        "peak_wind": 7.7,
+        "peak_precip": 0.0,
+        "start_pm25": 52.3
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 0.0,
+        "lowest_start": 0.0,
+        "preferred": 2.85
+      }
+    },
+    {
+      "city": "Mumbai",
+      "request": {
+        "location_id": 1275339,
+        "mode": "replay",
+        "date": "2026-12-20",
+        "duration": 120,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 20,
+        "max_precip_mm": 0.1,
+        "max_pm25": 40
+      },
+      "feasible": 0,
+      "answer": null,
+      "reason": "pm_limit",
+      "deltas": {}
+    },
+    {
+      "city": "Mumbai",
+      "request": {
+        "location_id": 1275339,
+        "mode": "replay",
+        "date": "2026-12-20",
+        "duration": 90,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 30,
+        "max_precip_mm": 0.5,
+        "max_pm25": 1
+      },
+      "feasible": 0,
+      "answer": null,
+      "reason": "pm_limit",
+      "deltas": {}
+    },
+    {
+      "city": "Chennai",
+      "request": {
+        "location_id": 1264527,
+        "mode": "replay",
+        "date": "2026-12-18",
+        "duration": 90,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 30,
+        "max_precip_mm": 0.5,
+        "max_pm25": null
+      },
+      "feasible": 43,
+      "answer": {
+        "start": "2026-12-18T11:30:00+05:30",
+        "end": "2026-12-18T13:00:00+05:30",
+        "mean_pm25": 23.9,
+        "proxy": 35.85,
+        "peak_wind": 9.6,
+        "peak_precip": 0.0,
+        "start_pm25": 23.9
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 6.6,
+        "lowest_start": 0.0,
+        "preferred": 7.85
+      }
+    },
+    {
+      "city": "Chennai",
+      "request": {
+        "location_id": 1264527,
+        "mode": "replay",
+        "date": "2026-12-18",
+        "duration": 60,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 10,
+        "max_precip_mm": 0,
+        "max_pm25": null
+      },
+      "feasible": 27,
+      "answer": {
+        "start": "2026-12-18T11:30:00+05:30",
+        "end": "2026-12-18T12:30:00+05:30",
+        "mean_pm25": 23.9,
+        "proxy": 23.9,
+        "peak_wind": 8.4,
+        "peak_precip": 0.0,
+        "start_pm25": 23.9
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 4.35,
+        "lowest_start": 0.0,
+        "preferred": 5.05
+      }
+    },
+    {
+      "city": "Chennai",
+      "request": {
+        "location_id": 1264527,
+        "mode": "replay",
+        "date": "2026-12-18",
+        "duration": 120,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 20,
+        "max_precip_mm": 0.1,
+        "max_pm25": 40
+      },
+      "feasible": 41,
+      "answer": {
+        "start": "2026-12-18T11:30:00+05:30",
+        "end": "2026-12-18T13:30:00+05:30",
+        "mean_pm25": 23.9,
+        "proxy": 47.8,
+        "peak_wind": 9.6,
+        "peak_precip": 0.0,
+        "start_pm25": 23.9
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 9.4,
+        "lowest_start": 0.0,
+        "preferred": 9.7
+      }
+    },
+    {
+      "city": "Chennai",
+      "request": {
+        "location_id": 1264527,
+        "mode": "replay",
+        "date": "2026-12-18",
+        "duration": 90,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 30,
+        "max_precip_mm": 0.5,
+        "max_pm25": 1
+      },
+      "feasible": 0,
+      "answer": null,
+      "reason": "pm_limit",
+      "deltas": {}
+    },
+    {
+      "city": "Chennai",
+      "request": {
+        "location_id": 1264527,
+        "mode": "replay",
+        "date": "2026-12-19",
+        "duration": 90,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 30,
+        "max_precip_mm": 0.5,
+        "max_pm25": null
+      },
+      "feasible": 43,
+      "answer": {
+        "start": "2026-12-19T12:00:00+05:30",
+        "end": "2026-12-19T13:30:00+05:30",
+        "mean_pm25": 41.1,
+        "proxy": 61.65,
+        "peak_wind": 12.4,
+        "peak_precip": 0.0,
+        "start_pm25": 41.3
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 5.85,
+        "lowest_start": 0.0,
+        "preferred": 6.85
+      }
+    },
+    {
+      "city": "Chennai",
+      "request": {
+        "location_id": 1264527,
+        "mode": "replay",
+        "date": "2026-12-19",
+        "duration": 60,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 10,
+        "max_precip_mm": 0,
+        "max_pm25": null
+      },
+      "feasible": 8,
+      "answer": {
+        "start": "2026-12-19T09:30:00+05:30",
+        "end": "2026-12-19T10:30:00+05:30",
+        "mean_pm25": 42.5,
+        "proxy": 42.5,
+        "peak_wind": 10.0,
+        "peak_precip": 0.0,
+        "start_pm25": 42.5
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 2.4,
+        "lowest_start": 0.0,
+        "preferred": 3.05
+      }
+    },
+    {
+      "city": "Chennai",
+      "request": {
+        "location_id": 1264527,
+        "mode": "replay",
+        "date": "2026-12-19",
+        "duration": 120,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 20,
+        "max_precip_mm": 0.1,
+        "max_pm25": 40
+      },
+      "feasible": 0,
+      "answer": null,
+      "reason": "pm_limit",
+      "deltas": {}
+    },
+    {
+      "city": "Chennai",
+      "request": {
+        "location_id": 1264527,
+        "mode": "replay",
+        "date": "2026-12-19",
+        "duration": 90,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 30,
+        "max_precip_mm": 0.5,
+        "max_pm25": 1
+      },
+      "feasible": 0,
+      "answer": null,
+      "reason": "pm_limit",
+      "deltas": {}
+    },
+    {
+      "city": "Chennai",
+      "request": {
+        "location_id": 1264527,
+        "mode": "replay",
+        "date": "2026-12-20",
+        "duration": 90,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 30,
+        "max_precip_mm": 0.5,
+        "max_pm25": null
+      },
+      "feasible": 43,
+      "answer": {
+        "start": "2026-12-20T10:30:00+05:30",
+        "end": "2026-12-20T12:00:00+05:30",
+        "mean_pm25": 33.1,
+        "proxy": 49.65,
+        "peak_wind": 15.3,
+        "peak_precip": 0.0,
+        "start_pm25": 32.9
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 8.35,
+        "lowest_start": 0.0,
+        "preferred": 7.0
+      }
+    },
+    {
+      "city": "Chennai",
+      "request": {
+        "location_id": 1264527,
+        "mode": "replay",
+        "date": "2026-12-20",
+        "duration": 60,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 10,
+        "max_precip_mm": 0,
+        "max_pm25": null
+      },
+      "feasible": 0,
+      "answer": null,
+      "reason": "constraints",
+      "deltas": {}
+    },
+    {
+      "city": "Chennai",
+      "request": {
+        "location_id": 1264527,
+        "mode": "replay",
+        "date": "2026-12-20",
+        "duration": 120,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 20,
+        "max_precip_mm": 0.1,
+        "max_pm25": 40
+      },
+      "feasible": 25,
+      "answer": {
+        "start": "2026-12-20T10:30:00+05:30",
+        "end": "2026-12-20T12:30:00+05:30",
+        "mean_pm25": 33.2,
+        "proxy": 66.4,
+        "peak_wind": 15.3,
+        "peak_precip": 0.0,
+        "start_pm25": 32.9
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 0.3,
+        "lowest_start": 0.0,
+        "preferred": null
+      }
+    },
+    {
+      "city": "Chennai",
+      "request": {
+        "location_id": 1264527,
+        "mode": "replay",
+        "date": "2026-12-20",
+        "duration": 90,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 30,
+        "max_precip_mm": 0.5,
+        "max_pm25": 1
+      },
+      "feasible": 0,
+      "answer": null,
+      "reason": "pm_limit",
+      "deltas": {}
+    },
+    {
+      "city": "Bengaluru",
+      "request": {
+        "location_id": 1277333,
+        "mode": "replay",
+        "date": "2026-12-18",
+        "duration": 90,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 30,
+        "max_precip_mm": 0.5,
+        "max_pm25": null
+      },
+      "feasible": 43,
+      "answer": {
+        "start": "2026-12-18T15:30:00+05:30",
+        "end": "2026-12-18T17:00:00+05:30",
+        "mean_pm25": 18.4333,
+        "proxy": 27.65,
+        "peak_wind": 9.2,
+        "peak_precip": 0.0,
+        "start_pm25": 18.4
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 48.05,
+        "lowest_start": 0.0,
+        "preferred": 63.35
+      }
+    },
+    {
+      "city": "Bengaluru",
+      "request": {
+        "location_id": 1277333,
+        "mode": "replay",
+        "date": "2026-12-18",
+        "duration": 60,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 10,
+        "max_precip_mm": 0,
+        "max_pm25": null
+      },
+      "feasible": 45,
+      "answer": {
+        "start": "2026-12-18T15:30:00+05:30",
+        "end": "2026-12-18T16:30:00+05:30",
+        "mean_pm25": 18.4,
+        "proxy": 18.4,
+        "peak_wind": 7.9,
+        "peak_precip": 0.0,
+        "start_pm25": 18.4
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 30.8,
+        "lowest_start": 0.0,
+        "preferred": 40.35
+      }
+    },
+    {
+      "city": "Bengaluru",
+      "request": {
+        "location_id": 1277333,
+        "mode": "replay",
+        "date": "2026-12-18",
+        "duration": 120,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 20,
+        "max_precip_mm": 0.1,
+        "max_pm25": 40
+      },
+      "feasible": 27,
+      "answer": {
+        "start": "2026-12-18T15:30:00+05:30",
+        "end": "2026-12-18T17:30:00+05:30",
+        "mean_pm25": 18.45,
+        "proxy": 36.9,
+        "peak_wind": 9.2,
+        "peak_precip": 0.0,
+        "start_pm25": 18.4
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 28.0,
+        "lowest_start": 0.0,
+        "preferred": null
+      }
+    },
+    {
+      "city": "Bengaluru",
+      "request": {
+        "location_id": 1277333,
+        "mode": "replay",
+        "date": "2026-12-18",
+        "duration": 90,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 30,
+        "max_precip_mm": 0.5,
+        "max_pm25": 1
+      },
+      "feasible": 0,
+      "answer": null,
+      "reason": "pm_limit",
+      "deltas": {}
+    },
+    {
+      "city": "Bengaluru",
+      "request": {
+        "location_id": 1277333,
+        "mode": "replay",
+        "date": "2026-12-19",
+        "duration": 90,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 30,
+        "max_precip_mm": 0.5,
+        "max_pm25": null
+      },
+      "feasible": 43,
+      "answer": {
+        "start": "2026-12-19T10:00:00+05:30",
+        "end": "2026-12-19T11:30:00+05:30",
+        "mean_pm25": 21.5,
+        "proxy": 32.25,
+        "peak_wind": 11.4,
+        "peak_precip": 0.0,
+        "start_pm25": 21.7
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 9.6,
+        "lowest_start": 0.35,
+        "preferred": 9.35
+      }
+    },
+    {
+      "city": "Bengaluru",
+      "request": {
+        "location_id": 1277333,
+        "mode": "replay",
+        "date": "2026-12-19",
+        "duration": 60,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 10,
+        "max_precip_mm": 0,
+        "max_pm25": null
+      },
+      "feasible": 15,
+      "answer": {
+        "start": "2026-12-19T09:30:00+05:30",
+        "end": "2026-12-19T10:30:00+05:30",
+        "mean_pm25": 21.7,
+        "proxy": 21.7,
+        "peak_wind": 9.4,
+        "peak_precip": 0.0,
+        "start_pm25": 21.7
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 6.45,
+        "lowest_start": 0.0,
+        "preferred": 5.95
+      }
+    },
+    {
+      "city": "Bengaluru",
+      "request": {
+        "location_id": 1277333,
+        "mode": "replay",
+        "date": "2026-12-19",
+        "duration": 120,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 20,
+        "max_precip_mm": 0.1,
+        "max_pm25": 40
+      },
+      "feasible": 41,
+      "answer": {
+        "start": "2026-12-19T09:30:00+05:30",
+        "end": "2026-12-19T11:30:00+05:30",
+        "mean_pm25": 21.55,
+        "proxy": 43.1,
+        "peak_wind": 11.4,
+        "peak_precip": 0.0,
+        "start_pm25": 21.7
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 12.7,
+        "lowest_start": 0.7,
+        "preferred": 10.0
+      }
+    },
+    {
+      "city": "Bengaluru",
+      "request": {
+        "location_id": 1277333,
+        "mode": "replay",
+        "date": "2026-12-19",
+        "duration": 90,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 30,
+        "max_precip_mm": 0.5,
+        "max_pm25": 1
+      },
+      "feasible": 0,
+      "answer": null,
+      "reason": "pm_limit",
+      "deltas": {}
+    },
+    {
+      "city": "Bengaluru",
+      "request": {
+        "location_id": 1277333,
+        "mode": "replay",
+        "date": "2026-12-20",
+        "duration": 90,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 30,
+        "max_precip_mm": 0.5,
+        "max_pm25": null
+      },
+      "feasible": 43,
+      "answer": {
+        "start": "2026-12-20T15:30:00+05:30",
+        "end": "2026-12-20T17:00:00+05:30",
+        "mean_pm25": 28.9,
+        "proxy": 43.35,
+        "peak_wind": 12.8,
+        "peak_precip": 0.0,
+        "start_pm25": 28.9
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 19.9,
+        "lowest_start": 0.0,
+        "preferred": 23.25
+      }
+    },
+    {
+      "city": "Bengaluru",
+      "request": {
+        "location_id": 1277333,
+        "mode": "replay",
+        "date": "2026-12-20",
+        "duration": 60,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 10,
+        "max_precip_mm": 0,
+        "max_pm25": null
+      },
+      "feasible": 15,
+      "answer": {
+        "start": "2026-12-20T09:30:00+05:30",
+        "end": "2026-12-20T10:30:00+05:30",
+        "mean_pm25": 41.0,
+        "proxy": 41.0,
+        "peak_wind": 8.3,
+        "peak_precip": 0.0,
+        "start_pm25": 41.0
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 0.75,
+        "lowest_start": 0.75,
+        "preferred": 3.05
+      }
+    },
+    {
+      "city": "Bengaluru",
+      "request": {
+        "location_id": 1277333,
+        "mode": "replay",
+        "date": "2026-12-20",
+        "duration": 120,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 20,
+        "max_precip_mm": 0.1,
+        "max_pm25": 40
+      },
+      "feasible": 23,
+      "answer": {
+        "start": "2026-12-20T15:30:00+05:30",
+        "end": "2026-12-20T17:30:00+05:30",
+        "mean_pm25": 28.9,
+        "proxy": 57.8,
+        "peak_wind": 12.8,
+        "peak_precip": 0.0,
+        "start_pm25": 28.9
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 11.9,
+        "lowest_start": 0.0,
+        "preferred": null
+      }
+    },
+    {
+      "city": "Bengaluru",
+      "request": {
+        "location_id": 1277333,
+        "mode": "replay",
+        "date": "2026-12-20",
+        "duration": 90,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 30,
+        "max_precip_mm": 0.5,
+        "max_pm25": 1
+      },
+      "feasible": 0,
+      "answer": null,
+      "reason": "pm_limit",
+      "deltas": {}
+    },
+    {
+      "city": "Lucknow",
+      "request": {
+        "location_id": 1264733,
+        "mode": "replay",
+        "date": "2026-12-18",
+        "duration": 90,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 30,
+        "max_precip_mm": 0.5,
+        "max_pm25": null
+      },
+      "feasible": 43,
+      "answer": {
+        "start": "2026-12-18T15:00:00+05:30",
+        "end": "2026-12-18T16:30:00+05:30",
+        "mean_pm25": 32.0667,
+        "proxy": 48.1,
+        "peak_wind": 12.7,
+        "peak_precip": 0.0,
+        "start_pm25": 32.6
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 113.45,
+        "lowest_start": 0.8,
+        "preferred": 113.9
+      }
+    },
+    {
+      "city": "Lucknow",
+      "request": {
+        "location_id": 1264733,
+        "mode": "replay",
+        "date": "2026-12-18",
+        "duration": 60,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 10,
+        "max_precip_mm": 0,
+        "max_pm25": null
+      },
+      "feasible": 16,
+      "answer": {
+        "start": "2026-12-18T11:30:00+05:30",
+        "end": "2026-12-18T12:30:00+05:30",
+        "mean_pm25": 64.3,
+        "proxy": 64.3,
+        "peak_wind": 9.7,
+        "peak_precip": 0.0,
+        "start_pm25": 64.3
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 43.25,
+        "lowest_start": 0.0,
+        "preferred": null
+      }
+    },
+    {
+      "city": "Lucknow",
+      "request": {
+        "location_id": 1264733,
+        "mode": "replay",
+        "date": "2026-12-18",
+        "duration": 120,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 20,
+        "max_precip_mm": 0.1,
+        "max_pm25": 40
+      },
+      "feasible": 11,
+      "answer": {
+        "start": "2026-12-18T14:30:00+05:30",
+        "end": "2026-12-18T16:30:00+05:30",
+        "mean_pm25": 32.2,
+        "proxy": 64.4,
+        "peak_wind": 12.7,
+        "peak_precip": 0.0,
+        "start_pm25": 32.6
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 3.8,
+        "lowest_start": 1.6,
+        "preferred": null
+      }
+    },
+    {
+      "city": "Lucknow",
+      "request": {
+        "location_id": 1264733,
+        "mode": "replay",
+        "date": "2026-12-18",
+        "duration": 90,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 30,
+        "max_precip_mm": 0.5,
+        "max_pm25": 1
+      },
+      "feasible": 0,
+      "answer": null,
+      "reason": "pm_limit",
+      "deltas": {}
+    },
+    {
+      "city": "Lucknow",
+      "request": {
+        "location_id": 1264733,
+        "mode": "replay",
+        "date": "2026-12-19",
+        "duration": 90,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 30,
+        "max_precip_mm": 0.5,
+        "max_pm25": null
+      },
+      "feasible": 43,
+      "answer": {
+        "start": "2026-12-19T15:00:00+05:30",
+        "end": "2026-12-19T16:30:00+05:30",
+        "mean_pm25": 37.6333,
+        "proxy": 56.45,
+        "peak_wind": 9.3,
+        "peak_precip": 0.0,
+        "start_pm25": 38.1
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 55.65,
+        "lowest_start": 0.9,
+        "preferred": 65.45
+      }
+    },
+    {
+      "city": "Lucknow",
+      "request": {
+        "location_id": 1264733,
+        "mode": "replay",
+        "date": "2026-12-19",
+        "duration": 60,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 10,
+        "max_precip_mm": 0,
+        "max_pm25": null
+      },
+      "feasible": 45,
+      "answer": {
+        "start": "2026-12-19T15:30:00+05:30",
+        "end": "2026-12-19T16:30:00+05:30",
+        "mean_pm25": 37.4,
+        "proxy": 37.4,
+        "peak_wind": 9.3,
+        "peak_precip": 0.0,
+        "start_pm25": 37.4
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 36.4,
+        "lowest_start": 0.0,
+        "preferred": 42.7
+      }
+    },
+    {
+      "city": "Lucknow",
+      "request": {
+        "location_id": 1264733,
+        "mode": "replay",
+        "date": "2026-12-19",
+        "duration": 120,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 20,
+        "max_precip_mm": 0.1,
+        "max_pm25": 40
+      },
+      "feasible": 5,
+      "answer": {
+        "start": "2026-12-19T14:30:00+05:30",
+        "end": "2026-12-19T16:30:00+05:30",
+        "mean_pm25": 37.75,
+        "proxy": 75.5,
+        "peak_wind": 9.3,
+        "peak_precip": 0.0,
+        "start_pm25": 38.1
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 0.0,
+        "lowest_start": 1.8,
+        "preferred": null
+      }
+    },
+    {
+      "city": "Lucknow",
+      "request": {
+        "location_id": 1264733,
+        "mode": "replay",
+        "date": "2026-12-19",
+        "duration": 90,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 30,
+        "max_precip_mm": 0.5,
+        "max_pm25": 1
+      },
+      "feasible": 0,
+      "answer": null,
+      "reason": "pm_limit",
+      "deltas": {}
+    },
+    {
+      "city": "Lucknow",
+      "request": {
+        "location_id": 1264733,
+        "mode": "replay",
+        "date": "2026-12-20",
+        "duration": 90,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 30,
+        "max_precip_mm": 0.5,
+        "max_pm25": null
+      },
+      "feasible": 43,
+      "answer": {
+        "start": "2026-12-20T15:00:00+05:30",
+        "end": "2026-12-20T16:30:00+05:30",
+        "mean_pm25": 46.8333,
+        "proxy": 70.25,
+        "peak_wind": 11.7,
+        "peak_precip": 0.0,
+        "start_pm25": 48.1
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 43.15,
+        "lowest_start": 0.15,
+        "preferred": 49.55
+      }
+    },
+    {
+      "city": "Lucknow",
+      "request": {
+        "location_id": 1264733,
+        "mode": "replay",
+        "date": "2026-12-20",
+        "duration": 60,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 10,
+        "max_precip_mm": 0,
+        "max_pm25": null
+      },
+      "feasible": 30,
+      "answer": {
+        "start": "2026-12-20T16:30:00+05:30",
+        "end": "2026-12-20T17:30:00+05:30",
+        "mean_pm25": 48.4,
+        "proxy": 48.4,
+        "peak_wind": 9.5,
+        "peak_precip": 0.0,
+        "start_pm25": 48.4
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 26.7,
+        "lowest_start": 0.0,
+        "preferred": 30.65
+      }
+    },
+    {
+      "city": "Lucknow",
+      "request": {
+        "location_id": 1264733,
+        "mode": "replay",
+        "date": "2026-12-20",
+        "duration": 120,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 20,
+        "max_precip_mm": 0.1,
+        "max_pm25": 40
+      },
+      "feasible": 0,
+      "answer": null,
+      "reason": "pm_limit",
+      "deltas": {}
+    },
+    {
+      "city": "Lucknow",
+      "request": {
+        "location_id": 1264733,
+        "mode": "replay",
+        "date": "2026-12-20",
+        "duration": 90,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 30,
+        "max_precip_mm": 0.5,
+        "max_pm25": 1
+      },
+      "feasible": 0,
+      "answer": null,
+      "reason": "pm_limit",
+      "deltas": {}
+    },
+    {
+      "city": "Jaipur",
+      "request": {
+        "location_id": 1269515,
+        "mode": "replay",
+        "date": "2026-12-18",
+        "duration": 90,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 30,
+        "max_precip_mm": 0.5,
+        "max_pm25": null
+      },
+      "feasible": 43,
+      "answer": {
+        "start": "2026-12-18T16:00:00+05:30",
+        "end": "2026-12-18T17:30:00+05:30",
+        "mean_pm25": 28.0333,
+        "proxy": 42.05,
+        "peak_wind": 7.0,
+        "peak_precip": 0.0,
+        "start_pm25": 28.1
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 75.65,
+        "lowest_start": 4.15,
+        "preferred": 82.7
+      }
+    },
+    {
+      "city": "Jaipur",
+      "request": {
+        "location_id": 1269515,
+        "mode": "replay",
+        "date": "2026-12-18",
+        "duration": 60,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 10,
+        "max_precip_mm": 0,
+        "max_pm25": null
+      },
+      "feasible": 45,
+      "answer": {
+        "start": "2026-12-18T16:30:00+05:30",
+        "end": "2026-12-18T17:30:00+05:30",
+        "mean_pm25": 28.0,
+        "proxy": 28.0,
+        "peak_wind": 6.5,
+        "peak_precip": 0.0,
+        "start_pm25": 28.0
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 50.35,
+        "lowest_start": 0.0,
+        "preferred": 54.05
+      }
+    },
+    {
+      "city": "Jaipur",
+      "request": {
+        "location_id": 1269515,
+        "mode": "replay",
+        "date": "2026-12-18",
+        "duration": 120,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 20,
+        "max_precip_mm": 0.1,
+        "max_pm25": 40
+      },
+      "feasible": 15,
+      "answer": {
+        "start": "2026-12-18T15:30:00+05:30",
+        "end": "2026-12-18T17:30:00+05:30",
+        "mean_pm25": 28.05,
+        "proxy": 56.1,
+        "peak_wind": 7.0,
+        "peak_precip": 0.0,
+        "start_pm25": 28.1
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 11.7,
+        "lowest_start": 0.0,
+        "preferred": null
+      }
+    },
+    {
+      "city": "Jaipur",
+      "request": {
+        "location_id": 1269515,
+        "mode": "replay",
+        "date": "2026-12-18",
+        "duration": 90,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 30,
+        "max_precip_mm": 0.5,
+        "max_pm25": 1
+      },
+      "feasible": 0,
+      "answer": null,
+      "reason": "pm_limit",
+      "deltas": {}
+    },
+    {
+      "city": "Jaipur",
+      "request": {
+        "location_id": 1269515,
+        "mode": "replay",
+        "date": "2026-12-19",
+        "duration": 90,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 30,
+        "max_precip_mm": 0.5,
+        "max_pm25": null
+      },
+      "feasible": 43,
+      "answer": {
+        "start": "2026-12-19T15:00:00+05:30",
+        "end": "2026-12-19T16:30:00+05:30",
+        "mean_pm25": 29.5333,
+        "proxy": 44.3,
+        "peak_wind": 5.1,
+        "peak_precip": 0.0,
+        "start_pm25": 29.8
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 76.1,
+        "lowest_start": 0.05,
+        "preferred": 83.5
+      }
+    },
+    {
+      "city": "Jaipur",
+      "request": {
+        "location_id": 1269515,
+        "mode": "replay",
+        "date": "2026-12-19",
+        "duration": 60,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 10,
+        "max_precip_mm": 0,
+        "max_pm25": null
+      },
+      "feasible": 45,
+      "answer": {
+        "start": "2026-12-19T15:30:00+05:30",
+        "end": "2026-12-19T16:30:00+05:30",
+        "mean_pm25": 29.4,
+        "proxy": 29.4,
+        "peak_wind": 5.0,
+        "peak_precip": 0.0,
+        "start_pm25": 29.4
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 50.7,
+        "lowest_start": 0.0,
+        "preferred": 54.65
+      }
+    },
+    {
+      "city": "Jaipur",
+      "request": {
+        "location_id": 1269515,
+        "mode": "replay",
+        "date": "2026-12-19",
+        "duration": 120,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 20,
+        "max_precip_mm": 0.1,
+        "max_pm25": 40
+      },
+      "feasible": 17,
+      "answer": {
+        "start": "2026-12-19T14:30:00+05:30",
+        "end": "2026-12-19T16:30:00+05:30",
+        "mean_pm25": 29.6,
+        "proxy": 59.2,
+        "peak_wind": 5.1,
+        "peak_precip": 0.0,
+        "start_pm25": 29.8
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 9.9,
+        "lowest_start": 0.1,
+        "preferred": null
+      }
+    },
+    {
+      "city": "Jaipur",
+      "request": {
+        "location_id": 1269515,
+        "mode": "replay",
+        "date": "2026-12-19",
+        "duration": 90,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 30,
+        "max_precip_mm": 0.5,
+        "max_pm25": 1
+      },
+      "feasible": 0,
+      "answer": null,
+      "reason": "pm_limit",
+      "deltas": {}
+    },
+    {
+      "city": "Jaipur",
+      "request": {
+        "location_id": 1269515,
+        "mode": "replay",
+        "date": "2026-12-20",
+        "duration": 90,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 30,
+        "max_precip_mm": 0.5,
+        "max_pm25": null
+      },
+      "feasible": 43,
+      "answer": {
+        "start": "2026-12-20T15:00:00+05:30",
+        "end": "2026-12-20T16:30:00+05:30",
+        "mean_pm25": 34.8,
+        "proxy": 52.2,
+        "peak_wind": 5.6,
+        "peak_precip": 0.0,
+        "start_pm25": 35.0
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 61.95,
+        "lowest_start": 0.35,
+        "preferred": 65.6
+      }
+    },
+    {
+      "city": "Jaipur",
+      "request": {
+        "location_id": 1269515,
+        "mode": "replay",
+        "date": "2026-12-20",
+        "duration": 60,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 10,
+        "max_precip_mm": 0,
+        "max_pm25": null
+      },
+      "feasible": 45,
+      "answer": {
+        "start": "2026-12-20T15:30:00+05:30",
+        "end": "2026-12-20T16:30:00+05:30",
+        "mean_pm25": 34.7,
+        "proxy": 34.7,
+        "peak_wind": 4.7,
+        "peak_precip": 0.0,
+        "start_pm25": 34.7
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 41.75,
+        "lowest_start": 0.0,
+        "preferred": 43.05
+      }
+    },
+    {
+      "city": "Jaipur",
+      "request": {
+        "location_id": 1269515,
+        "mode": "replay",
+        "date": "2026-12-20",
+        "duration": 120,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 20,
+        "max_precip_mm": 0.1,
+        "max_pm25": 40
+      },
+      "feasible": 13,
+      "answer": {
+        "start": "2026-12-20T14:30:00+05:30",
+        "end": "2026-12-20T16:30:00+05:30",
+        "mean_pm25": 34.85,
+        "proxy": 69.7,
+        "peak_wind": 5.6,
+        "peak_precip": 0.0,
+        "start_pm25": 35.0
+      },
+      "reason": null,
+      "deltas": {
+        "earliest": 5.6,
+        "lowest_start": 0.7,
+        "preferred": null
+      }
+    },
+    {
+      "city": "Jaipur",
+      "request": {
+        "location_id": 1269515,
+        "mode": "replay",
+        "date": "2026-12-20",
+        "duration": 90,
+        "earliest": "06:00",
+        "latest": "18:00",
+        "preferred": "07:00",
+        "max_wind_kmh": 30,
+        "max_precip_mm": 0.5,
+        "max_pm25": 1
+      },
+      "feasible": 0,
+      "answer": null,
+      "reason": "pm_limit",
+      "deltas": {}
+    }
+  ]
+}
