@@ -1,0 +1,2 @@
+# Login support for the laptop only, matched to the pinned botocore version.
+awscrt==0.38.0

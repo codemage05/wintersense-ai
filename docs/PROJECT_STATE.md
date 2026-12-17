@@ -24,6 +24,12 @@ AWS milestone • infrastructure/template.yaml passed cfn-lint in us-east-1. Bui
 
 **Read-only readiness check** • Added infrastructure/preflight.py and tests/test_preflight.py. All 56 tests passed in Work, including three simulated CLI tests. No live AWS access from this workspace. See docs/AWS.md for the laptop check and permission boundaries.
 
-**Next milestone** • Run the AWS review under the local hackathon profile, confirm event check-in and review a tightly scoped cloud deployment. Before any billable action confirm credit eligibility, expiry, account plan, relevant roles and explicit approval. Bedrock verification remains pending. Keep the existing 19:12 IST reminder. Never commit credentials.
+**Account review on the laptop** • The hackathon profile verified hackathon-dev in us-east-1. The two roles, stack, function, table and log group were absent. Neither CreateChangeSet nor PassRole simulation established an allow or deny. SAM CLI was absent and the package had not yet been built there.
+
+**Updated deployment plan** • The previous SAM proposal is superseded. The new infrastructure/template.yaml is plain CloudFormation. An authorised administrator would create one stack with a dedicated runtime role and a narrow managed policy for hackathon-dev. No developer PassRole, stack write permission, deployment bucket or SAM installation. Signed HTTP API routes only. The local signer on 8788 uses temporary credentials. Port 8787 remains local. The app has not been deployed and no IAM grants have been applied.
+
+**Checks in Work** • 69 tests passed. cfn-lint passed for us-east-1. Local packaging verified the signed-stage event shape and returned 51.90 in replay. Chromium verified recommendation and abstention on both the original local server and the new signer with a simulated AWS endpoint. The browser sent no AWS credentials. No real IAM, Gateway or cloud runtime test has been performed.
+
+**Next milestone** • Run bash infrastructure/prepare.sh on the laptop, review scope, confirm check-in and obtain approval for the stack and scoped IAM change. Before any billable action confirm credit eligibility, expiry, account plan, relevant roles and explicit approval. Bedrock verification remains pending. Keep the existing 19:12 IST reminder. Never commit credentials.
 
 **Schedule in IST** • Dec 17 evening verify the laptop and review IAM. Dec 18 test the approved AWS route and decide on Nova based on actual access. Dec 19 verify cache and failure paths, rehearse and freeze features. Dec 20 morning regress and record, afternoon review links and submit before 20:00. Preserve overnight breaks.

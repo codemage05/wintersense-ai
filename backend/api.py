@@ -123,9 +123,12 @@ def dispatch(method, path, body=b""):
 def handler(event, context):
     if event.get("isBase64Encoded"):
         return {"statusCode": 415, "body": '{"error":"Send JSON text."}'}
+    path = event["rawPath"]
+    if event["requestContext"].get("stage") == "demo" and path.startswith("/demo/"):
+        path = path.removeprefix("/demo")
     code, result = dispatch(
         event["requestContext"]["http"]["method"],
-        event["rawPath"],
+        path,
         (event.get("body") or "").encode(),
     )
     return {

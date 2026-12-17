@@ -5,7 +5,8 @@ The UI and backend run together on loopback for local testing. The proposed AWS 
 ```mermaid
 flowchart TD
   UI[React planner] --> L[Local HTTP server]
-  UI -. planned .-> G[API Gateway]
+  UI -. planned .-> PXY[Local SigV4 signer]
+  PXY --> G[API Gateway with IAM]
   G --> F[Lambda handler]
   L --> D[Python dispatcher]
   F --> D

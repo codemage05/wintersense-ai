@@ -41,11 +41,11 @@ The activity label records organiser intent. All activities use the same environ
 - [Architecture and algorithm](docs/ARCHITECTURE.md) covers time alignment, missing data, assumptions, tie breaks and limitations.
 - [API](docs/API.md) defines the HTTP contract. [Data](docs/DATA.md) records provenance, attribution and terms.
 - [Evaluation](evaluation/README.md) documents 96 scenarios and the actual independent checks.
-- [AWS review](docs/AWS.md) describes local DynamoDB, SAM configuration, runtime permissions, cost assumptions and cleanup.
+- [AWS review](docs/AWS.md) describes local DynamoDB, CloudFormation configuration and signed API access, runtime permissions, cost assumptions and cleanup.
 - [Project state](docs/PROJECT_STATE.md) and [demo checklist](docs/DEMO.md) support handoff.
 
 ## Credits and disclosure
 
 Dudekula Riyaz is the solo participant. OpenAI ChatGPT Work / Codex assisted with architecture, source code, UI, testing, research and documentation. Initial commits use the workspace Codex identity. Preserve that history and disclose assistance in the submission.
 
-Data adapted from Open-Meteo, Copernicus CAMS Global and GeoNames under CC BY 4.0. CAMS ENSEMBLE credited as required by Open-Meteo. See the data notes for links. Direct dependencies include React and Vite (MIT), Lucide React (ISC and MIT), Manrope (SIL OFL), Pydantic (MIT), HTTPX (BSD), Boto3 (Apache-2.0), pytest and Ruff (MIT). Testing also used Playwright, Chromium, cfn-lint and Amazon DynamoDB Local. Third-party tools remain subject to their own licences. No licence for redistribution of original project code has been selected yet.
+Data adapted from Open-Meteo, Copernicus CAMS Global and GeoNames under CC BY 4.0. CAMS ENSEMBLE credited as required by Open-Meteo. See the data notes for links. Direct dependencies include React and Vite (MIT), Lucide React (ISC and MIT), Manrope (SIL OFL), Pydantic (MIT), HTTPX (BSD), Boto3 and AWS CRT (Apache-2.0), pytest and Ruff (MIT). Testing also used Playwright, Chromium, cfn-lint and Amazon DynamoDB Local. Third-party tools remain subject to their own licences. No licence for redistribution of original project code has been selected yet.

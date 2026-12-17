@@ -2,7 +2,6 @@
 
 import json
 import re
-import shutil
 import subprocess
 from pathlib import Path
 
@@ -96,12 +95,9 @@ def simulate(arn, action, resource, *context):
 
 def main():
     print("WinterSense AWS review | hackathon | us-east-1 | read-only")
-    print("SAM CLI", "found" if shutil.which("sam") else "optional, not found")
     print(
         "Local Lambda package",
-        "present"
-        if (ROOT / ".aws-sam/package/backend/api.py").is_file()
-        else "not built",
+        "present" if (ROOT / ".aws-sam/planner.zip").is_file() else "not built",
     )
     try:
         arn = aws("sts", "get-caller-identity", "--query", "Arn")
@@ -124,15 +120,6 @@ def main():
             "get-role",
             "--role-name",
             "WinterSenseRuntime",
-            "--query",
-            "Role.RoleName",
-        ),
-        (
-            "Provisioning role",
-            "iam",
-            "get-role",
-            "--role-name",
-            "WinterSenseProvisioner",
             "--query",
             "Role.RoleName",
         ),
@@ -189,25 +176,10 @@ def main():
                 print("Stopped:", outcome)
                 return 1
         print(label + " | " + outcome)
-    role = f"arn:aws:iam::{account}:role/WinterSenseProvisioner"
-    stack = f"arn:aws:cloudformation:{REGION}:{account}:stack/wintersense/00000000-0000-0000-0000-000000000000"
+    function = f"arn:aws:lambda:{REGION}:{account}:function:wintersense-planner"
     print(
-        "Simulation CreateChangeSet |",
-        simulate(
-            arn,
-            "cloudformation:CreateChangeSet",
-            stack,
-            f"ContextKeyName=cloudformation:RoleArn,ContextKeyValues={role},ContextKeyType=string",
-        ),
-    )
-    print(
-        "Simulation PassRole |",
-        simulate(
-            arn,
-            "iam:PassRole",
-            role,
-            "ContextKeyName=iam:PassedToService,ContextKeyValues=cloudformation.amazonaws.com,ContextKeyType=string",
-        ),
+        "Simulation UpdateFunctionCode |",
+        simulate(arn, "lambda:UpdateFunctionCode", function),
     )
     print("Simulation is advisory. No stack, role or policy was changed.")
     return 0

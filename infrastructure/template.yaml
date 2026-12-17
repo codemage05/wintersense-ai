@@ -1,27 +1,6 @@
 AWSTemplateFormatVersion: '2010-09-09'
-Transform: AWS::Serverless-2016-10-31
-Description: WinterSense AI backend for controlled demonstrations
-Parameters:
-  AllowedOrigin:
-    Type: String
-    Default: http://127.0.0.1:8787
-    AllowedPattern: '^https?://[a-zA-Z0-9.-]+(:[0-9]+)?$'
+Description: WinterSense controlled demo. Requires an existing hackathon-dev IAM user in us-east-1.
 Resources:
-  Gateway:
-    Type: AWS::Serverless::HttpApi
-    Properties:
-      StageName: '$default'
-      DefinitionBody:
-        openapi: '3.0.1'
-        info: {title: WinterSense, version: '1'}
-        paths: {}
-      CorsConfiguration:
-        AllowOrigins: [!Ref AllowedOrigin]
-        AllowMethods: [GET, POST, OPTIONS]
-        AllowHeaders: [Content-Type]
-      DefaultRouteSettings:
-        ThrottlingRateLimit: 1
-        ThrottlingBurstLimit: 3
   Cache:
     Type: AWS::DynamoDB::Table
     Properties:
@@ -37,32 +16,118 @@ Resources:
     Properties:
       LogGroupName: /aws/lambda/wintersense-planner
       RetentionInDays: 3
+  Runtime:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: WinterSenseRuntime
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: lambda.amazonaws.com}
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: WinterSenseCacheAndLogs
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [dynamodb:GetItem, dynamodb:PutItem]
+                Resource: !GetAtt Cache.Arn
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !Sub 'arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:${Logs}:log-stream:*'
   Planner:
-    Type: AWS::Serverless::Function
-    DependsOn: Logs
+    Type: AWS::Lambda::Function
     Properties:
       FunctionName: wintersense-planner
       Runtime: python3.12
       Architectures: [x86_64]
-      Handler: backend.api.handler
-      CodeUri: ../.aws-sam/package/
+      Handler: index.handler
       Timeout: 24
       MemorySize: 256
-      Role: !Sub 'arn:${AWS::Partition}:iam::${AWS::AccountId}:role/WinterSenseRuntime'
+      Role: !GetAtt Runtime.Arn
       Environment:
         Variables:
           FORECAST_TABLE: !Ref Cache
           EXPLANATION_PROVIDER: deterministic
-      Events:
-        Health:
-          Type: HttpApi
-          Properties: {ApiId: !Ref Gateway, Path: /health, Method: GET, PayloadFormatVersion: '2.0'}
-        Locations:
-          Type: HttpApi
-          Properties: {ApiId: !Ref Gateway, Path: /locations, Method: GET, PayloadFormatVersion: '2.0'}
-        Recommendations:
-          Type: HttpApi
-          Properties: {ApiId: !Ref Gateway, Path: /recommendations, Method: POST, PayloadFormatVersion: '2.0'}
+      Code:
+        ZipFile: |
+          def handler(event, context):
+              return {"statusCode":503,"body":'{"error":"Planner package pending"}'}
+  Gateway:
+    Type: AWS::ApiGatewayV2::Api
+    Properties:
+      Name: wintersense-signed
+      ProtocolType: HTTP
+  Integration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref Gateway
+      IntegrationType: AWS_PROXY
+      IntegrationMethod: POST
+      IntegrationUri: !GetAtt Planner.Arn
+      PayloadFormatVersion: '2.0'
+      TimeoutInMillis: 25000
+  InvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref Planner
+      Action: lambda:InvokeFunction
+      Principal: apigateway.amazonaws.com
+      SourceAccount: !Ref AWS::AccountId
+      SourceArn: !Sub 'arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${Gateway}/demo/*/*'
+  Health:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref Gateway
+      RouteKey: GET /health
+      AuthorizationType: AWS_IAM
+      Target: !Sub 'integrations/${Integration}'
+  Locations:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref Gateway
+      RouteKey: GET /locations
+      AuthorizationType: AWS_IAM
+      Target: !Sub 'integrations/${Integration}'
+  Recommendations:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref Gateway
+      RouteKey: POST /recommendations
+      AuthorizationType: AWS_IAM
+      Target: !Sub 'integrations/${Integration}'
+  DemoStage:
+    Type: AWS::ApiGatewayV2::Stage
+    DependsOn: [Health, Locations, Recommendations, InvokePermission]
+    Properties:
+      ApiId: !Ref Gateway
+      StageName: demo
+      AutoDeploy: true
+      DefaultRouteSettings: {ThrottlingRateLimit: 1, ThrottlingBurstLimit: 4}
+  DeveloperAccess:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      Description: WinterSense demo code publisher and signed client
+      Users: [hackathon-dev]
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Action: [lambda:GetFunctionConfiguration, lambda:UpdateFunctionCode]
+            Resource: !GetAtt Planner.Arn
+          - Effect: Allow
+            Action: cloudformation:DescribeStacks
+            Resource: !Ref AWS::StackId
+          - Effect: Allow
+            Action: execute-api:Invoke
+            Resource:
+              - !Sub 'arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${Gateway}/demo/GET/health'
+              - !Sub 'arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${Gateway}/demo/GET/locations'
+              - !Sub 'arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${Gateway}/demo/POST/recommendations'
 Outputs:
-  Endpoint:
-    Value: !Sub 'https://${Gateway}.execute-api.${AWS::Region}.${AWS::URLSuffix}'
+  ApiId:
+    Value: !Ref Gateway
+  FunctionArn:
+    Value: !GetAtt Planner.Arn

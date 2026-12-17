@@ -11,6 +11,8 @@ ROOT = Path(__file__).resolve().parents[1] / "frontend" / "dist"
 
 
 class Local(BaseHTTPRequestHandler):
+    dispatch = staticmethod(dispatch)
+
     def reply(self, code, payload, mime):
         self.send_response(code)
         self.send_header("Content-Type", mime)
@@ -39,7 +41,7 @@ class Local(BaseHTTPRequestHandler):
         except ValueError:
             size = -1
         body = self.rfile.read(size) if 0 <= size <= 4096 else b"X" * 4097
-        code, data = dispatch(self.command, path, body)
+        code, data = self.dispatch(self.command, path, body)
         self.reply(
             code,
             json.dumps(data, default=str, allow_nan=False).encode(),
