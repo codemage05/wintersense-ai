@@ -30,6 +30,10 @@ AWS milestone • infrastructure/template.yaml passed cfn-lint in us-east-1. Bui
 
 **Checks in Work** • 69 tests passed. cfn-lint passed for us-east-1. Local packaging verified the signed-stage event shape and returned 51.90 in replay. Chromium verified recommendation and abstention on both the original local server and the new signer with a simulated AWS endpoint. The browser sent no AWS credentials. No real IAM, Gateway or cloud runtime test has been performed.
 
-**Next milestone** • Run bash infrastructure/prepare.sh on the laptop, review scope, confirm check-in and obtain approval for the stack and scoped IAM change. Before any billable action confirm credit eligibility, expiry, account plan, relevant roles and explicit approval. Bedrock verification remains pending. Keep the existing 19:12 IST reminder. Never commit credentials.
+**17 December • Local build.** Template validation, Linux ZIP and Hyderabad replay passed. Avoid unapproved costs and leave provisioning on hold.
+
+**Verification tools** • infrastructure/credits.py reports plan and relevant credit details without IDs. infrastructure/release.py performs an offline package check by default. Its explicit upload mode checks the target, code hash and revision and verifies six signed responses. 84 tests passed locally with simulated cloud responses. No live deployment, Bedrock inference, external publication or account changes were made here.
+
+**Next milestone** • Review actual billing output. Once eligible coverage and no cash exposure are established, use docs/AWS.md sections 3–5 for one administrative stack, developer code deployment, signed demo and cleanup. No repeat approval needed within the agreed scope.
 
 **Schedule in IST** • Dec 17 evening verify the laptop and review IAM. Dec 18 test the approved AWS route and decide on Nova based on actual access. Dec 19 verify cache and failure paths, rehearse and freeze features. Dec 20 morning regress and record, afternoon review links and submit before 20:00. Preserve overnight breaks.

@@ -8,7 +8,22 @@ In the repository root run `bash infrastructure/prepare.sh`. This installs AWS C
 
 Optional read-only account review with `python3 -m infrastructure.preflight` uses the AWS CLI profile hackathon, confirms hackathon-dev, checks the proposed resource names and simulates one code update permission. Never share credentials, account identifiers or login cache files. A simulation can be inconclusive. Absent resources are expected before creation. Existing resources require ownership review before any change.
 
-## 2. Review before approval
+## 2. Review billing before provisioning
+
+Any expenditure or change to permissions requires prior review. No cloud actions are part of the local demo.
+
+```bash
+python3 -m infrastructure.credits
+.venv/bin/python -m infrastructure.release
+```
+
+The first command calls only STS GetCallerIdentity, Free Tier GetAccountPlanState and Billing GetCredits for the active account using the named CLI profile. It reports selected service names, plan status and amounts. It does not expose account numbers, credit identifiers or descriptions. The second command is offline and verifies the local ZIP structure, entry point and tracked backend source contents. It does not authenticate the origin of third-party wheels.
+
+If the billing read fails, use [Billing and Cost Management](https://console.aws.amazon.com/costmanagement/) → Credits → each relevant credit and check Status, Estimated amount remaining, Duration, Applicable products and any restrictions. Use an existing authorised billing session. Do not add billing access to hackathon-dev just for this check. Check the account plan, current bill and credit sharing. Never share codes, account IDs or credentials. A missing product match, missing end date or an older grant absent from this period needs manual review. An enabled status does not establish sufficient balance or eligibility. Verify coverage through teardown for Lambda, API Gateway, DynamoDB, CloudWatch including logs, and any chargeable data transfer. Review Bedrock separately before any inference.
+
+The [promotion terms](https://aws.amazon.com/awscredits/) exclude applicable transaction taxes. Free account plan limits and paid plan billing are different. A paid account balance is not a hard cap. If any amount may fall on a payment method, stay local until explicit spending approval or verified coverage. This includes the Bedrock retry. Do not upgrade the account.
+
+### Resource scope
 
 The original preflight found the target role, stack, table, log group and Lambda absent. Both proposed deployment permission simulations were inconclusive. Under the new plan the user does not need either simulated permission. The operator creates and removes the dedicated stack through an authorised administrative session. Do not grant AdministratorAccess to hackathon-dev.
 
@@ -29,7 +44,7 @@ The API hostname is internet-reachable. All routes require valid SigV4 credentia
 
 [HTTP API prices](https://aws.amazon.com/api-gateway/pricing/) · [Lambda prices](https://aws.amazon.com/lambda/pricing/) · [DynamoDB prices](https://aws.amazon.com/dynamodb/pricing/) · [CloudWatch prices](https://aws.amazon.com/cloudwatch/pricing/) · [IAM for HTTP APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-access-control-iam.html)
 
-## 3. Only after explicit deployment and IAM approval
+## 3. After credit and no-out-of-pocket conditions are satisfied
 
 In the correct account, an authorised administrator opens CloudShell in N. Virginia (us-east-1). Do not use root access keys. From Actions → Upload file, upload only infrastructure/template.yaml to the CloudShell home directory. In that administrative shell confirm that the account and user are correct privately. Review the two IAM resources. The capability flag explicitly acknowledges named IAM resources.
 
@@ -48,26 +63,13 @@ Continue only on CREATE_COMPLETE. Investigate failures under CloudFormation → 
 
 ## 4. Approved upload and cloud verification
 
-Back on the laptop in the project directory, inspect the stack status first. The following upload replaces code on the named project Lambda. Only proceed with approval for this account and stack. The revision check prevents replacing a concurrent edit. Rebuild before uploading new backend code. The upload is outside CloudFormation, so after any stack change check the handler again and re-upload the tested ZIP if the placeholder was restored.
+After CREATE_COMPLETE and the billing review, run this on the laptop in the project directory. No developer IAM or CloudFormation writes are needed. The first command updates only wintersense-planner if the code SHA-256 differs. It checks the identity, stack outputs, fixed runtime settings and revision, waits for a successful update and checks the deployed code hash. It uses six signed API calls to test health, locations, replay, abstention and two live requests with DynamoDB reuse. The local client starts only on success. A failed test may leave the stack and new code in place. Investigate the failure and clean up when finished. The cloud client continues using the deterministic provider.
 
 ```bash
-source .venv/bin/activate
-export AWS_PROFILE=hackathon AWS_DEFAULT_REGION=us-east-1 AWS_PAGER=""
-aws cloudformation describe-stacks --stack-name wintersense --query 'Stacks[0].StackStatus' --output text
+.venv/bin/python -m infrastructure.release --upload-and-test && .venv/bin/python -m infrastructure.cloud
 ```
 
-After verifying the stack is CREATE_COMPLETE, use a separate block.
-
-```bash
-(
-  set -e
-  REV=$(aws lambda get-function-configuration --function-name wintersense-planner --query RevisionId --output text)
-  aws lambda update-function-code --function-name wintersense-planner --revision-id "$REV" \
-    --zip-file fileb://.aws-sam/planner.zip --query LastUpdateStatus --output text
-  aws lambda wait function-updated --function-name wintersense-planner
-  python -m infrastructure.cloud
-)
-```
+This upload is outside CloudFormation. After stack changes verify the code hash again. To recover from a code regression, rebuild the previously verified revision locally and use the same revision-guarded release procedure. For a failed stack, check CloudFormation Events before any retry.
 
 The cloud client uses the named hackathon profile, checks the active IAM identity, reads the exact stack output, signs a health request, then serves the built UI on http://127.0.0.1:8788. No credentials enter the browser. The original local planner stays on 8787. Use the standard same-origin frontend build. Do not set VITE_API_BASE for this flow.
 
