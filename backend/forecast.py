@@ -1,13 +1,14 @@
 """Fetch UTC forecasts and align the interval semantics of each field."""
 
-from concurrent.futures import ThreadPoolExecutor
-from datetime import UTC, datetime, timedelta
 import json
 import math
+from concurrent.futures import ThreadPoolExecutor
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
+
 import httpx
-from pydantic import BaseModel, ConfigDict, AwareDatetime, Field
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 
 ROOT = Path(__file__).parent
 IST = ZoneInfo("Asia/Kolkata")

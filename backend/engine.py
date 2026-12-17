@@ -1,9 +1,12 @@
 """Deterministic schedule search. All external IO lives outside this module."""
 
-from datetime import datetime, date as Day, time, timedelta, UTC
+from datetime import UTC, datetime, time, timedelta
+from datetime import date as Day
 from typing import Annotated, Literal
-from pydantic import BaseModel, ConfigDict, Field, model_validator, AwareDatetime
-from .forecast import IST, PLACES, HOUR, Hour, Forecast
+
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
+
+from .forecast import HOUR, IST, PLACES, Forecast, Hour
 
 STEP = timedelta(minutes=15)
 Clock = Annotated[str, Field(pattern=r"^([01]\d|2[0-3]):(00|15|30|45)$")]

@@ -1,6 +1,7 @@
 import httpx
 import pytest
-from backend.forecast import parse, retrieve, Unavailable, PLACES
+
+from backend.forecast import PLACES, Unavailable, parse, retrieve
 
 CITY = PLACES[1269843]
 

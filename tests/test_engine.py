@@ -1,8 +1,10 @@
-from datetime import datetime, UTC, timedelta
+from datetime import UTC, datetime, timedelta
+
 import pytest
 from pydantic import ValidationError
-from backend.forecast import Forecast, Hour, HOUR, replay
+
 from backend.engine import Plan, rank
+from backend.forecast import HOUR, Forecast, Hour, replay
 
 T = datetime(2026, 12, 18, 0, tzinfo=UTC)
 BASE = dict(
