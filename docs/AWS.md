@@ -1,6 +1,6 @@
 # AWS demo setup and review
 
-**Current status** • Laptop identity verified on 17 December 2026. No cloud stack deployed. This plan replaces the earlier SAM deployment proposal. No SAM CLI, deployment bucket, developer PassRole or developer CloudFormation write permissions are needed.
+**Current status** • Laptop identity, template validation and local ZIP confirmed on 17 December 2026. The Free Tier credit covers the core service categories. Stack creation and live AWS checks are pending. This plan replaces the earlier SAM deployment proposal. No SAM CLI, deployment bucket, developer PassRole or developer CloudFormation write permissions are needed.
 
 ## 1. Prepare locally now
 
@@ -8,9 +8,15 @@ In the repository root run `bash infrastructure/prepare.sh`. This installs AWS C
 
 Optional read-only account review with `python3 -m infrastructure.preflight` uses the AWS CLI profile hackathon, confirms hackathon-dev, checks the proposed resource names and simulates one code update permission. Never share credentials, account identifiers or login cache files. A simulation can be inconclusive. Absent resources are expected before creation. Existing resources require ownership review before any change.
 
-## 2. Review billing before provisioning
+## 2. Billing review and the approved scope
+
+Review current credit coverage and service availability privately before considering deployment.
+
+Use only independently verified coverage. Do not enable deployment without separate review.
 
 Any expenditure or change to permissions requires prior review. No cloud actions are part of the local demo.
+
+These read-only checks are optional if console evidence and the local build are current.
 
 ```bash
 python3 -m infrastructure.credits
@@ -40,26 +46,31 @@ The sole infrastructure definition is infrastructure/template.yaml. Review its e
 
 The API hostname is internet-reachable. All routes require valid SigV4 credentials and IAM authorisation. This is neither an anonymous website nor a private VPC endpoint. A developer allowed to change function code can run code with the runtime role's permissions. Keep that role narrow. Existing account policies still apply. Throttling is best effort. The local signer is intended only for a trusted single-user laptop. Never expose or tunnel its port.
 
-**Cost illustration** • For 1,000 small requests, 256 MB at one second billed on average, 3,000 strongly consistent read units, 120 write units, 2 MB logs and no Nova calls, the main request, compute and log charges total about USD 0.007 before free tier or credits. At 24 seconds each, Lambda compute alone would be about $0.10. This excludes data transfer, storage, taxes, retries and extra traffic. Credit eligibility and expiry remain unconfirmed. Alerts and throttles do not cap charges. Verify account plan, billing, region and access before authorising. No continuously running compute or NAT gateway.
+**Cost illustration** • For 1,000 small requests, 256 MB at one second billed on average, 3,000 strongly consistent read units, 120 write units, 2 MB logs and no Nova calls, the main request, compute and log charges total about USD 0.007 before free tier or credits. At 24 seconds each, Lambda compute alone would be about $0.10. This excludes data transfer, storage, taxes, retries and extra traffic. Alerts and throttles do not cap charges. This estimate assumes $0.0000166667 per GB-second, $0.20 per million Lambda invocations, $1 per million small HTTP calls, $0.125 and $0.625 per million DynamoDB read and write units respectively and $0.50 per GB of log ingestion. No continuously running compute or NAT gateway.
 
 [HTTP API prices](https://aws.amazon.com/api-gateway/pricing/) · [Lambda prices](https://aws.amazon.com/lambda/pricing/) · [DynamoDB prices](https://aws.amazon.com/dynamodb/pricing/) · [CloudWatch prices](https://aws.amazon.com/cloudwatch/pricing/) · [IAM for HTTP APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-access-control-iam.html)
 
-## 3. After credit and no-out-of-pocket conditions are satisfied
+## 3. Create the stack once
 
-In the correct account, an authorised administrator opens CloudShell in N. Virginia (us-east-1). Do not use root access keys. From Actions → Upload file, upload only infrastructure/template.yaml to the CloudShell home directory. In that administrative shell confirm that the account and user are correct privately. Review the two IAM resources. The capability flag explicitly acknowledges named IAM resources.
+On the Pop!_OS laptop, from the updated project root, run the following command. This validates the existing Lambda package and uses only STS GetCallerIdentity on the hackathon profile. If the ZIP is missing or stale, run `bash infrastructure/prepare.sh` and then repeat this step. If the session expired, use `aws login --profile hackathon` on this laptop.
 
 ```bash
-cd "$HOME"
-aws cloudformation validate-template --template-body file://template.yaml --region us-east-1
-aws cloudformation create-stack --stack-name wintersense --region us-east-1 \
-  --template-body file://template.yaml --capabilities CAPABILITY_NAMED_IAM \
-  --on-failure ROLLBACK --query 'StackId != null'
-aws cloudformation wait stack-create-complete --stack-name wintersense --region us-east-1
-aws cloudformation describe-stacks --stack-name wintersense --region us-east-1 \
-  --query 'Stacks[0].StackStatus' --output text
+.venv/bin/python -m infrastructure.stage
 ```
 
-Continue only on CREATE_COMPLETE. Investigate failures under CloudFormation → wintersense → Events. Do not keep retrying creation or broaden permissions blindly. Do not create either IAM role manually. No separate provisioning role is used.
+The generated wintersense-stack.py contains human-readable Python, a fingerprint of the developer account and user, and the reviewed template. It contains no credentials or raw account IDs. Inspect the file in VS Code. Keep it out of the repository.
+
+1. In the same account use an authorised administrative console session. Prefer an existing administrative role. Never create root keys or give AdministratorAccess to hackathon-dev.
+2. Open [CloudShell in N. Virginia](https://us-east-1.console.aws.amazon.com/cloudshell/home?region=us-east-1), select **Actions → Upload file**, and choose the generated wintersense-stack.py at the top level of the laptop project. Leave the Lambda ZIP on the laptop.
+3. Run the following inside CloudShell. Omitting `--create` runs the checks alone.
+
+```bash
+python3 -I "$HOME/wintersense-stack.py" --create
+```
+
+CloudShell uses the existing console session and AWS CLI. It checks the current account, compares the existing IAM user to the laptop fingerprint, checks the Free plan status, and validates the pinned template. When AWS reports a plan end time or remaining credit balance, the script also checks those values. It does not modify billing. The only write request is CloudFormation CreateStack with CAPABILITY_NAMED_IAM for the role and developer policy above. Rollback is requested on failure. The script follows the returned stack ID and will not replace an existing stack.
+
+Wait for **Stack | CREATE_COMPLETE** before continuing. For a timeout, inspect [CloudFormation stacks in N. Virginia](https://us-east-1.console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks) and check wintersense → Events. If the stack already exists, verify it before continuing. Stop on failure, rollback or unexpected resources. Keep the plan and IAM policies unchanged while diagnosing. Share only redacted status or error text. Do not create IAM roles manually.
 
 ## 4. Approved upload and cloud verification
 
@@ -85,7 +96,7 @@ aws cloudformation delete-stack --stack-name wintersense --region us-east-1
 aws cloudformation wait stack-delete-complete --stack-name wintersense --region us-east-1
 ```
 
-Confirm the generated managed policy was detached, the role, table, log group, API and function are gone, and the existing IAM user remains. Review charges. No deployment bucket was created. Keep the stack while a working live demonstration is required.
+After teardown you can remove the generated script from CloudShell and the laptop. Confirm the generated managed policy was detached, the role, table, log group, API and function are gone, and the existing IAM user remains. Review charges. No deployment bucket was created. Keep the stack while a working live demonstration is required.
 
 ## Optional DynamoDB Local demonstration
 

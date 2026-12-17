@@ -13,3 +13,6 @@ __pycache__/
 *.log
 .coverage
 .DS_Store
+
+# Local CloudShell handoff bound to this developer
+/wintersense-stack.py

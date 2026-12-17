@@ -1,8 +1,8 @@
 # WinterSense AI • 17 December 2026
 
-New local Git project in ChatGPT Work. Confirmed the Winter Hacks rules and inspected real Hyderabad data from all three Open-Meteo services. Separate event check-in remains for Riyaz to confirm. Target submission on 20 December by 20:00 IST.
+New local Git project in ChatGPT Work. Confirmed the Winter Hacks rules and inspected real Hyderabad data from all three Open-Meteo services. Riyaz has confirmed event check-in. Target submission on 20 December by 20:00 IST.
 
-Decisions: Python 3.12, one local/Lambda JSON service, React + Vite, fixed Indian city catalogue, UTC hourly joins, IST scheduling. Keep Nova optional. No resources created, no AWS credentials here, verification pending. The following log records successive checkpoints.
+Decisions: Python 3.12, one local/Lambda JSON service, React + Vite, fixed Indian city catalogue, UTC hourly joins, IST scheduling. Keep Nova optional. No resources created in Work and no AWS credentials here. Live deployment pending. The following log records successive checkpoints.
 
 Ingestion milestone • eight Indian cities geocoded and fetched successfully, 96 hourly timestamps per city. Saved actual forecast replays with separate receipt times. 11 provider tests passed. Next implement interval ranking.
 
@@ -34,6 +34,10 @@ AWS milestone • infrastructure/template.yaml passed cfn-lint in us-east-1. Bui
 
 **Verification tools** • infrastructure/credits.py reports plan and relevant credit details without IDs. infrastructure/release.py performs an offline package check by default. Its explicit upload mode checks the target, code hash and revision and verifies six signed responses. 84 tests passed locally with simulated cloud responses. No live deployment, Bedrock inference, external publication or account changes were made here.
 
-**Next milestone** • Review actual billing output. Once eligible coverage and no cash exposure are established, use docs/AWS.md sections 3–5 for one administrative stack, developer code deployment, signed demo and cleanup. No repeat approval needed within the agreed scope.
+**17 December • Service coverage reviewed.** Model access and deployment remain unverified.
+
+**CloudShell handoff** • infrastructure/stage.py checks the existing package and creates a local, ignored script with the reviewed template and a developer fingerprint. infrastructure/admin.py checks account, identity, active Free plan and template before an explicit create command. No change to the reviewed template or IAM grant. Tests in tests/test_stage.py include the generated script, blocked writes, sanitised failures and rollback handling. All 102 tests passed locally with AWS responses simulated. ZIP check, Ruff and cfn-lint passed. See docs/AWS.md for the deployment and teardown instructions.
+
+**Next milestone** • Use sections 3–5 of docs/AWS.md for the administrative stack and laptop release. Record actual CREATE_COMPLETE, the Lambda hash check and all signed responses, including a live DynamoDB hit. The cloud inventory remains unconfirmed since the earlier read-only check. No repeat approval is needed within the agreed scope.
 
 **Schedule in IST** • Dec 17 evening verify the laptop and review IAM. Dec 18 test the approved AWS route and decide on Nova based on actual access. Dec 19 verify cache and failure paths, rehearse and freeze features. Dec 20 morning regress and record, afternoon review links and submit before 20:00. Preserve overnight breaks.
