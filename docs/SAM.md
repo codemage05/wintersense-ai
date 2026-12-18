@@ -33,6 +33,14 @@ bash sam.sh benchmark
 
 Let it finish before using the UI again. It runs six acceptance requests, then 288 measured requests over 96 scenarios. Expect 61 recommendations and 35 abstentions. A success writes `.aws-sam/sam-results.json` with a UTC timestamp, cases, comparisons and local latency. Never substitute a previous receipt for a failed run. This file stays outside Git and `evaluation/results.json` stays unchanged. Use only timings from the specific environment you are describing.
 
+### Updating a working SAM session
+
+If the three terminals already passed on 18 December, leave Terminal 1 running. The new UI reads the existing report from Terminal 3. Stop only Vite in Terminal 2 using Ctrl+C, apply the Git update, then use `npm --prefix frontend test` and `bash sam.sh ui`. The ZIP, API and dependencies are unchanged.
+
+Open **Benchmark** in the SAM bar to check the saved run time, baseline comparisons and latency. The panel reads a fixed local report through a Vite-only route. It makes no Lambda invocation. If the report is unavailable or differs from the checked-in cases, the panel explains how to create another. A new run is only needed for a missing report or new measurements.
+
+Select **Compare Delhi → Test forecast changes** below the comparison bars. Move the slider to zero, then ±1.75 and ±5 µg/m³. The close afternoon comparison can tie and reverse. The morning comparison holds at these settings. This calculation runs in the browser on the returned hourly data and does not change the original forecast or recommendation. [Method and assumptions](ARCHITECTURE.md#how-sensitive-is-the-choice).
+
 ## Clean checkout only
 
 On Linux x86_64, use Python 3.12 with venv, GNU Make, Node.js 22.24 or a compatible release, npm, Docker Engine running as your user and AWS SAM CLI. The local launcher needs no AWS CLI, cloud credentials, IAM policy, CloudShell, Java, Bedrock or external database. The reference laptop has SAM CLI 1.175.0 and Docker Engine 29.1.3. If `command -v make` is empty, install GNU Make with `sudo apt install make` on Pop!_OS.

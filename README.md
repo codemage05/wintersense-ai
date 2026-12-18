@@ -22,6 +22,11 @@ Use **Hyderabad**, **Compare Delhi** and **Strict limit** to reproduce the three
 
 **Verified locally on 18 December 2026** · The React planner returned the expected New Delhi comparison through SAM. All 96 scheduling cases matched the independent reference. Across 288 warm loopback requests, median latency was 25.051 ms and p95 was 34.094 ms. [Evaluation and limits](evaluation/README.md).
 
+### Explore the decision
+
+- Select **Compare Delhi → Test forecast changes**. Try ±1.75 and ±5 µg/m³. The 15:00 choice can trade places with 15:30 while retaining a large advantage over 07:00. These are hypothetical changes to hourly forecasts, with no probability attached.
+- Select **Benchmark** beside the SAM indicator to see the last matching local report. The timestamp, measurements and baseline counts come from your saved run. No login or hosted backend is needed.
+
 ## Python-only run on Pop!_OS
 
 From the extracted project folder, use Python 3.12 with venv, Node 22.24 or compatible and npm. No AWS credentials are needed. The first run needs internet for dependencies.
@@ -43,6 +48,7 @@ Open [the planner](http://127.0.0.1:8787). The script creates a virtual environm
 ```bash
 source .venv/bin/activate
 python -m pytest -q
+npm --prefix frontend test
 ruff check backend tests evaluation infrastructure sam-local
 python -m evaluation.benchmark
 git log --oneline
