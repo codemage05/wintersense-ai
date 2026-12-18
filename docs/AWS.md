@@ -2,6 +2,30 @@
 
 **18 December 2026, IST** · Keep the planner working while AWS reviews the account. CloudShell and Bedrock are blocked. Whether API Gateway, CloudFormation or Lambda will accept writes is unknown. No cloud resources were created by this update. The examples assume the existing Pop!_OS project, AWS CLI 2.44.2, profile `hackathon`, IAM user `hackathon-dev` and region `us-east-1`.
 
+## Current account · 18 December
+
+The account review left deployment blocked. Keep the account plan unchanged. Private billing information is omitted.
+
+**Use only the following commands for this account.** The existing launcher imports the corrected module. With the project directory open, run the default inspection first.
+
+```bash
+python3 -I wintersense-stack.py
+```
+
+This reads the identity, account plan and API inventory. It never creates an API or writes policy files. A success applies only to reads. Any 01-start permission already attached remains unchanged.
+
+**Optional empty API creation test.** If the inspection reports no existing project API and you are ready to test the approved resource creation, run this single command once.
+
+```bash
+python3 -I wintersense-stack.py --create-disabled-api
+```
+
+The test calls CreateApi with the project name and tag, HTTP protocol and [default endpoint disabled](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-disable-default-endpoint.html). It supplies no quick-create target, stage, route, custom domain or integration. This is a real AWS write. API Gateway can automatically create its service-linked role. No API traffic is requested. Estimated API Gateway cost for the unused API is USD 0 under [HTTP API pricing](https://aws.amazon.com/api-gateway/pricing/). This test does not activate a backend or prove that other services are unrestricted.
+
+On a verification message, stop AWS work and use the local rehearsal. If a response is ambiguous or the call times out, check API Gateway before retrying. After success the launcher saves the returned ID in the ignored wintersense-iam/target.json. It does not generate deployment or demo grants for this test. Once the check is complete, detach the temporary WinterSenseTerminal policy from hackathon-dev using the existing IAM administrator. To remove the unused API, open API Gateway in us-east-1 with that administrator, verify its ID against target.json, name wintersense-signed and Project tag WinterSense, confirm no routes or stages, then delete that API only. Keep shared roles and unrelated policies. Archive the local target file privately after confirming deletion.
+
+**Deployment remains on hold.** Sections 3–5 describe the original Free-plan deployment path for reference only. Do not run those commands on this Paid plan. The spending guard blocks ordinary creation, stack deployment, Lambda publication and the signed client. It does not disable manual actions in AWS. Bedrock remains off. [Paid plan terms](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html) permit charges outside credit coverage. [Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html) monitor spend with a delay. No personal charges have been authorised.
+
 ## 1. Run the app now, independently of AWS
 
 Use a new VS Code terminal. This reuses the existing frontend packages, virtual environment and Lambda ZIP. It can run alongside the standard server on port 8787.
@@ -74,7 +98,7 @@ Recheck applicable services, eligible usage, taxes and expiry in the account bef
 
 Avoid unapproved charges. Stop on a paid plan, an upgrade prompt or uncertain personal liability. At 1,000 small HTTP requests, 256 MB for one second each, 3,000 read units, 120 write units and 2 MB log ingestion, the estimate is about $0.007 before credits and free allowances. It excludes storage, extra traffic, retries, transfer and any applicable taxes. No significant extra expenditure is proposed.
 
-## 3. First cloud step from VS Code
+## 3. Free-plan reference only · first cloud step from VS Code
 
 Use another terminal while the rehearsal keeps running.
 
@@ -96,7 +120,7 @@ python3 -I wintersense-stack.py && python3 -I wintersense-stack.py --create-api
 
 If AWS reports a verification restriction, stop the AWS portion here. Use section 1. Do not repeatedly request creation or change identities. If AWS returns AccessDenied, identify the failed operation. A generic access denial by itself cannot distinguish an IAM deny from account restrictions. Inspect API Gateway once after an ambiguous timeout. Avoid duplicate creation. If the initial grant is no longer needed, detach it.
 
-## 4. Only after the empty API is confirmed
+## 4. Free-plan reference only · after ordinary API creation
 
 The launcher records the API ID and generates the deployment and demo policies. The first grant alone cannot deploy the remaining resources.
 
@@ -111,7 +135,7 @@ python3 -I wintersense-stack.py --create
 
 Wait for **Stack | CREATE_COMPLETE**. The script checks the saved developer and API, verifies that the API is empty, checks the exact role ARN, validates the template, requests rollback on failure and verifies the resulting stack ID and outputs. Review the role permissions in IAM before use. The script checks the ARN only. If creation stops, open [CloudFormation in N. Virginia](https://us-east-1.console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks) → wintersense → Events. Find the first failed resource, leaving account IDs and ARNs private. Rollback does not remove the API, role or user access.
 
-## 5. Release and verify
+## 5. Free-plan reference only · release and verify
 
 After CREATE_COMPLETE only, use the laptop with the deployment policy active.
 

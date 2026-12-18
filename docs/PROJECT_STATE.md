@@ -38,7 +38,7 @@ AWS milestone • infrastructure/template.yaml passed cfn-lint in us-east-1. Bui
 
 **CloudShell handoff** • infrastructure/stage.py checks the existing package and creates a local, ignored script with the reviewed template and a developer fingerprint. infrastructure/admin.py checks account, identity, active Free plan and template before an explicit create command. No change to the reviewed template or IAM grant. Tests in tests/test_stage.py include the generated script, blocked writes, sanitised failures and rollback handling. All 102 tests passed locally with AWS responses simulated. ZIP check, Ruff and cfn-lint passed. See docs/AWS.md for the deployment and teardown instructions.
 
-## Current handoff • 18 December IST
+## Earlier handoff • 18 December IST
 
 **Cloud status** • Riyaz reported that CloudShell environment creation and Bedrock inference are blocked by account verification. The existing Pop!_OS CLI profile hackathon is authenticated as hackathon-dev. Do not repeat authentication setup. No evidence of a resource creation attempt in this account. Last observed AWS inventory was empty for the project. Never describe a simulated check as deployment evidence.
 
@@ -53,3 +53,11 @@ AWS milestone • infrastructure/template.yaml passed cfn-lint in us-east-1. Bui
 **Rehearsal and resilience** • infrastructure/rehearse.py loads the existing verified Linux ZIP in an isolated Python worker on 127.0.0.1:8789. The UI labels the simulation, reports percent differences and offers an explicit dated replay after live data failure. evaluation/check_package.py compares the running ZIP to the independent reference and the stored results. On 17 December IST all 96 cases matched through 288 local HTTP requests, including 61 recommendations and 35 abstentions. A live request timed out, another succeeded and wrote a forecast to DynamoDB Local, and a restarted Python process reported a DynamoDB Local hit. Chromium passed at widths 1360 and 390 with simulated provider failure and replay recovery. On 18 December, 115 local tests passed including the deployment and local preview coverage. The recorded local tests do not establish real AWS authorisation, performance or event eligibility.
 
 **18 December • Pop!_OS laptop confirmation** • Riyaz ran evaluation.check_package successfully. All 96 scenarios matched with 61 recommendations and 35 abstentions. The 288 loopback HTTP calls measured 4.007 ms p50 and 5.148 ms p95. These are laptop replay timings only. infrastructure.stage verified the local package and developer identity, regenerated the launcher and prepared the first policy. It changed no AWS resources. 27 staging and policy tests passed again in Work. The next cloud step is administrative review and attachment of only the 01-start policy, then the local read-only check and empty HTTP API creation in us-east-1. IAM attachment, Free plan API read and creation are still unconfirmed.
+
+## Current handoff • paid-plan finding, 18 December IST
+
+The plan check superseded the earlier Free-plan assumption. The deployment guard stopped the operation before resource creation.
+
+Updated infrastructure/deploy.py, tests/test_stage.py and docs/AWS.md. The default launcher now inspects an active paid account without writing. The approved creation test is available separately with the default endpoint disabled, no integration, no routes and no stage. It requires a positive USD plan balance and never enables the stack. Already-attached grants are independent of the local checks. Ordinary deployment, publishing, the signed client and Bedrock remain on hold. Continue local work on 8789. Next evidence is the read-only result and, if used, the single disabled API test. Remove temporary access and clean up any idle API per docs/AWS.md.
+
+**Local regression** • 127 tests passed with mocked AWS calls, including the paid account response, zero and malformed balances, denial, verification blocks, repeat attempts and uncertain endpoint status. Ruff and offline ZIP verification passed.

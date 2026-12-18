@@ -294,3 +294,93 @@ def test_demo_grant_has_no_writes(box):
 def test_invalid_api_rejected():
     with pytest.raises(ValueError):
         policies.deploy(ACCOUNT, "*")
+
+
+PAID = dict(
+    PLAN,
+    accountPlanType="PAID",
+    accountPlanExpirationDate=None,
+    accountPlanRemainingCredits={"amount": 48.0, "unit": "USD"},
+)
+
+
+def test_paid_read_only(box, capsys):
+    box.replies["get-account-plan-state"] = PAID
+    box.run()
+    output = capsys.readouterr().out
+    assert ACCOUNT not in output and "PAID ACTIVE" in output and "USD 48.00" in output
+    assert [c[2] for c in box.calls] == [
+        "get-caller-identity",
+        "get-account-plan-state",
+        "get-apis",
+    ]
+    assert not (box.folder / "target.json").exists()
+
+
+@pytest.mark.parametrize("flag", ["--create-api", "--create"])
+def test_ordinary_writes_stay_blocked_for_paid_plans(box, flag):
+    box.replies["get-account-plan-state"] = PAID
+    with pytest.raises(SystemExit, match="Deployment blocked"):
+        box.run(flag)
+    assert len(box.calls) == 2
+    with pytest.raises(SystemExit, match="Deployment blocked"):
+        deploy.check_plan(PAID, ACCOUNT)
+
+
+def test_explicit_disabled_check_never_deploys(box, capsys):
+    disabled = API | {"DisableExecuteApiEndpoint": True}
+    box.replies.update({"get-account-plan-state": PAID, "create-api": disabled})
+    box.run("--create-disabled-api")
+    create = box.calls[-1]
+    assert create[2] == "create-api" and "--disable-execute-api-endpoint" in create
+    assert not {"--target", "--route-key", "--credentials-arn"}.intersection(create)
+    assert "default endpoint disabled" in capsys.readouterr().out
+    box.replies["get-apis"] = {"Items": [disabled]}
+    box.run()
+    with pytest.raises(SystemExit, match="already recorded"):
+        box.run("--create-disabled-api")
+    assert [c[2] for c in box.calls].count("create-api") == 1
+    assert not (box.folder / "02-deploy.json").exists()
+    assert not (box.folder / "03-demo.json").exists()
+
+
+@pytest.mark.parametrize(
+    "balance",
+    [
+        None,
+        {},
+        {"unit": "USD", "amount": 0},
+        {"unit": "USD", "amount": True},
+        {"unit": "USD", "amount": float("nan")},
+        {"unit": "USD", "amount": "48.0"},
+    ],
+)
+def test_no_disabled_check_for_invalid_balance(box, balance):
+    box.replies["get-account-plan-state"] = PAID | {
+        "accountPlanRemainingCredits": balance
+    }
+    with pytest.raises(SystemExit, match="positive USD"):
+        box.run("--create-disabled-api")
+    assert len(box.calls) == 2
+
+
+def test_disabled_check_uncertain_result(box):
+    box.replies["get-account-plan-state"] = PAID
+    with pytest.raises(SystemExit, match="unconfirmed"):
+        box.run("--create-disabled-api")
+    assert (box.folder / "target.json").exists()
+    assert not (box.folder / "02-deploy.json").exists()
+
+
+def test_paid_verification_refusal_is_not_retried(box):
+    box.replies.update(
+        {
+            "get-account-plan-state": PAID,
+            "create-api": "Account verification is in progress",
+        }
+    )
+    with pytest.raises(SystemExit, match="Stay local") as stop:
+        box.run("--create-disabled-api")
+    assert ACCOUNT not in str(stop.value)
+    assert [cmd[2] for cmd in box.calls].count("create-api") == 1
+    assert not (box.folder / "target.json").exists()
