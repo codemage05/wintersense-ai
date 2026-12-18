@@ -25,3 +25,7 @@ The 288 sequential local HTTP replay requests had a median of 2.570 ms and p95 o
 Run `python3 -m infrastructure.rehearse` and then `python3 -m evaluation.check_package` in a second project terminal with the virtual environment active. This exercises the packaged handler behind a local adapter for HTTP API events. All 96 scenarios are checked against the independent enumeration and compared with the stored case records, without changing them. Loopback timings exclude Lambda cold starts, API Gateway authorisation and network latency.
 
 In the 17 December 2026 run, the packaged handler matched all 96 stored cases, including 61 recommendations and 35 abstentions. A separate live request timed out, the next succeeded, and the DynamoDB Local record was reused after restarting Python. A single successful cache pair cannot establish typical performance.
+
+## AWS SAM local comparison
+
+Start the [SAM API](../docs/SAM.md) and run `bash sam.sh benchmark` from a different terminal. The same independent reference runs over the same 96 inputs. The client checks each response for the local runtime marker and an invocation ID before comparing the schedule. It checks all stored case records for equality before writing a separate timestamped report in `.aws-sam/sam-results.json`. The 288 measured requests exclude the preceding smoke checks. These warm loopback timings include SAM emulation overhead. They do not estimate deployed latency. Keep host-only, Python rehearsal, SAM Docker and cloud measurements separate.

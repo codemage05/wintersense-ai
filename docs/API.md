@@ -25,3 +25,7 @@ curl -fsS http://127.0.0.1:8787/health
 curl -fsS http://127.0.0.1:8787/recommendations -H 'Content-Type: application/json' \
   -d '{"location_id":1269843,"date":"2026-12-18","mode":"replay","duration":90,"earliest":"06:00","latest":"18:00","preferred":"07:00"}' | python3 -m json.tool
 ```
+
+## SAM local
+
+The same paths are available on `http://127.0.0.1:3000` after starting [SAM](SAM.md). The local adapter expects an HTTP API v2 event. It adds `x-wintersense-runtime: sam-local` and `x-wintersense-invocation` from the Lambda context. The latter is distinct from the planner-generated `request_id` in the JSON body. The SAM UI checks both headers before displaying results. The original server, Python rehearsal and proposed cloud handler have no SAM-only header requirement.

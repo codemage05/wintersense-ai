@@ -1,12 +1,26 @@
 # WinterSense AI
 
-**Better winter decisions, not just air-quality numbers.**
+**Find a lower-exposure time for a whole outdoor practice session.**
 
-A college captain needs 90 minutes of cricket practice between 06:00 and 18:00. WinterSense checks the whole session against regional PM2.5, precipitation and wind forecasts. It ranks viable starts, compares a preferred time and explains when it cannot recommend a window.
+A college captain needs 90 minutes of cricket practice between 06:00 and 18:00. WinterSense checks regional PM2.5, precipitation and wind forecasts for every overlapping hour. It ranks feasible starts, compares the preferred time and explains when no window qualifies.
 
-**Status on 17 December 2026** • Working local React and Python application. Eight Indian cities. Live Open-Meteo and clearly labelled forecast replay. DynamoDB Local verified. AWS deployment and real Bedrock inference remain unverified.
+**Why the full session matters** · In the 18 December New Delhi forecast replay, PM2.5 is lowest at 15:30. Starting half an hour earlier gives a lower 90-minute exposure proxy of 51.75 versus 53.50 µg·h/m³. The preferred 07:00 start scores 114.30. This comparison uses a saved regional forecast and cannot establish safety.
 
-## Run on Pop!_OS
+## AWS SAM local demo
+
+Eight Indian cities, labelled forecast replays and optional live Open-Meteo data. AWS SAM CLI builds the existing Python 3.12 Lambda package and provides local HTTP API v2 routes. Vite forwards React requests to the local runtime. The local mode uses deterministic explanations. Cloud deployment and Bedrock inference remain on hold.
+
+Follow [the SAM guide](docs/SAM.md) for first-time setup, including GNU Make, Docker and the Lambda ZIP. For a prepared checkout, run each command in a separate terminal at the project root.
+
+| Terminal | Command | Purpose |
+| --- | --- | --- |
+| 1 | `bash sam.sh start` | Validate, build, invoke three replays and start SAM on 3000. Leave running. |
+| 2 | `bash sam.sh ui` | Check the API and launch [React](http://127.0.0.1:5173/). |
+| 3 | `bash sam.sh benchmark` | Optional independent replay evaluation against the running API. |
+
+Use **Hyderabad**, **Compare Delhi** and **Strict limit** to reproduce the three decisions. No AWS account is required. The [project log](docs/PROJECT_STATE.md) distinguishes the verified SAM build and host checks from container execution pending on the laptop.
+
+## Python-only run on Pop!_OS
 
 From the extracted project folder, use Python 3.12 with venv, Node 22.24 or compatible and npm. No AWS credentials are needed. The first run needs internet for dependencies.
 
@@ -27,7 +41,7 @@ Open [the planner](http://127.0.0.1:8787). The script creates a virtual environm
 ```bash
 source .venv/bin/activate
 python -m pytest -q
-ruff check backend tests evaluation infrastructure
+ruff check backend tests evaluation infrastructure sam-local
 python -m evaluation.benchmark
 git log --oneline
 ```
@@ -48,7 +62,7 @@ The activity label records organiser intent. All activities use the same environ
 
 Dudekula Riyaz is the solo participant. OpenAI ChatGPT Work / Codex assisted with architecture, source code, UI, testing, research and documentation. Initial commits use the workspace Codex identity. Preserve that history and disclose assistance in the submission.
 
-Data adapted from Open-Meteo, Copernicus CAMS Global and GeoNames under CC BY 4.0. CAMS ENSEMBLE credited as required by Open-Meteo. See the data notes for links. Direct dependencies include React and Vite (MIT), Lucide React (ISC and MIT), Manrope (SIL OFL), Pydantic (MIT), HTTPX (BSD), Boto3 and AWS CRT (Apache-2.0), pytest and Ruff (MIT). Testing also used Playwright, Chromium, cfn-lint and Amazon DynamoDB Local. Third-party tools remain subject to their own licences. No licence for redistribution of original project code has been selected yet.
+Data adapted from Open-Meteo, Copernicus CAMS Global and GeoNames under CC BY 4.0. CAMS ENSEMBLE credited as required by Open-Meteo. See the data notes for links. Direct dependencies include React and Vite (MIT), Lucide React (ISC and MIT), Manrope (SIL OFL), Pydantic (MIT), HTTPX (BSD), Boto3 and AWS CRT (Apache-2.0), pytest and Ruff (MIT). Local builds use AWS SAM CLI (Apache-2.0). Testing also used Playwright, Chromium, cfn-lint and Amazon DynamoDB Local. Third-party tools remain subject to their own licences. No licence for redistribution of original project code has been selected yet.
 
 ## Rehearse with the actual Lambda package
 

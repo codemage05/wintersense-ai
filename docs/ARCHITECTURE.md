@@ -1,10 +1,14 @@
 # Decision path
 
-The UI and backend run together on loopback for local testing. The proposed AWS route replaces only the transport.
+React sends same-origin requests. SAM local uses Vite on port 5173 and a loopback HTTP API on 3000. Its small transport adapter adds the Lambda invocation ID then returns the existing handler response. The standalone Python server and proposed signed cloud path share the same planner.
 
 ```mermaid
 flowchart TD
-  UI[React planner] --> L[Local HTTP server]
+  UI["React planner"] --> VITE["Vite proxy"]
+  VITE --> SAM["SAM local HTTP API"]
+  SAM --> DOCKER["Docker · Python 3.12"]
+  DOCKER --> F
+  UI --> L["Local Python server"]
   UI -. planned .-> PXY[Local SigV4 signer]
   PXY --> G[API Gateway with IAM]
   G --> F[Lambda handler]
