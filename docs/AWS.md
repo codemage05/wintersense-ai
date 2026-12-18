@@ -191,3 +191,9 @@ python3 -m infrastructure.rehearse --dynamodb-local
 ```
 
 The setup script pins the endpoint to loopback. The literal dummy signing values for the local simulator cannot authenticate to AWS. Select Live forecast, then open the evidence panel. Restart just the Python server with the same variables and repeat the same city within 15 minutes. Look for DynamoDB Local write followed by DynamoDB Local hit. Ctrl+C stops both processes and discards the simulated table.
+
+## After a CreateApi denial
+
+Do not repeat creation. Run `python3 -I infrastructure/diagnose.py` or use the identical standalone wintersense-diagnose.py file. It uses the existing hackathon profile and us-east-1. The read operations are STS GetCallerIdentity, API Gateway GET /apis, IAM ListAttachedUserPolicies, GetPolicy, GetPolicyVersion and GetRole, and CloudTrail LookupEvents. Missing access to one read leaves that check inconclusive. Do not add permissions just to diagnose. The script compares the active directly attached policy to the starter policy. A match does not test effective permission, boundaries or restrictions. A missing service role alone does not establish causality.
+
+The [API Gateway CloudTrail guide](https://docs.aws.amazon.com/apigateway/latest/developerguide/cloudtrail.html) covers Event history. The script looks at up to 50 CreateApi events in the past 48 hours and checks the source, caller, region and project name. Unnamed events are flagged separately. If the event is unavailable, use the existing administrator console in N. Virginia → CloudTrail → Event history → Event name → CreateApi. Check the event privately. Do not create a trail or Lake store for this check. Avoid sharing raw event records, credentials, IPs, account IDs or ARNs.
