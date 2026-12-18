@@ -29,3 +29,9 @@ In the 17 December 2026 run, the packaged handler matched all 96 stored cases, i
 ## AWS SAM local comparison
 
 Start the [SAM API](../docs/SAM.md) and run `bash sam.sh benchmark` from a different terminal. The same independent reference runs over the same 96 inputs. The client checks each response for the local runtime marker and an invocation ID before comparing the schedule. It checks all stored case records for equality before writing a separate timestamped report in `.aws-sam/sam-results.json`. The 288 measured requests exclude the preceding smoke checks. These warm loopback timings include SAM emulation overhead. They do not estimate deployed latency. Keep host-only, Python rehearsal, SAM Docker and cloud measurements separate.
+
+### Recorded laptop run · 18 December 2026
+
+On Pop!_OS with SAM CLI 1.175.0 and Docker Engine 29.1.3, the acceptance checks passed and the benchmark reproduced all 96 reference decisions. Of 61 recommendations, all met the encoded scheduling constraints. Each of the 35 abstentions matched an empty feasible set. The 288 warm local API calls measured p50 of 25.051 ms and p95 of 34.094 ms. These numbers come from the laptop terminal summary. The full local report is ignored by Git.
+
+This tests the HTTP integration, scheduling and abstention rules on recorded forecasts. The reference and planner share normalised input data. Agreement cannot tell us whether the regional forecast predicted actual air quality at a field, how much anyone inhaled or what deployed latency would be.

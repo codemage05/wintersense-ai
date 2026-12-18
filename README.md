@@ -18,7 +18,9 @@ Follow [the SAM guide](docs/SAM.md) for first-time setup, including GNU Make, Do
 | 2 | `bash sam.sh ui` | Check the API and launch [React](http://127.0.0.1:5173/). |
 | 3 | `bash sam.sh benchmark` | Optional independent replay evaluation against the running API. |
 
-Use **Hyderabad**, **Compare Delhi** and **Strict limit** to reproduce the three decisions. No AWS account is required. The [project log](docs/PROJECT_STATE.md) distinguishes the verified SAM build and host checks from container execution pending on the laptop.
+Use **Hyderabad**, **Compare Delhi** and **Strict limit** to reproduce the three decisions. No AWS account is required. The [project log](docs/PROJECT_STATE.md) records the Pop!_OS Docker run and separates it from the host-only development checks.
+
+**Verified locally on 18 December 2026** · The React planner returned the expected New Delhi comparison through SAM. All 96 scheduling cases matched the independent reference. Across 288 warm loopback requests, median latency was 25.051 ms and p95 was 34.094 ms. [Evaluation and limits](evaluation/README.md).
 
 ## Python-only run on Pop!_OS
 

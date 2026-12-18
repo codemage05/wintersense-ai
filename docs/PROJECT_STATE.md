@@ -74,10 +74,16 @@ Added the local SAM template, ZIP-based Makefile target, HTTP API v2 transport m
 
 **Read-only cloud follow-up** • Reviewed the actual CreateApi arguments and starter conditions against AWS's API Gateway V2 permissions reference. No static mismatch identified. The optional `python3 -I infrastructure/diagnose.py --related` adds a recorded tag check, user boundary indicator and narrowly timed service-linked-role event search. Tested with synthetic AWS responses only. The reason for denial remains unknown. No grants, charges, account calls or resource creation from Work. The original CloudFormation, release checks and account protections are unchanged.
 
-## Current handoff • 18 December 2026 IST
+## SAM handoff • 18 December 2026 IST
 
 **Ready for laptop verification** • See [SAM.md](SAM.md) for the exact terminal order and [DEMO.md](DEMO.md) for the 2 minute 40 second recording plan. Use the existing project and ZIP. Run `bash sam.sh start`, then `bash sam.sh ui` in a second terminal once the API listens. Run `bash sam.sh benchmark` in a third. Await evidence from actual Docker invocations, the live SAM HTTP listener, the React request ID match and the independent SAM benchmark before claiming those results.
 
 **Work verification** • From a separate clean checkout, installed the locked Python and Node dependencies, passed 150 tests, recreated the Linux ZIP, passed both forms of SAM validation and the Makefile build, verified ZIP contents and all three isolated host replays, built the standard React UI and passed 96 cases over 288 requests on the original Python rehearsal. Ruff passed. The two SAM Docker commands stopped because Work has no container runtime. The earlier SAM routing harness used host Python only. No public release, video upload, AWS write or submission. The separate cloud path remains paused.
 
 **Laptop SAM HTTP evidence · 21:39 IST** • Riyaz ran all three terminals. The Terminal 1 excerpt starts mid-stream. It contains 100 successful POST /recommendations responses on loopback and 99 distinct, complete START/END/REPORT sequences for the warm Python 3.12 Planner. No failures appear in the excerpt. This confirms the SAM local HTTP handler ran on the laptop. Startup lines and the individual CLI invocation results are outside the excerpt. Check Terminal 3's final summary for the full 96-case comparison and match a fresh React request ID in Terminal 1. No rerun needed if those results are available. Cloud status remains unchanged.
+
+## Laptop verification • 18 December 2026 IST
+
+**End-to-end SAM local confirmed.** Riyaz's Terminal 2 passed health, locations, Hyderabad, Delhi, the strict ceiling and invalid-request checks before Vite started in SAM mode on 5173. The screenshot shows the New Delhi forecast replay, a Lambda invocation ID, 15:00–16:30 and the expected 51.75 versus 114.30 and 53.50. The earlier log covers a different time, so the exact screenshot ID has not been paired with a terminal line. No standalone CLI invocation transcript was supplied.
+
+**Terminal 3** • The laptop SAM benchmark matched 96 of 96 scheduling cases, 61 recommendations and 35 abstentions. 288 warm loopback requests measured 25.051 ms p50 and 34.094 ms p95. The user's local report remains in the ignored .aws-sam directory. The terminal summary is the source for the measurements here. Work did not run a Docker engine. Keep this successful version available during further UI work. No cloud deployment, paid resources, Nova inference, external publication or submission in this step.
