@@ -26,6 +26,7 @@ import "./style.css";
 
 import scenarios from "./scenarios.json";
 import Sensitivity from "./Sensitivity.jsx";
+import Benchmark from "./Benchmark.jsx";
 
 const sam = import.meta.env.MODE === "sam";
 const base = sam ? "" : import.meta.env.VITE_API_BASE || "";
@@ -813,6 +814,7 @@ function App() {
                         : "HTTP API v2"}
               </span>
             </div>
+            <Benchmark />
             <div className="presets" role="group" aria-label="Replay examples">
               {scenarios.cases.map((item, i) => {
                 const next = preset(item);

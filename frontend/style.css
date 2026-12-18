@@ -869,3 +869,116 @@ dialog.sensitivity {
     font-size: 17px;
   }
 }
+.report-open {
+  margin-right: auto;
+  padding: 6px 10px;
+  border-radius: 7px;
+}
+.report-open:hover {
+  background: #edf7f5;
+}
+dialog.report {
+  width: min(500px, 94%);
+  font-size: 14px;
+}
+.report .row {
+  flex-wrap: wrap;
+}
+.report p {
+  font-size: 13px;
+  margin-top: 6px;
+}
+.report-total {
+  padding: 17px 20px;
+  margin: 18px 0;
+  background: #103f46;
+  color: #e5f5ee;
+  border-radius: 12px;
+  font-size: 13px;
+}
+.report-total strong {
+  display: block;
+  font-size: 25px;
+  line-height: 1.4;
+  color: white;
+  margin-bottom: 4px;
+}
+.report h3 {
+  font-size: 15px;
+  margin: 18px 0 2px;
+}
+.win-count {
+  margin: 14px 0;
+  font-size: 13px;
+}
+.win-count .track {
+  margin-top: 7px;
+  height: 7px;
+}
+.win-count .track span {
+  background: var(--teal);
+  height: 7px;
+}
+.latency {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font-size: 13px;
+  margin: 8px 0 16px;
+}
+.report small {
+  display: block;
+  line-height: 1.6;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 1000px) {
+  .sam-bar {
+    flex-wrap: wrap;
+  }
+  .presets button {
+    padding: 10px 6px;
+  }
+}
+@media (max-width: 880px) {
+  .sam-bar {
+    flex-direction: row;
+    align-items: center;
+    padding: 10px 12px;
+  }
+  .sam-status {
+    padding-left: 4px;
+  }
+  .report-open {
+    margin-left: auto;
+    margin-right: 0;
+  }
+  .presets {
+    width: 100%;
+  }
+  .presets button {
+    flex: 1;
+  }
+}
+@media (max-width: 490px) {
+  .sam-status {
+    flex-wrap: wrap;
+    max-width: 51%;
+    gap: 3px 8px;
+  }
+  .sam-status > span:last-child {
+    width: 100%;
+    padding-left: 16px;
+    border-left: 0;
+    font-size: 11px;
+  }
+  .presets button {
+    padding: 10px 1px;
+  }
+  .report-open {
+    padding: 6px 2px;
+  }
+  dialog.report {
+    padding: 17px;
+  }
+}

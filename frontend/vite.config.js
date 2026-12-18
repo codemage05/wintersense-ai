@@ -1,5 +1,7 @@
+import { localReport } from "./localReport.js";
 import { defineConfig } from "vite";
 export default defineConfig(({ mode }) => ({
+  plugins: mode === "sam" ? [localReport()] : [],
   server: {
     proxy: {
       "^/(locations|recommendations|health)(?:[?]|$)":
