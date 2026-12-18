@@ -75,3 +75,7 @@ Data adapted from Open-Meteo, Copernicus CAMS Global and GeoNames under CC BY 4.
 ## Rehearse with the actual Lambda package
 
 From the project root with the virtual environment active and the UI and ZIP already built, run `python3 -m infrastructure.rehearse`. Open [the local rehearsal](http://127.0.0.1:8789). Use `python3 -m evaluation.check_package` in a second terminal to verify all 96 scheduling cases. No AWS credentials, inference or hosted services are needed for replay. Only live forecasts call Open-Meteo. See [AWS.md](docs/AWS.md) for the local terminal deployment, IAM review and teardown. The standard UI on port 8787 and the signed AWS client on port 8788 are separate modes.
+
+## About this review copy
+
+The event history was filtered in a separate checkout for privacy. It preserves the original order, authors, dates and commit messages. Affected Git identifiers differ. Account amounts and personal expiry dates were removed from the notes, corresponding tests use example amounts and dates, and the optional deployment check uses the earlier event close as its review cutoff. The planner, SAM implementation, frontend, evaluation data and weather replays are unchanged. Cloud deployment remains on hold.
