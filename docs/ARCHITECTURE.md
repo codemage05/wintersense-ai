@@ -58,3 +58,9 @@ The comparison panel stress-tests two fixed, equal-duration sessions at a time. 
 For hour i let cᵢ be its PM2.5 concentration, aᵢ the chosen session's overlap in hours, and bᵢ the comparison session's overlap. The margin is the comparison proxy minus the chosen proxy. Each term is (bᵢ − aᵢ) × cᵢ. For a slider value q the allowed concentration in an hour runs from max(0, cᵢ − q) to cᵢ + q. To minimise the margin, use the lower endpoint for positive coefficients and the upper endpoint for negative coefficients. This is exact for independent bounded changes because every summand is linear. Shared minutes cancel. A positive minimum preserves the ordering, zero permits a tie and a negative minimum permits the other session to score lower.
 
 For New Delhi at 15:00 versus 15:30 the hour from 15:30 to 16:30 cancels entirely. The two remaining half-hours give a nominal margin of 1.75 µg·h/m³. A ±1.75 µg/m³ change can produce a tie. At ±5 µg/m³ a reversal of up to 3.25 µg·h/m³ is possible. Against the non-overlapping 07:00 start the 15:00 session retains a margin of at least 47.55 µg·h/m³ under the same assumption. Each comparison is independent. A positive margin against one baseline cannot prove that the chosen start stays globally optimal.
+
+## Next engineering questions
+
+1. How often do later forecast runs change the recommendation? Retain successive, timestamped forecasts and measure start-time changes before considering a re-planning alert.
+2. How well do forecasts describe the field? Compare against independently sourced, time-aligned monitors where licence and station coverage permit. Report missingness and spatial separation alongside errors.
+3. Would generated wording help organisers? First compare the deterministic explanation with a bounded evidence selector for factual correctness, latency and readability. The scheduler retains final authority.
