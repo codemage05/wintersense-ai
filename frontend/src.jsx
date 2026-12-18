@@ -24,20 +24,36 @@ import {
 import "@fontsource-variable/manrope";
 import "./style.css";
 
-const base = import.meta.env.VITE_API_BASE || "";
-const defaults = {
-  location_id: 1269843,
-  activity: "Cricket",
-  duration: 90,
-  earliest: "06:00",
-  latest: "18:00",
-  preferred: "07:00",
-  max_precip_mm: 0.5,
-  max_wind_kmh: 30,
-  max_pm25: "",
-  mode: "replay",
-  date: "2026-12-18",
-};
+import scenarios from "./scenarios.json";
+
+const sam = import.meta.env.MODE === "sam";
+const base = sam ? "" : import.meta.env.VITE_API_BASE || "";
+const preset = ({ location_id, max_pm25 }) => ({
+  ...scenarios.plan,
+  location_id,
+  max_pm25: max_pm25 ?? "",
+});
+const defaults = preset(scenarios.cases[0]);
+const connectionError = sam
+  ? "SAM local did not respond as expected. Check Terminal 1 on port 3000 and retry."
+  : "Could not reach the planner. Check the connection and retry.";
+
+async function planner(path, options = {}) {
+  const response = await fetch(base + path, {
+    ...options,
+    signal: AbortSignal.timeout(sam ? 35000 : 26000),
+  });
+  const invocation = response.headers.get("x-wintersense-invocation");
+  if (
+    sam &&
+    (response.headers.get("x-wintersense-runtime") !== "sam-local" ||
+      !invocation)
+  )
+    throw new Error(connectionError);
+  const data = await response.json();
+  if (!response.ok && !data.error) throw new Error(connectionError);
+  return sam ? { ...data, invocation } : data;
+}
 const stamp = (s) =>
   new Date(s).toLocaleString("en-GB", {
     timeZone: "Asia/Kolkata",
@@ -172,7 +188,7 @@ function Form({ p, set, catalog, run, busy }) {
           [["", "No preference"], ...times],
           <Clock3 size={17} />,
         )}
-        <details>
+        <details open={p.max_pm25 !== "" || undefined}>
           <summary>
             <SlidersHorizontal size={16} />
             Weather & air limits
@@ -405,6 +421,45 @@ function Graph({ r }) {
     </section>
   );
 }
+function Comparison({ r }) {
+  const pref = r.baselines.preferred?.window;
+  const low = r.baselines.lowest_start?.window;
+  if (!pref || pref.start === r.best.start) return null;
+  const rows = [["Preferred", pref]];
+  if (low && low.start !== r.best.start && low.start !== pref.start)
+    rows.push(["Lowest at start", low]);
+  rows.push(["Full session", r.best]);
+  const scale = Math.max(...rows.map(([, w]) => w.proxy));
+  return (
+    <section className="card comparison">
+      <div className="row">
+        <h2>Session exposure proxy</h2>
+        <small>µg·h/m³</small>
+      </div>
+      {rows.map(([label, w]) => (
+        <div className="baseline" key={label}>
+          <span>{label}</span>
+          <time>{hh(w.start)}</time>
+          <span className="track" aria-hidden="true">
+            <span
+              style={{ width: (scale ? (100 * w.proxy) / scale : 0) + "%" }}
+            />
+          </span>
+          <b>{w.proxy.toFixed(2)}</b>
+        </div>
+      ))}
+      {rows.length === 3 &&
+        low.start_pm25 < r.best.start_pm25 &&
+        low.proxy > r.best.proxy && (
+          <p>
+            PM2.5 starts lower at {hh(low.start)}, but over {r.request.duration}{" "}
+            minutes the {hh(r.best.start)} session scores{" "}
+            {(low.proxy - r.best.proxy).toFixed(2)} µg·h/m³ lower.
+          </p>
+        )}
+    </section>
+  );
+}
 function Evidence({ r }) {
   const p = r.provenance,
     c = r.counts;
@@ -475,7 +530,13 @@ function Evidence({ r }) {
         </div>
       )}
       <small>
-        Request {r.request_id} · {r.processing_ms} ms
+        Planner request {r.request_id} · {r.processing_ms} ms
+        {sam && (
+          <>
+            <br />
+            SAM local · Lambda request {r.invocation} · HTTP API v2
+          </>
+        )}
       </small>
     </details>
   );
@@ -559,6 +620,12 @@ function Result({ r, run, replay }) {
             {canReplay ? "Live forecast unavailable" : "No recommendation"}
           </h2>
           <p>{r.explanation}</p>
+          {r.reason === "pm_limit" && c.pm_limit === c.total && (
+            <p className="exclusion">
+              <strong>0 of {c.total} starts fit</strong> · PM2.5 ceiling{" "}
+              {r.request.max_pm25} µg/m³
+            </p>
+          )}
           <div className="retry-actions">
             <button className="link" onClick={run}>
               Try again <RotateCcw size={15} />
@@ -579,6 +646,7 @@ function Result({ r, run, replay }) {
           {r.request.max_pm25 == null ? "No PM2.5 ceiling is set." : ""}
         </span>
       </div>
+      {w && <Comparison r={r} />}
       {r.series.length > 0 && <Graph r={r} />}
       {w && (
         <section className="card alt">
@@ -628,19 +696,16 @@ function App() {
     ])
       body[k] = plan[k] === "" ? null : Number(plan[k]);
     try {
-      const res = await fetch(base + "/recommendations", {
+      const json = await planner("/recommendations", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
-        signal: AbortSignal.timeout(26000),
       });
-      const json = await res.json();
       if (n !== seq.current) return;
-      if (!res.ok) fail(json.error);
+      if (json.error) fail(json.error);
       else result(json);
     } catch {
-      if (n === seq.current)
-        fail("Could not reach the planner. Check the connection and retry.");
+      if (n === seq.current) fail(connectionError);
     } finally {
       if (n === seq.current) wait(false);
     }
@@ -653,13 +718,13 @@ function App() {
     fail("");
   }
   useEffect(() => {
-    fetch(base + "/locations")
-      .then((r) => r.json())
+    planner("/locations")
       .then((c) => {
+        if (!c.locations?.length) throw new Error();
         load(c);
         run(defaults);
       })
-      .catch(() => fail("Unable to load city list."));
+      .catch(() => fail(sam ? connectionError : "Unable to load city list."));
   }, []);
   const replayDate = catalog?.replay?.includes(p.date)
     ? p.date
@@ -729,6 +794,46 @@ function App() {
             ))}
           </div>
         </div>
+        {sam && (
+          <section className="sam-bar" aria-label="Local SAM demonstration">
+            <div className="sam-status">
+              <span className={error ? "problem" : catalog ? "ready" : ""} />
+              <strong>AWS SAM local</strong>
+              <span>
+                {error
+                  ? "Check request"
+                  : !catalog
+                    ? "Connecting…"
+                    : busy
+                      ? "Invoking…"
+                      : r
+                        ? "Lambda · " + r.invocation.slice(0, 8)
+                        : "HTTP API v2"}
+              </span>
+            </div>
+            <div className="presets" role="group" aria-label="Replay examples">
+              {scenarios.cases.map((item, i) => {
+                const next = preset(item);
+                return (
+                  <button
+                    key={item.id}
+                    disabled={!catalog || busy}
+                    aria-pressed={Object.keys(next).every(
+                      (k) => String(p[k]) === String(next[k]),
+                    )}
+                    onClick={() => {
+                      set(next);
+                      run(next);
+                    }}
+                  >
+                    <span aria-hidden="true">0{i + 1}</span>
+                    {item.label}
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+        )}
         <div className="layout">
           {catalog && <Form {...{ p, set, catalog, run, busy }} />}
           <div className="results" aria-live="polite">

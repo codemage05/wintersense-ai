@@ -665,3 +665,123 @@ a {
 .retry-actions button {
   text-align: left;
 }
+.sam-bar,
+.sam-status,
+.presets {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sam-bar {
+  justify-content: space-between;
+  margin: -5px 0 20px;
+  padding: 10px 12px 10px 19px;
+  background: white;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  font-size: 13px;
+}
+.sam-status > span:first-child {
+  width: 8px;
+  height: 8px;
+  border-radius: 100%;
+  background: #99a8aa;
+}
+.sam-status span.ready {
+  background: #008476;
+  box-shadow: 0 0 0 4px #e0f5ee;
+}
+.sam-status span.problem {
+  background: #a05400;
+}
+.sam-status > span:last-child {
+  color: var(--muted);
+  border-left: 1px solid var(--line);
+  padding-left: 10px;
+  font-size: 12px;
+}
+.presets {
+  gap: 4px;
+}
+.presets button {
+  padding: 9px 12px;
+  border-radius: 8px;
+  justify-content: center;
+  font-size: 13px;
+}
+.presets button span {
+  font-size: 11px;
+  color: var(--muted);
+}
+.presets button[aria-pressed="true"] {
+  background: #e0f3ed;
+  color: #006459;
+}
+.presets button:hover {
+  background: #eef7f5;
+}
+.baseline {
+  display: grid;
+  grid-template-columns: 110px 48px 1fr 53px;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 14px;
+}
+.baseline b {
+  text-align: right;
+}
+.track,
+.track span {
+  display: block;
+  background: #f0f5f4;
+  border-radius: 10px;
+  height: 9px;
+}
+.track span {
+  background: #97bcb8;
+}
+.baseline:last-of-type {
+  font-weight: 750;
+  color: #066e66;
+}
+.baseline:last-of-type .track span {
+  background: var(--teal);
+}
+.comparison p,
+.exclusion {
+  padding-top: 12px;
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+@media (max-width: 820px) {
+  .sam-bar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 13px 8px 8px;
+  }
+  .sam-status {
+    padding-left: 10px;
+    gap: 8px;
+  }
+  .presets button {
+    flex: 1;
+    font-size: 12px;
+    padding: 10px 2px;
+  }
+}
+@media (max-width: 560px) {
+  .presets button span {
+    display: none;
+  }
+  .baseline {
+    grid-template-columns: 97px 35px 1fr 44px;
+    font-size: 12px;
+    gap: 5px;
+  }
+  .comparison h2 {
+    font-size: 16px;
+  }
+}
