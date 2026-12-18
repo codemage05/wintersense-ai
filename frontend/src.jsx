@@ -25,6 +25,7 @@ import "@fontsource-variable/manrope";
 import "./style.css";
 
 import scenarios from "./scenarios.json";
+import Sensitivity from "./Sensitivity.jsx";
 
 const sam = import.meta.env.MODE === "sam";
 const base = sam ? "" : import.meta.env.VITE_API_BASE || "";
@@ -457,6 +458,7 @@ function Comparison({ r }) {
             {(low.proxy - r.best.proxy).toFixed(2)} µg·h/m³ lower.
           </p>
         )}
+      <Sensitivity r={r} alternatives={rows.slice(0, -1)} />
     </section>
   );
 }
