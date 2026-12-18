@@ -2,6 +2,7 @@ import React, { useRef, useState } from "react";
 import { ChartNoAxesColumn, X } from "lucide-react";
 
 function Report({ data }) {
+  const low = data.comparisons.lowest_start;
   const when = new Date(data.measuredAt).toLocaleString("en-GB", {
     timeZone: "Asia/Kolkata",
     day: "numeric",
@@ -52,6 +53,11 @@ function Report({ data }) {
           </div>
         );
       })}
+      <p>
+        Against the earliest start with minimum PM2.5, the remaining{" "}
+        {low.pairs - low.strictly_lower} pairs tied. Mean reduction across all{" "}
+        {low.pairs} pairs was {low.mean_delta.toFixed(3)} µg·h/m³.
+      </p>
       <h3>Warm local API · {data.requests} requests</h3>
       <div className="latency">
         <span>

@@ -34,6 +34,10 @@ test("Delhi afternoon comparison cancels the shared hour and can reverse", () =>
     original: 1.75,
   });
 });
+test("Delhi demonstration at ±5.5 keeps the morning margin but can reverse the afternoon pair", () => {
+  assert.equal(compareShift(best, pref, series, 5.5).minimum, 46.05);
+  assert.equal(compareShift(best, low, series, 5.5).minimum, -3.75);
+});
 test("A session compared with itself always ties", () => {
   assert.deepEqual(compareShift(best, best, series, 25), {
     minimum: 0,

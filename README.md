@@ -2,15 +2,17 @@
 
 **Find a lower-exposure time for a whole outdoor practice session.**
 
-A college captain needs 90 minutes of cricket practice between 06:00 and 18:00. WinterSense checks regional PM2.5, precipitation and wind forecasts for every overlapping hour. It ranks feasible starts, compares the preferred time and explains when no window qualifies.
+A college captain has one ground and needs 90 minutes of cricket practice between 06:00 and 18:00. WinterSense checks regional PM2.5, precipitation and wind forecasts for every overlapping hour. It ranks feasible starts, compares the preferred time and explains when no window qualifies.
 
-**Why the full session matters** · In the 18 December New Delhi forecast replay, PM2.5 is lowest at 15:30. Starting half an hour earlier gives a lower 90-minute exposure proxy of 51.75 versus 53.50 µg·h/m³. The preferred 07:00 start scores 114.30. This comparison uses a saved regional forecast and cannot establish safety.
+This is a timing-focused variation on [Winter Hacks’ Clear Air Window](https://www.wemakedevs.org/aws/winter). We use one regional forecast per city. We cannot compare grounds or report station freshness. WinterSense AI is the project name. The application uses deterministic scheduling on external model forecasts. It trains no model and calls no generative model in this demo.
+
+**Why the full session matters** · In the 18 December New Delhi forecast replay, the earliest feasible start with the lowest starting PM2.5 is 15:30. Starting half an hour earlier gives a lower 90-minute exposure proxy of 51.75 versus 53.50 µg·h/m³. The preferred 07:00 start scores 114.30. This comparison uses a saved regional forecast and cannot establish safety.
 
 ## AWS SAM local demo
 
 Eight Indian cities, labelled forecast replays and optional live Open-Meteo data. AWS SAM CLI builds the existing Python 3.12 Lambda package and provides local HTTP API v2 routes. Vite forwards React requests to the local runtime. The local mode uses deterministic explanations. Cloud deployment and Bedrock inference remain on hold.
 
-Follow [the SAM guide](docs/SAM.md) for first-time setup, including GNU Make, Docker and the Lambda ZIP. For a prepared checkout, run each command in a separate terminal at the project root.
+Start with [the clean checkout steps](docs/SAM.md#clean-checkout-only) for first-time setup, including GNU Make, Docker and the Lambda ZIP. For a prepared checkout, run each command in a separate terminal at the project root.
 
 | Terminal | Command | Purpose |
 | --- | --- | --- |
@@ -20,11 +22,11 @@ Follow [the SAM guide](docs/SAM.md) for first-time setup, including GNU Make, Do
 
 Use **Hyderabad**, **Compare Delhi** and **Strict limit** to reproduce the three decisions. No AWS account is required. The [project log](docs/PROJECT_STATE.md) records the Pop!_OS Docker run and separates it from the host-only development checks.
 
-**Verified locally on 18 December 2026** · The React planner returned the expected New Delhi comparison through SAM. All 96 scheduling cases matched the independent reference. Across 288 warm loopback requests, median latency was 25.051 ms and p95 was 34.094 ms. [Evaluation and limits](evaluation/README.md).
+**Earlier laptop run on 18 December 2026** · The React planner returned the expected New Delhi comparison through SAM. All 96 scheduling cases matched a second calculation on the same inputs. The planner beat the earliest minimum-PM2.5 start in 20 of 61 feasible cases and tied in 41. The mean reduction was 0.377 µg·h/m³, with a median of zero. Of 35 abstentions, 24 used a deliberately extreme ceiling. Across 288 warm loopback requests, median latency was 25.051 ms and p95 was 34.094 ms. [Evaluation and limits](evaluation/README.md).
 
 ### Explore the decision
 
-- Select **Compare Delhi → Test forecast changes**. Try ±1.75 and ±5 µg/m³. The 15:00 choice can trade places with 15:30 while retaining a large advantage over 07:00. These are hypothetical changes to hourly forecasts, with no probability attached.
+- Select **Compare Delhi → Test forecast changes**. Try ±1.75 and ±5.5 µg/m³. The 15:00 choice can trade places with 15:30 while retaining a large advantage over 07:00. These are hypothetical changes to hourly forecasts, with no probability attached.
 - Select **Benchmark** beside the SAM indicator to see the last matching local report. The timestamp, measurements and baseline counts come from your saved run. No login or hosted backend is needed.
 
 ## Python-only run on Pop!_OS
@@ -51,6 +53,7 @@ python -m pytest -q
 npm --prefix frontend test
 ruff check backend tests evaluation infrastructure sam-local
 python -m evaluation.benchmark
+python -m evaluation.replay_audit
 git log --oneline
 ```
 
@@ -68,9 +71,9 @@ The activity label records organiser intent. All activities use the same environ
 
 ## Credits and disclosure
 
-Dudekula Riyaz is the solo participant. OpenAI ChatGPT Work / Codex assisted with architecture, source code, UI, testing, research and documentation. Initial commits use the workspace Codex identity. Preserve that history and disclose assistance in the submission.
+Dudekula Riyaz is the solo participant. He chose the project and local AWS direction, configured the laptop environment, ran the SAM workflow and benchmark, and reviewed the UI and results. **All 29 commits in the review snapshot ending at `a442087` list Codex as both Git author and committer.** The subsequent pre-submission audit changes also use that identity. OpenAI ChatGPT Work / Codex generated substantial portions of the design, implementation, tests, UI and documentation and assisted with research and review. The Git history records the actual workspace identity.
 
-Data adapted from Open-Meteo, Copernicus CAMS Global and GeoNames under CC BY 4.0. CAMS ENSEMBLE credited as required by Open-Meteo. See the data notes for links. Direct dependencies include React and Vite (MIT), Lucide React (ISC and MIT), Manrope (SIL OFL), Pydantic (MIT), HTTPX (BSD), Boto3 and AWS CRT (Apache-2.0), pytest and Ruff (MIT). Local builds use AWS SAM CLI (Apache-2.0). Testing also used Playwright, Chromium, cfn-lint and Amazon DynamoDB Local. Third-party tools remain subject to their own licences. No licence for redistribution of original project code has been selected yet.
+Data adapted from Open-Meteo, Copernicus CAMS Global and GeoNames under CC BY 4.0. CAMS ENSEMBLE credited as required by Open-Meteo. See the [data notes](docs/DATA.md) for sources, changes and licence links. Direct dependencies include React and Vite (MIT), Lucide React (ISC and MIT), Manrope (SIL OFL), Pydantic (MIT), HTTPX (BSD), Boto3 and the cloud-only AWS CRT (Apache-2.0), pytest, Prettier and Ruff (MIT). Local builds use AWS SAM CLI (Apache-2.0). Testing also used Playwright, Chromium, cfn-lint and Amazon DynamoDB Local. Third-party tools remain subject to their own licences. No licence for redistribution of original project code has been selected yet.
 
 ## Rehearse with the actual Lambda package
 
@@ -78,4 +81,4 @@ From the project root with the virtual environment active and the UI and ZIP alr
 
 ## About this review copy
 
-The event history was filtered in a separate checkout for privacy. It preserves the original order, authors, dates and commit messages. Affected Git identifiers differ. Account amounts and personal expiry dates were removed from the notes, corresponding tests use example amounts and dates, and the optional deployment check uses the earlier event close as its review cutoff. The planner, SAM implementation, frontend, evaluation data and weather replays are unchanged. Cloud deployment remains on hold.
+The event history was filtered in a separate checkout for privacy. It preserves the original order, authors, dates and commit messages. Affected Git identifiers differ. Account amounts and personal expiry dates were removed from the notes, corresponding tests use example amounts and dates, and the optional deployment check uses the earlier event close as its review cutoff. The privacy pass did not change the planner, local SAM implementation, frontend, evaluation data or weather replays. Subsequent audit changes to the UI, test harness and documentation are recorded separately in Git. Cloud deployment remains on hold.

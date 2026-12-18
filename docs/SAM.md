@@ -2,14 +2,15 @@
 
 SAM CLI runs a Python 3.12 Lambda runtime in Docker on your computer. Vite serves React on 5173 and forwards three same-origin routes to SAM on 3000. Both listeners bind to 127.0.0.1. The scheduler, input validation, replay data and explanations come from the same Lambda ZIP used by the separate Python rehearsal.
 
-## Existing Pop!_OS project
+If this is your first run, complete [Clean checkout only](#clean-checkout-only) first.
 
-Use two VS Code Bash terminals. Start Terminal 1 first. The launcher activates the project virtual environment automatically.
+## Prepared checkout
+
+Open separate Bash terminals in the root of the **same checkout**. Use the first two to run the application. Start Terminal 1 first. The launcher activates the project virtual environment automatically.
 
 **Terminal 1 · SAM**
 
 ```bash
-cd ~/Desktop/wintersense-ai
 bash sam.sh start
 ```
 
@@ -18,7 +19,6 @@ Leave it running. Expect both template checks, a successful build, three isolate
 **Terminal 2 · browser application**
 
 ```bash
-cd ~/Desktop/wintersense-ai
 bash sam.sh ui
 ```
 
@@ -27,7 +27,6 @@ This checks health, the catalogue, all three decisions and an intentionally inva
 **Terminal 3 · optional benchmark before recording**
 
 ```bash
-cd ~/Desktop/wintersense-ai
 bash sam.sh benchmark
 ```
 
@@ -35,11 +34,11 @@ Let it finish before using the UI again. It runs six acceptance requests, then 2
 
 ### Updating a working SAM session
 
-If the three terminals already passed on 18 December, leave Terminal 1 running. The new UI reads the existing report from Terminal 3. Stop only Vite in Terminal 2 using Ctrl+C, apply the Git update, then use `npm --prefix frontend test` and `bash sam.sh ui`. The ZIP, API and dependencies are unchanged.
+For a different checkout or release, stop the previous Vite and SAM listeners with Ctrl+C first. Build from the new checkout, start the two terminals, and run the benchmark there. Use the new timestamp. Never copy a report between revisions.
 
 Open **Benchmark** in the SAM bar to check the saved run time, baseline comparisons and latency. The panel reads a fixed local report through a Vite-only route. It makes no Lambda invocation. If the report is unavailable or differs from the checked-in cases, the panel explains how to create another. A new run is only needed for a missing report or new measurements.
 
-Select **Compare Delhi → Test forecast changes** below the comparison bars. Move the slider to zero, then ±1.75 and ±5 µg/m³. The close afternoon comparison can tie and reverse. The morning comparison holds at these settings. This calculation runs in the browser on the returned hourly data and does not change the original forecast or recommendation. [Method and assumptions](ARCHITECTURE.md#how-sensitive-is-the-choice).
+Select **Compare Delhi → Test forecast changes** below the comparison bars. Move the slider to zero, then ±1.75 and ±5.5 µg/m³. The close afternoon comparison can tie and reverse. The morning comparison holds at these settings. This calculation runs in the browser on the returned hourly data and does not change the original forecast or recommendation. [Method and assumptions](ARCHITECTURE.md#how-sensitive-is-the-choice).
 
 ## Clean checkout only
 
@@ -53,10 +52,14 @@ source .venv/bin/activate
 python -m pip install -r requirements-dev.txt
 npm --prefix frontend ci --no-audit --no-fund
 python -m pytest -q
+npm --prefix frontend test
+npm --prefix frontend run build
+python -m evaluation.benchmark
+python -m evaluation.replay_audit
 bash infrastructure/package.sh
 ```
 
-Then run the two terminal commands above from that checkout. Rebuild the ZIP with `source .venv/bin/activate && bash infrastructure/package.sh` after backend, snapshot or dependency changes. Restart Terminal 1. The UI uses Vite development mode and does not need a separate frontend build.
+Then follow [Prepared checkout](#prepared-checkout) in that same directory. Benchmark in Terminal 3 to populate the saved report. The host benchmark in the setup block writes its own separate report. Rebuild the ZIP with `source .venv/bin/activate && bash infrastructure/package.sh` after backend, snapshot or dependency changes. Restart Terminal 1. The UI uses Vite development mode and does not need a separate frontend build.
 
 ## Three reproducible examples
 

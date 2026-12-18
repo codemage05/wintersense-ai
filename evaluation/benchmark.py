@@ -48,7 +48,54 @@ def oracle(f, day, p):
     return possible
 
 
+def starting_ties(forecast, feasible):
+    """Return all feasible starts with the minimum starting concentration."""
+    values = {
+        h.start + timedelta(minutes=m): h.pm25
+        for h in forecast.hours
+        for m in range(0, 60, 15)
+    }
+    lowest = min(values[t] for t in feasible)
+    return sorted(t for t in feasible if values[t] == lowest)
+
+
+def check_decision(r, ok, pref, duration, lowest):
+    """Check every response including each displayed baseline on the fixed grid."""
+    assert len(ok) == r["counts"]["feasible"]
+    if not ok:
+        assert r["status"] == "abstained" and r["reason"]
+        assert r["best"] is None and not r["alternatives"] and not r["baselines"]
+        return
+    assert r["status"] == "recommended" and r["reason"] is None
+    optimum = min(ok, key=lambda s: (ok[s], abs(s - pref), s))
+    assert datetime.fromisoformat(r["best"]["start"]) == optimum
+    span = timedelta(minutes=duration)
+
+    def check_window(w):
+        a, b = map(datetime.fromisoformat, (w["start"], w["end"]))
+        assert a in ok and ok[a] == w["proxy"] and b - a == span
+        return a
+
+    seen = []
+    for w in [r["best"], *r["alternatives"]]:
+        a = check_window(w)
+        assert all(abs(a - b) >= span for b in seen)
+        seen.append(a)
+    expected = {"preferred": pref, "earliest": min(ok), "lowest_start": lowest}
+    assert r["baselines"].keys() == expected.keys()
+    for key, t in expected.items():
+        base = r["baselines"][key]
+        if t not in ok:
+            assert key == "preferred"
+            assert base["window"] is None and base["delta"] is None and base["reason"]
+        else:
+            assert check_window(base["window"]) == t
+            assert base["delta"] == round(ok[t] - ok[optimum], 6)
+
+
 def measure(url, *, check_response=None, timeout=5):
+    if not __debug__:
+        raise SystemExit("Keep Python assertions enabled for the independent checks.")
     samples = []
     cases = []
     with httpx.Client(base_url=url, trust_env=False, timeout=timeout) as client:
@@ -74,6 +121,9 @@ def measure(url, *, check_response=None, timeout=5):
                         max_pm25=pm,
                     )
                     ok = oracle(f, day, body)
+                    pref = datetime.fromisoformat(day + "T07:00:00").replace(tzinfo=IST)
+                    lowest = starting_ties(f, ok)[0] if ok else None
+                    previous = None
                     for _ in range(3):
                         start = perf_counter()
                         response = client.post(
@@ -83,24 +133,19 @@ def measure(url, *, check_response=None, timeout=5):
                             check_response(response)
                         r = response.json()
                         samples.append((perf_counter() - start) * 1000)
-                        assert (
-                            bool(ok) == bool(r["best"])
-                            and len(ok) == r["counts"]["feasible"]
-                        )
-                        if ok:
-                            t = datetime.fromisoformat(r["best"]["start"])
-                            pref = datetime.fromisoformat(day + "T07:00:00").replace(
-                                tzinfo=IST
+                        check_decision(r, ok, pref, duration, lowest)
+                        decision = {
+                            k: r[k]
+                            for k in (
+                                "best",
+                                "alternatives",
+                                "reason",
+                                "baselines",
+                                "counts",
                             )
-                            assert t == min(ok, key=lambda s: (ok[s], abs(s - pref), s))
-                            assert ok[t] == r["best"]["proxy"]
-                            for w in [r["best"], *r["alternatives"]]:
-                                a, b = map(
-                                    datetime.fromisoformat, (w["start"], w["end"])
-                                )
-                                assert ok[a] == w["proxy"] and b - a == timedelta(
-                                    minutes=duration
-                                )
+                        }
+                        assert previous is None or decision == previous
+                        previous = decision
                     cases.append(
                         dict(
                             city=place["name"],
@@ -136,13 +181,31 @@ def measure(url, *, check_response=None, timeout=5):
     )
 
 
+def save_host_run(out):
+    reference = Path(__file__).with_name("results.json")
+    stored = json.loads(reference.read_text())
+    for key in (
+        "cases",
+        "comparisons",
+        "cases_checked",
+        "correct_recommendations",
+        "correct_abstentions",
+    ):
+        if out[key] != stored[key]:
+            raise SystemExit(
+                f"Host replay differs from reference in {key}. Investigate before reporting."
+            )
+    dest = reference.parent.parent / ".aws-sam" / "host-results.json"
+    dest.parent.mkdir(exist_ok=True)
+    dest.write_text(json.dumps(out, indent=2) + "\n")
+    return dest
+
+
 if __name__ == "__main__":
     os.environ["EXPLANATION_PROVIDER"] = "deterministic"
     with ThreadingHTTPServer(("127.0.0.1", 0), Quiet) as server:
         threading.Thread(target=server.serve_forever, daemon=True).start()
         out = measure("http://127.0.0.1:" + str(server.server_port))
         server.shutdown()
-    Path(__file__).with_name("results.json").write_text(
-        json.dumps(out, indent=2) + "\n"
-    )
+    print("Host Python only |", save_host_run(out))
     print({k: v for k, v in out.items() if k != "cases"})

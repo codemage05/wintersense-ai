@@ -1,5 +1,7 @@
 # WinterSense AI • 18 December 2026
 
+> Read the latest entry first. Earlier deployment instructions and counts are historical. The current demo uses SAM locally. Cloud changes remain paused.
+
 New local Git project in ChatGPT Work. Confirmed the Winter Hacks rules and inspected real Hyderabad data from all three Open-Meteo services. Riyaz has confirmed event check-in. Target submission on 20 December by 20:00 IST.
 
 Decisions: Python 3.12, one local/Lambda JSON service, React + Vite, fixed Indian city catalogue, UTC hourly joins, IST scheduling. Keep Nova optional. No resources created in Work and no AWS credentials here. Live deployment pending. The following log records successive checkpoints.
@@ -54,7 +56,7 @@ AWS milestone • infrastructure/template.yaml passed cfn-lint in us-east-1. Bui
 
 **18 December • Pop!_OS laptop confirmation** • Riyaz ran evaluation.check_package successfully. All 96 scenarios matched with 61 recommendations and 35 abstentions. The 288 loopback HTTP calls measured 4.007 ms p50 and 5.148 ms p95. These are laptop replay timings only. infrastructure.stage verified the local package and developer identity, regenerated the launcher and prepared the first policy. It changed no AWS resources. 27 staging and policy tests passed again in Work. The next cloud step is administrative review and attachment of only the 01-start policy, then the local read-only check and empty HTTP API creation in us-east-1. IAM attachment, Free plan API read and creation are still unconfirmed.
 
-## Current handoff • paid-plan finding, 18 December IST
+## Earlier handoff • paid-plan finding, 18 December IST
 
 The plan check superseded the earlier Free-plan assumption. The deployment guard stopped the operation before resource creation.
 
@@ -97,3 +99,11 @@ Added the local SAM template, ZIP-based Makefile target, HTTP API v2 transport m
 Both new panels were verified on Pop!_OS. At ±5.5 µg/m³ in the 90-minute New Delhi example, the chosen 15:00 session stays at least 46.05 µg·h/m³ below the 07:00 proxy. The 15:30 session could become lower by 3.75. This is a bounded what-if comparison, with no assigned probability. The saved 21:39 IST run shows 96/96 matches, 61 recommendations, 35 abstentions, 288 warm local API requests and 25.051/34.094 ms median/p95. The numbers of strictly lower scores were 49/49 versus a feasible preference, 52/61 versus the earliest start and 20/61 versus the lowest starting concentration.
 
 The verified planner, SAM template, ZIP, snapshots and benchmark are unchanged. The current milestone is release preparation. Use [the recording guide](DEMO.md) for a fresh request-ID match and a continuous walkthrough. The account-side API creation denial remains unresolved. No further provisioning is required for the local demonstration. Public repository, recorded video and submission are pending. Keep the full working history private pending review of personal billing information.
+
+## Pre-submission audit • 18 December 2026 IST
+
+The review snapshot ending at `a442087` has 29 commits. Every one lists Codex as both author and committer. The audit commit uses the same workspace identity. The README and recording draft disclose substantial AI assistance. The 28 earlier event commits retained their messages, order, identities and timestamps in the privacy-filtered history. Keep the separate private working repository private. Review the retained participant name, generic IAM naming and historical account status notes before publication. No original-code licence has been granted.
+
+The host benchmark now protects the recorded reference and checks baseline arithmetic and repeat consistency. The offline audit found 20 lower scores and 41 ties versus the earliest minimum-start heuristic. In 19 cases the planner beats every tied minimum start. An extreme test accounts for 24 of 35 abstentions. Added a mobile result link, clearer rule-based and regional scope, benchmark context, and tests for the ±5.5 example. No planner, replay, SAM template, cloud policy or deployment changes.
+
+Work passed 156 Python tests and eight Node tests. Host Python and the packaged rehearsal reproduced all 96 decisions. SAM CLI validation, lint, build and isolated artifact checks passed. Docker runtime commands could not run here. Browser checks used the Python rehearsal and a local SAM routing harness with a host test double. The earlier laptop measurements are historical. Rebuild this checkout and record fresh laptop evidence before release. No publication, cloud write, inference, video upload or submission in this audit.

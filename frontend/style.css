@@ -982,3 +982,46 @@ dialog.report {
     padding: 17px;
   }
 }
+
+/* Keep a concise live announcement. Offer a direct path past the form. */
+.result-shortcut {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.result-shortcut:focus-within {
+  position: static;
+  width: auto;
+  height: auto;
+  clip-path: none;
+  grid-column: 1 / -1;
+}
+#decision {
+  scroll-margin-block-start: 12px;
+}
+@media (max-width: 820px) {
+  .result-shortcut {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .result-shortcut:has(span:empty):not(:has(a)) {
+    display: none;
+  }
+  .result-shortcut a {
+    flex: none;
+    padding: 10px 0;
+    color: var(--teal);
+    text-decoration: underline;
+  }
+}

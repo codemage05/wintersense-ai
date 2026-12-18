@@ -376,6 +376,10 @@ function Graph({ r }) {
               key={i}
               onFocus={() => hover(i)}
               onBlur={() => hover(null)}
+              onClick={() => hover(i)}
+              onKeyDown={(e) => {
+                if (e.key === "Escape") hover(null);
+              }}
               onMouseEnter={() => hover(i)}
               onMouseLeave={() => hover(null)}
               aria-label={
@@ -430,7 +434,7 @@ function Comparison({ r }) {
   const rows = [["Preferred", pref]];
   if (low && low.start !== r.best.start && low.start !== pref.start)
     rows.push(["Lowest at start", low]);
-  rows.push(["Full session", r.best]);
+  rows.push(["Recommended", r.best]);
   const scale = Math.max(...rows.map(([, w]) => w.proxy));
   return (
     <section className="card comparison">
@@ -765,7 +769,7 @@ function App() {
         <div className="top row">
           <div>
             <h1>Practice planner</h1>
-            <p>Compare air quality and weather across your outdoor session.</p>
+            <p>Plan with regional forecasts and rule-based scoring.</p>
             {catalog?.execution === "Local Lambda package" && (
               <small className="preview-label">
                 Local Lambda package · simulated API Gateway
@@ -839,8 +843,22 @@ function App() {
           </section>
         )}
         <div className="layout">
+          <div className="result-shortcut">
+            <span role="status">
+              {busy
+                ? "Checking the forecast…"
+                : r?.best
+                  ? r.location.name + " · " + range(r.best) + " IST"
+                  : r
+                    ? r.explanation
+                    : ""}
+            </span>
+            {(r || error) && (
+              <a href="#decision">{error ? "View error" : "View result"}</a>
+            )}
+          </div>
           {catalog && <Form {...{ p, set, catalog, run, busy }} />}
-          <div className="results" aria-live="polite">
+          <div className="results" id="decision" tabIndex={-1}>
             {p.mode === "replay" && (
               <div className="flag">
                 <History size={15} />
@@ -879,8 +897,10 @@ function App() {
         </div>
         <footer>
           Forecasts from <a href="https://open-meteo.com/">Open-Meteo</a> ·{" "}
-          <a href="https://ads.atmosphere.copernicus.eu/">
-            CAMS Global & CAMS ENSEMBLE credit
+          <a href="https://doi.org/10.24381/04a0b097">Copernicus CAMS Global</a>
+          {" · "}
+          <a href="https://confluence.ecmwf.int/spaces/CKB/pages/202173092/CAMS+Regional+European+air+quality+analysis+and+forecast+data+documentation">
+            CAMS ENSEMBLE credit
           </a>{" "}
           · Cities by <a href="https://www.geonames.org/">GeoNames</a> · Adapted
           under{" "}
@@ -889,9 +909,9 @@ function App() {
           </a>
         </footer>
       </main>
-      <dialog ref={help}>
+      <dialog ref={help} aria-labelledby="help-title">
         <div className="row">
-          <h2>How it works</h2>
+          <h2 id="help-title">How it works</h2>
           <button aria-label="Close" onClick={() => help.current.close()}>
             <X size={20} />
           </button>
@@ -905,6 +925,12 @@ function App() {
           Each hour contributes its forecast PM2.5 multiplied by the time you
           spend in it. We pick the lowest total, then the closest to your
           preference, then the earliest start.
+        </p>
+        <p>
+          We compare times for one city. The regional model cannot distinguish
+          nearby grounds. A 15-minute start grid uses hourly estimates, held
+          fixed until the next hour. The score describes concentration over
+          time, not the amount a player breathes in.
         </p>
         <p>
           Forecast replay uses saved regional forecasts. Live mode requests
