@@ -1,32 +1,16 @@
 # WinterSense AI · local terminal deployment
 
-**18 December 2026, IST** · Keep the planner working while AWS reviews the account. CloudShell and Bedrock are blocked. Whether API Gateway, CloudFormation or Lambda will accept writes is unknown. No cloud resources were created by this update. The examples assume the existing Pop!_OS project, AWS CLI 2.44.2, profile `hackathon`, IAM user `hackathon-dev` and region `us-east-1`.
+**Current route, 18 December 2026 IST** • [Run SAM locally](SAM.md) without AWS credentials. The cloud path remains on hold. A local CLI request to create the empty HTTP API reached API Gateway and was denied. CloudShell and Bedrock were outside this request. A shared account restriction is possible. The available evidence cannot identify the cause.
 
-## Current account · 18 December
+## Account and spending controls
 
-The account review left deployment blocked. Keep the account plan unchanged. Private billing information is omitted.
+Deployment remains paused. Verify current plan, applicable products and spending exposure independently before considering any cloud resources.
 
-**Use only the following commands for this account.** The existing launcher imports the corrected module. With the project directory open, run the default inspection first.
-
-```bash
-python3 -I wintersense-stack.py
-```
-
-This reads the identity, account plan and API inventory. It never creates an API or writes policy files. A success applies only to reads. Any 01-start permission already attached remains unchanged.
-
-**Optional empty API creation test.** If the inspection reports no existing project API and you are ready to test the approved resource creation, run this single command once.
-
-```bash
-python3 -I wintersense-stack.py --create-disabled-api
-```
-
-The test calls CreateApi with the project name and tag, HTTP protocol and [default endpoint disabled](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-disable-default-endpoint.html). It supplies no quick-create target, stage, route, custom domain or integration. This is a real AWS write. API Gateway can automatically create its service-linked role. No API traffic is requested. Estimated API Gateway cost for the unused API is USD 0 under [HTTP API pricing](https://aws.amazon.com/api-gateway/pricing/). This test does not activate a backend or prove that other services are unrestricted.
-
-On a verification message, stop AWS work and use the local rehearsal. If a response is ambiguous or the call times out, check API Gateway before retrying. After success the launcher saves the returned ID in the ignored wintersense-iam/target.json. It does not generate deployment or demo grants for this test. Once the check is complete, detach the temporary WinterSenseTerminal policy from hackathon-dev using the existing IAM administrator. To remove the unused API, open API Gateway in us-east-1 with that administrator, verify its ID against target.json, name wintersense-signed and Project tag WinterSense, confirm no routes or stages, then delete that API only. Keep shared roles and unrelated policies. Archive the local target file privately after confirming deletion.
+The disabled-endpoint test has already run once. **Do not repeat it.** The follow-up inventory found no project API. No API deletion is indicated. The local SAM workflow needs no IAM grants. After the optional investigation, the administrator can detach the temporary WinterSenseTerminal policy from hackathon-dev in IAM → Users → Permissions. Leave unrelated grants and shared roles alone. If an API appears later, inspect its ID, project tag, name, routes and stages with an administrator before deciding on cleanup. See the teardown instructions below for any eventual deployment.
 
 **Deployment remains on hold.** Sections 3–5 describe the original Free-plan deployment path for reference only. Do not run those commands on this Paid plan. The spending guard blocks ordinary creation, stack deployment, Lambda publication and the signed client. It does not disable manual actions in AWS. Bedrock remains off. [Paid plan terms](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html) permit charges outside credit coverage. [Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html) monitor spend with a delay. No personal charges have been authorised.
 
-## 1. Run the app now, independently of AWS
+## 1. Alternative Python rehearsal
 
 Use a new VS Code terminal. This reuses the existing frontend packages, virtual environment and Lambda ZIP. It can run alongside the standard server on port 8787.
 
@@ -192,8 +176,20 @@ python3 -m infrastructure.rehearse --dynamodb-local
 
 The setup script pins the endpoint to loopback. The literal dummy signing values for the local simulator cannot authenticate to AWS. Select Live forecast, then open the evidence panel. Restart just the Python server with the same variables and repeat the same city within 15 minutes. Look for DynamoDB Local write followed by DynamoDB Local hit. Ctrl+C stops both processes and discards the simulated table.
 
-## After a CreateApi denial
+## After the CreateApi denial
 
-Do not repeat creation. Run `python3 -I infrastructure/diagnose.py` or use the identical standalone wintersense-diagnose.py file. It uses the existing hackathon profile and us-east-1. The read operations are STS GetCallerIdentity, API Gateway GET /apis, IAM ListAttachedUserPolicies, GetPolicy, GetPolicyVersion and GetRole, and CloudTrail LookupEvents. Missing access to one read leaves that check inconclusive. Do not add permissions just to diagnose. The script compares the active directly attached policy to the starter policy. A match does not test effective permission, boundaries or restrictions. A missing service role alone does not establish causality.
+The original read-only check found the expected starter policy version on hackathon-dev, no project API, no AWSServiceRoleForAPIGateway and a matching AccessDenied event without a specific explanation.
 
-The [API Gateway CloudTrail guide](https://docs.aws.amazon.com/apigateway/latest/developerguide/cloudtrail.html) covers Event history. The script looks at up to 50 CreateApi events in the past 48 hours and checks the source, caller, region and project name. Unnamed events are flagged separately. If the event is unavailable, use the existing administrator console in N. Virginia → CloudTrail → Event history → Event name → CreateApi. Check the event privately. Do not create a trail or Lake store for this check. Avoid sharing raw event records, credentials, IPs, account IDs or ARNs.
+- The launcher requests HTTP protocol, name `wintersense-signed`, tag `Project=WinterSense` and a disabled execute-api endpoint. It asks for no integration, target or role. The starter permission is `apigateway:POST` on `arn:aws:apigateway:us-east-1::/apis`. The [API Gateway V2 permissions table](https://docs.aws.amazon.com/service-authorization/latest/reference/list_apigatewayv2.html) lists the API name and request tag conditions for that operation. The static request and policy agree.
+- AWS describes automatic creation of the [service-linked role](https://docs.aws.amazon.com/apigateway/latest/developerguide/using-service-linked-roles.html). Its absence cannot tell us whether an earlier decision blocked the request or creation of that role failed. Leave permissions unchanged. [Effective permission](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html) can depend on more than the attached user policy.
+- A paid plan, an authenticated session and successful reads do not establish write access. Account verification across services remains a possibility. The SAM adapter never calls these control planes.
+
+After the local demo works, this optional diagnostic uses the existing profile in us-east-1. It cannot write or invoke AWS resources. Skip it if the session has expired.
+
+```bash
+python3 -I infrastructure/diagnose.py --related
+```
+
+The existing checks read STS identity, API inventory, IAM policy attachment and default version, role status and up to 50 CreateApi events in the past 48 hours. The new option also checks the recorded Project tag if visible, uses IAM GetUser for a boundary indicator and queries CloudTrail LookupEvents for CreateServiceLinkedRole within two minutes either side of the named request. It filters for the API Gateway service name and the caller or service identity. A nearby event is a lead only. Event fields may be missing. Missing access or lack of a matching event is inconclusive. The old standalone download does not include this option.
+
+Use existing administrator access for [CloudTrail Event history](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html) in N. Virginia if necessary. Look up the two event names separately. Avoid creating a trail or Lake store. If the original event has aged out of the script's window, inspect it there. Do not share raw events, keys, ARNs, IPs or account details. If the cause remains hidden, an account support request can ask AWS to review the event time and request ID privately and confirm whether an account restriction blocked creation. Do not grant AdministratorAccess, PassRole or broad role creation to work around a generic error.

@@ -108,3 +108,72 @@ def test_partial_failure(monkeypatch, capsys):
         and "no matching event" in result
         and "read denied" in result
     )
+
+
+def test_review_boundary_and_tag_without_leaking_values(monkeypatch):
+    def fake(service, operation, *args):
+        if operation == "get-user":
+            return {
+                "User": {
+                    "UserName": d.USER,
+                    "PermissionsBoundary": {"PermissionsBoundaryArn": "sensitive"},
+                }
+            }
+        assert operation == "lookup-events"
+        event = {
+            "eventSource": "apigateway.amazonaws.com",
+            "eventName": "CreateApi",
+            "eventTime": "2026-12-18T12:00:00Z",
+            "awsRegion": d.REGION,
+            "userIdentity": {"arn": ARN},
+            "errorCode": "AccessDenied",
+            "requestParameters": {"name": d.NAME, "tags": {"Project": "sensitive"}},
+        }
+        return {"Events": [{"CloudTrailEvent": json.dumps(event)}]}
+
+    monkeypatch.setattr(d, "read", fake)
+    project = {}
+    assert d.boundary() == "present, inspect privately"
+    summary = d.history(ARN, project)
+    assert "project tag differs" in summary and "sensitive" not in summary
+    assert project == {"time": "2026-12-18T12:00:00Z"}
+    assert "matches" in d.request_detail({"tags": {"Project": "WinterSense"}})
+    assert "unavailable" in d.request_detail({})
+
+
+@pytest.mark.parametrize("match", [False, True])
+def test_role_correlation_is_limited_to_gateway_and_caller(monkeypatch, match):
+    event = {
+        "eventName": "CreateServiceLinkedRole",
+        "eventSource": "iam.amazonaws.com",
+        "userIdentity": {"arn": ARN},
+        "requestParameters": {"aWSServiceName": "ops.apigateway.amazonaws.com"},
+        "errorCode": "AccessDenied",
+        "errorMessage": "iam:CreateServiceLinkedRole sensitive",
+    }
+    unrelated = [
+        event | {"userIdentity": {"arn": "other"}},
+        event | {"requestParameters": {"aWSServiceName": "unrelated"}},
+    ]
+
+    def fake(service, operation, *args):
+        assert (service, operation) == ("cloudtrail", "lookup-events")
+        assert "AttributeKey=EventName,AttributeValue=CreateServiceLinkedRole" in args
+        assert (
+            int(args[args.index("--end-time") + 1])
+            - int(args[args.index("--start-time") + 1])
+            == 240
+        )
+        return {
+            "Events": [
+                {"CloudTrailEvent": json.dumps(e)}
+                for e in unrelated + ([event] if match else [])
+            ]
+        }
+
+    monkeypatch.setattr(d, "read", fake)
+    assert "inconclusive" in d.related_role(ARN, None)
+    output = d.related_role(ARN, "2026-12-18T12:00:00Z")
+    assert "sensitive" not in output and ARN not in output
+    assert ("iam:CreateServiceLinkedRole" in output) == match
+    assert ("inconclusive" in output) != match

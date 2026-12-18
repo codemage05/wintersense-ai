@@ -4,6 +4,7 @@ No writes, policy simulation, credential display, inference or API invocations.
 Only fixed labels and status categories are printed. Do not share raw CloudTrail data.
 """
 
+import argparse
 import json
 import os
 import re
@@ -24,6 +25,7 @@ READS = {
     ("iam", "get-policy"),
     ("iam", "get-policy-version"),
     ("iam", "get-role"),
+    ("iam", "get-user"),
     ("cloudtrail", "lookup-events"),
 }
 
@@ -214,7 +216,76 @@ def classify(event):
     return "other error, inspect privately"
 
 
-def history(arn):
+def boundary():
+    user = read("iam", "get-user", "--user-name", USER)["User"]
+    if not isinstance(user, dict) or user.get("UserName") != USER:
+        return "unexpected response, inconclusive"
+    return (
+        "present, inspect privately"
+        if user.get("PermissionsBoundary")
+        else "none on user"
+    )
+
+
+def related_role(arn, time):
+    # Correlation only. A service-side decision may have no visible IAM event.
+    if not time:
+        return "no project event time, inconclusive"
+    when = datetime.fromisoformat(time)
+    if when.tzinfo is None:
+        return "no time zone, inconclusive"
+    center = int(when.timestamp())
+    rows = read(
+        "cloudtrail",
+        "lookup-events",
+        "--lookup-attributes",
+        "AttributeKey=EventName,AttributeValue=CreateServiceLinkedRole",
+        "--start-time",
+        str(center - 120),
+        "--end-time",
+        str(center + 120),
+        "--max-items",
+        "50",
+    )["Events"]
+    for row in rows:
+        event = json.loads(row["CloudTrailEvent"])
+        if (
+            event.get("eventSource") != "iam.amazonaws.com"
+            or event.get("eventName") != "CreateServiceLinkedRole"
+        ):
+            continue
+        identity = event.get("userIdentity") or {}
+        if identity.get("arn") != arn and identity.get("invokedBy") not in (
+            "apigateway.amazonaws.com",
+            "ops.apigateway.amazonaws.com",
+        ):
+            continue
+        params = event.get("requestParameters") or {}
+        if not any(
+            k.lower() == "awsservicename" and v == "ops.apigateway.amazonaws.com"
+            for k, v in params.items()
+        ):
+            continue
+        if event.get("errorCode") or event.get("errorMessage"):
+            return "nearby API Gateway role event, " + classify(event)
+        return "nearby API Gateway role event, no recorded error"
+    return "no matching role event visible within two minutes, inconclusive"
+
+
+def request_detail(params):
+    tags = params.get("tags")
+    if not isinstance(tags, dict):
+        return "project tag unavailable"
+    if "Project" not in tags:
+        return "Project tag not visible"
+    return (
+        "project tag matches"
+        if tags["Project"] == "WinterSense"
+        else "project tag differs"
+    )
+
+
+def history(arn, project=None):
     since = int((datetime.now(UTC) - timedelta(hours=48)).timestamp())
     rows = read(
         "cloudtrail",
@@ -241,6 +312,11 @@ def history(arn):
             continue
         params = event.get("requestParameters") or {}
         if params.get("name") == NAME:
+            if project is not None:
+                project["time"] = event.get("eventTime")
+                return (
+                    "project match, " + request_detail(params) + ", " + classify(event)
+                )
             return "project match, " + classify(event)
         if not params.get("name") and candidate is None:
             candidate = classify(event)
@@ -249,7 +325,7 @@ def history(arn):
     return "no matching event visible in the past 48 hours"
 
 
-def main():
+def main(related=False):
     print("WinterSense | read-only | us-east-1")
     try:
         who = read("sts", "get-caller-identity")
@@ -263,12 +339,24 @@ def main():
     except (Unavailable, KeyError, TypeError, AttributeError, ValueError):
         print("Identity read unavailable. Stopped.")
         return 1
-    for label, check in (
+    project = {} if related else None
+    checks = [
         ("Project API", inventory),
         ("Starter policy", lambda: policy(account)),
         ("API Gateway service role", service_role),
-        ("CloudTrail CreateApi", lambda: history(arn)),
-    ):
+        ("CloudTrail CreateApi", lambda: history(arn, project)),
+    ]
+    if related:
+        checks.extend(
+            [
+                ("User permissions boundary", boundary),
+                (
+                    "CloudTrail service role",
+                    lambda: related_role(arn, project.get("time")),
+                ),
+            ]
+        )
+    for label, check in checks:
         try:
             message = check()
         except Unavailable as err:
@@ -281,4 +369,10 @@ def main():
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--related",
+        action="store_true",
+        help="Inspect the request tag, user boundary and nearby service role events",
+    )
+    raise SystemExit(main(parser.parse_args().related))
