@@ -1,0 +1,33 @@
+{
+  "plan": {
+    "activity": "Cricket",
+    "duration": 90,
+    "earliest": "06:00",
+    "latest": "18:00",
+    "preferred": "07:00",
+    "max_precip_mm": 0.5,
+    "max_wind_kmh": 30,
+    "mode": "replay",
+    "date": "2026-12-18"
+  },
+  "cases": [
+    {
+      "id": "hyderabad",
+      "label": "Hyderabad",
+      "location_id": 1269843,
+      "max_pm25": null
+    },
+    {
+      "id": "delhi",
+      "label": "Compare Delhi",
+      "location_id": 1261481,
+      "max_pm25": null
+    },
+    {
+      "id": "strict",
+      "label": "Strict limit",
+      "location_id": 1261481,
+      "max_pm25": 1
+    }
+  ]
+}

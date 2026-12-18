@@ -48,10 +48,10 @@ def oracle(f, day, p):
     return possible
 
 
-def measure(url):
+def measure(url, *, check_response=None, timeout=5):
     samples = []
     cases = []
-    with httpx.Client(base_url=url, trust_env=False) as client:
+    with httpx.Client(base_url=url, trust_env=False, timeout=timeout) as client:
         for city, place in PLACES.items():
             f = replay(city)
             for day in REPLAY_DATES:
@@ -76,11 +76,12 @@ def measure(url):
                     ok = oracle(f, day, body)
                     for _ in range(3):
                         start = perf_counter()
-                        r = (
-                            client.post("/recommendations", json=body)
-                            .raise_for_status()
-                            .json()
-                        )
+                        response = client.post(
+                            "/recommendations", json=body
+                        ).raise_for_status()
+                        if check_response:
+                            check_response(response)
+                        r = response.json()
                         samples.append((perf_counter() - start) * 1000)
                         assert (
                             bool(ok) == bool(r["best"])

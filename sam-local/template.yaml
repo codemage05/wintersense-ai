@@ -1,0 +1,36 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: WinterSense local HTTP API for SAM CLI only. Never deploy this template.
+Resources:
+  Planner:
+    Type: AWS::Serverless::Function
+    Metadata:
+      BuildMethod: makefile
+    Properties:
+      CodeUri: .
+      Handler: sam_entry.handler
+      Runtime: python3.12
+      Architectures: [x86_64]
+      Timeout: 24
+      MemorySize: 256
+      Environment:
+        Variables:
+          EXPLANATION_PROVIDER: deterministic
+          FORECAST_TABLE: ''
+          DYNAMODB_LOCAL: '0'
+      Events:
+        Health:
+          Type: HttpApi
+          Properties:
+            Path: /health
+            Method: GET
+        Locations:
+          Type: HttpApi
+          Properties:
+            Path: /locations
+            Method: GET
+        Recommendations:
+          Type: HttpApi
+          Properties:
+            Path: /recommendations
+            Method: POST
