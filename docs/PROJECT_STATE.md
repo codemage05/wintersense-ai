@@ -121,4 +121,10 @@ The published fallback is `cab89d3`. The isolated feature branch is `feature/nea
 
 Work checks on the implementation passed 166 Python tests and 11 frontend tests, the React build, ZIP packaging, SAM validation, template lint, SAM build and three isolated host replays. All 96 prior decision responses matched the fallback after excluding timing, request IDs and the optional field. Host and ZIP HTTP benchmarks each matched 61 recommendations and 35 abstentions. The independent [nearby audit](../evaluation/README.md#nearby-start-audit) matched both paths. The packaged rehearsal passed the 34.5 duration change and invalid HTTP check. Browser checks covered 1440, 1024, 390 and 320 px widths, including a deliberately omitted intermediate slot.
 
-The Work environment lacks a Docker runtime. No new SAM container measurements are claimed here. Run the [SAM checks](SAM.md#nearby-start-verification) on the recording laptop, then verify the visible invocation ID and saved report timestamp. The old laptop timings belong only to the previous build. No participant observations have been assumed.
+The Work environment lacked Docker. Its checks above used the host and packaged rehearsal. No participant observations have been assumed.
+
+## 19 December · Nearby starts verified on the laptop
+
+Riyaz ran the [SAM checks](SAM.md#nearby-start-verification) on the feature checkout based on `7180f4c` with two additional regression tests. The local API passed health, locations, three replays and invalid-request handling. The Lambda request prefixes in the React screenshots matched the SAM terminal. The independent Node comparison matched all five bounds across 46 eligible and 50 suppressed scenarios. At a fixed 34.5 µg/m³ ceiling the automated Delhi test reproduced 0/43 starts for 90 minutes and 1/45 for 60 minutes, at 15:30–16:30 IST.
+
+The saved SAM local benchmark at 18:52 IST agreed with the terminal on 96 matches, 61 recommendations and 35 abstentions. Across 288 warm loopback HTTP requests, p50 was 27.034 ms and p95 was 38.614 ms. These timings apply only to this laptop run. The two added regression tests and [decision record](ENGINEERING_DECISIONS.md) document the ranking reversal, the missing-slot example and the assistance used.

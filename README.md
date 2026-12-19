@@ -24,7 +24,9 @@ Start with [the clean checkout steps](docs/SAM.md#clean-checkout-only) for first
 
 Use **Hyderabad**, **Compare Delhi** and **Strict limit** to reproduce the three decisions. No AWS account is required. The [project log](docs/PROJECT_STATE.md) records the Pop!_OS Docker run and separates it from the host-only development checks.
 
-**Earlier laptop run on 19 December 2026 (7ff76db, before nearby starts)** · The React planner returned the expected New Delhi comparison through SAM. All 96 scheduling cases matched a second calculation on the same inputs. The planner beat the earliest minimum-PM2.5 start in 20 of 61 feasible cases and tied in 41. The mean reduction was 0.377 µg·h/m³, with a median of zero. Of 35 abstentions, 24 used a deliberately extreme ceiling. Across 288 warm loopback requests, median latency was 27.775 ms and p95 was 35.062 ms. [Evaluation and limits](evaluation/README.md).
+**SAM local on 19 December 2026, 18:52 IST** · All 96 scheduling cases matched a second calculation on the same inputs, with 61 recommendations and 35 abstentions. Of those abstentions, 24 used a deliberately extreme ceiling. Across 288 warm loopback HTTP requests, median latency was 27.034 ms and p95 was 38.614 ms. The planner beat the earliest minimum-PM2.5 start in 20 of 61 feasible cases and tied in 41. The mean reduction was 0.377 µg·h/m³, with a median of zero. [Evaluation and limits](evaluation/README.md).
+
+The separate nearby-start check matched the reference at five hypothetical bounds across 46 eligible and 50 suppressed cases. [Engineering decisions and test authorship](docs/ENGINEERING_DECISIONS.md).
 
 ### Explore the decision
 
