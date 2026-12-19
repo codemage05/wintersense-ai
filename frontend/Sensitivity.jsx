@@ -6,7 +6,7 @@ import {
   ArrowLeftRight,
   Equal,
 } from "lucide-react";
-import { compareShift } from "./sensitivity.js";
+import { compareShift, nearbyAnalysis, startLabels } from "./sensitivity.js";
 
 const time = (w) => w.start.slice(11, 16);
 const amount = (value) =>
@@ -49,10 +49,49 @@ function Outcome({ label, other, best, gap }) {
   );
 }
 
+function Nearby({ r, result }) {
+  const { qualifying, minimum, challengers, checked } = result;
+  const preferred = time(r.baselines.preferred.window);
+  return (
+    <section className="nearby" aria-labelledby="nearby-title">
+      <div className="row">
+        <h3 id="nearby-title">Nearby starts</h3>
+        <strong>
+          {qualifying.length} of {checked} beat {preferred}
+        </strong>
+      </div>
+      {qualifying.length > 0 ? (
+        <>
+          <p className="nearby-times">{startLabels(qualifying)}</p>
+          <small>
+            At least{" "}
+            <b>
+              {minimum.toLocaleString("en-GB", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 6,
+              })}{" "}
+              µg·h/m³
+            </b>{" "}
+            lower than {preferred} throughout this test.
+          </small>
+        </>
+      ) : (
+        <p>No checked start beats {preferred} for every change in this test.</p>
+      )}
+      {challengers.length > 0 && (
+        <small>
+          Could beat {time(r.best)} in this test — {startLabels(challengers)}
+        </small>
+      )}
+    </section>
+  );
+}
+
 export default function Sensitivity({ r, alternatives }) {
   const panel = useRef(null);
   const [bound, setBound] = useState(5);
   if (r.request.max_pm25 != null) return null;
+  const nearby = nearbyAnalysis(r, bound);
   const comparisons = alternatives.map(([label, other]) => ({
     label,
     other,
@@ -82,8 +121,8 @@ export default function Sensitivity({ r, alternatives }) {
           </button>
         </div>
         <p>
-          {r.location.name} · {r.request.duration} min · Comparing the{" "}
-          {time(r.best)} start with each alternative.
+          {r.location.name} · {r.request.duration} min · Recommended{" "}
+          {time(r.best)} IST
         </p>
         <div className="shift-control">
           <label className="row" htmlFor="shift">
@@ -109,18 +148,21 @@ export default function Sensitivity({ r, alternatives }) {
           </div>
         </div>
         <div aria-live="polite" aria-atomic="true">
+          {nearby && <Nearby r={r} result={nearby} />}
           {comparisons.map((item) => (
             <Outcome key={item.label} {...item} best={r.best} />
           ))}
         </div>
         <p className="assumption">
-          <b>What-if test only.</b> Each hour can move up or down within your
-          limit, down to zero. Both sessions use the same change for a shared
-          hour. Weather stays fixed.
+          <b>What-if test only.</b> Each hour can change within the limit, down
+          to zero. Shared hours change together. Weather and feasible times stay
+          fixed.
         </p>
         <small>
-          These are hypothetical changes. They carry no probability and leave
-          your recommendation unchanged.
+          {nearby &&
+            "Nearby means within 30 minutes for scheduling convenience. "}
+          These changes carry no probability and leave your recommendation
+          unchanged.
         </small>
       </dialog>
     </>

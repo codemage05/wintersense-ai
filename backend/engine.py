@@ -38,11 +38,14 @@ class Plan(BaseModel):
         return datetime.combine(self.date, time.fromisoformat(clock), IST)
 
 
-class Window(BaseModel):
+class ScoredStart(BaseModel):
     start: AwareDatetime
     end: AwareDatetime
-    mean_pm25: float
     proxy: float
+
+
+class Window(ScoredStart):
+    mean_pm25: float
     peak_wind: float
     peak_precip: float
     start_pm25: float
@@ -59,6 +62,9 @@ class Decision(BaseModel):
     reason: str | None = None
     best: Window | None = None
     alternatives: list[Window] = []
+    nearby: list[ScoredStart] | None = Field(
+        default=None, exclude_if=lambda v: v is None
+    )
     baselines: dict[str, Baseline] = {}
     counts: dict[str, int] = {}
     series: list[Hour] = []
@@ -173,4 +179,12 @@ def rank(plan: Plan, forecast: Forecast, now: datetime) -> Decision:
     if pref:
         reason, w = ("past", None) if pref < now else assess(plan, pref, rows)
         result.baselines["preferred"] = baseline(w, reason)
+        # Feasibility is fixed for this PM-only stress test. A ceiling could
+        # change feasibility, and a tied preference has no lead to preserve.
+        if plan.max_pm25 is None and w and w.proxy > best.proxy:
+            result.nearby = [
+                ScoredStart(start=x.start, end=x.end, proxy=x.proxy)
+                for x in feasible
+                if abs(x.start - best.start) <= timedelta(minutes=30)
+            ]
     return result

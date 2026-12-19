@@ -790,7 +790,9 @@ a {
   min-height: 32px;
 }
 dialog.sensitivity {
-  width: min(520px, 94%);
+  width: min(548px, 94%);
+  max-height: 94dvh;
+  overflow-y: auto;
   text-align: left;
 }
 .sensitivity p {
@@ -827,8 +829,36 @@ dialog.sensitivity {
   padding: 0;
   margin: 6px 0;
 }
+.nearby {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid #a2d1c9;
+  background: #f8fcfb;
+}
+.nearby .row {
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.nearby h3 {
+  margin: 0;
+  font-size: 15px;
+}
+.nearby strong,
+.nearby-times {
+  color: var(--teal);
+  font-weight: 800;
+}
+.nearby .nearby-times {
+  font-size: 16px;
+  word-spacing: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.nearby small {
+  margin-top: 5px;
+}
 .outcome {
-  padding: 16px 0;
+  padding: 12px 0;
   border-bottom: 1px solid var(--line);
 }
 .outcome .row {
@@ -867,6 +897,13 @@ dialog.sensitivity {
   }
   .sensitivity h2 {
     font-size: 17px;
+  }
+  .nearby {
+    padding: 12px;
+  }
+  .nearby .nearby-times {
+    font-size: 14px;
+    word-spacing: normal;
   }
 }
 .report-open {
