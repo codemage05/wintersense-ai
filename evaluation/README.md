@@ -42,6 +42,10 @@ On Pop!_OS with SAM CLI 1.175.0 and Docker Engine 29.1.3, the acceptance checks 
 
 This tests the HTTP integration, scheduling and abstention rules on recorded forecasts. The reference and planner share normalised input data. Agreement cannot tell us whether the regional forecast predicted actual air quality at a field, how much anyone inhaled or what deployed latency would be.
 
+### Audited checkout on the laptop · 19 December 2026
+
+The laptop terminal summary and the saved SAM panel at 11:30 IST both showed 96 matches, 61 recommendations and 35 abstentions for `7ff76db`. For 288 warm local requests, p50 was 27.775 ms and p95 was 35.062 ms. The local JSON remains outside Git. The later side-by-side request demonstration is separate from these timings.
+
 ### Interactive checks
 
 Click **Benchmark** beside the SAM indicator. The Vite server reads the saved local report each time. It checks its runtime label, case records, baseline summaries, decision counts, timestamp format, number of requests and latency ordering. It returns only aggregates. This is a consistency check on a local file, with no claim of independent attestation. A failed subsequent benchmark may leave an older valid file. Read the timestamp and use the terminal summary for the run being presented.

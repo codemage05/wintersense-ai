@@ -32,7 +32,7 @@ React calls a local HTTP API through Vite. AWS SAM CLI runs the packaged Python 
 
 A separate calculation matched all 96 scheduling cases on shared forecast inputs. Among 61 feasible cases, the planner scored lower than the earliest minimum-PM2.5 start in 20 and tied in 41. Of 35 abstentions, 24 tested a deliberately extreme ceiling. These checks establish neither forecast accuracy nor medical safety.
 
-I selected the scope and local AWS path, configured and ran the laptop integration and reviewed the results. OpenAI ChatGPT Work / Codex generated substantial portions of the implementation, tests, design and documentation. The reviewed Git history records Codex as author and committer. See the README and data notes for third-party credits, licences and transformations.
+I entered solo. I chose the scheduling scope and local AWS approach, configured Docker and SAM, ran the replay benchmark and matched a browser request to the Lambda invocation log. OpenAI ChatGPT Work and Codex generated substantial portions of the design, implementation, tests, UI and documentation and assisted with research and review. The first 30 commits through `7ff76db` record Codex as both author and committer. The repository lists third-party sources, licences and data transformations.
 
 ## Submission checklist
 

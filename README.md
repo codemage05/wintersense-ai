@@ -2,6 +2,8 @@
 
 **Find a lower-exposure time for a whole outdoor practice session.**
 
+Solo AWS Winter Hacks project by [Dudekula Riyaz](https://github.com/codemage05). [My role and AI assistance](#solo-participation-and-ai-assistance) · [MIT licence](LICENSE) · [Third-party credits](THIRD_PARTY.md)
+
 A college captain has one ground and needs 90 minutes of cricket practice between 06:00 and 18:00. WinterSense checks regional PM2.5, precipitation and wind forecasts for every overlapping hour. It ranks feasible starts, compares the preferred time and explains when no window qualifies.
 
 This is a timing-focused variation on [Winter Hacks’ Clear Air Window](https://www.wemakedevs.org/aws/winter). We use one regional forecast per city. We cannot compare grounds or report station freshness. WinterSense AI is the project name. The application uses deterministic scheduling on external model forecasts. It trains no model and calls no generative model in this demo.
@@ -22,7 +24,7 @@ Start with [the clean checkout steps](docs/SAM.md#clean-checkout-only) for first
 
 Use **Hyderabad**, **Compare Delhi** and **Strict limit** to reproduce the three decisions. No AWS account is required. The [project log](docs/PROJECT_STATE.md) records the Pop!_OS Docker run and separates it from the host-only development checks.
 
-**Earlier laptop run on 18 December 2026** · The React planner returned the expected New Delhi comparison through SAM. All 96 scheduling cases matched a second calculation on the same inputs. The planner beat the earliest minimum-PM2.5 start in 20 of 61 feasible cases and tied in 41. The mean reduction was 0.377 µg·h/m³, with a median of zero. Of 35 abstentions, 24 used a deliberately extreme ceiling. Across 288 warm loopback requests, median latency was 25.051 ms and p95 was 34.094 ms. [Evaluation and limits](evaluation/README.md).
+**Audited laptop run on 19 December 2026** · The React planner returned the expected New Delhi comparison through SAM. All 96 scheduling cases matched a second calculation on the same inputs. The planner beat the earliest minimum-PM2.5 start in 20 of 61 feasible cases and tied in 41. The mean reduction was 0.377 µg·h/m³, with a median of zero. Of 35 abstentions, 24 used a deliberately extreme ceiling. Across 288 warm loopback requests, median latency was 27.775 ms and p95 was 35.062 ms. [Evaluation and limits](evaluation/README.md).
 
 ### Explore the decision
 
@@ -69,11 +71,15 @@ The activity label records organiser intent. All activities use the same environ
 - [AWS review](docs/AWS.md) describes local DynamoDB, CloudFormation configuration and signed API access, runtime permissions, cost assumptions and cleanup.
 - [Project state](docs/PROJECT_STATE.md) and [demo checklist](docs/DEMO.md) support handoff.
 
-## Credits and disclosure
+## Solo participation and AI assistance
 
-Dudekula Riyaz is the solo participant. He chose the project and local AWS direction, configured the laptop environment, ran the SAM workflow and benchmark, and reviewed the UI and results. **All 29 commits in the review snapshot ending at `a442087` list Codex as both Git author and committer.** The subsequent pre-submission audit changes also use that identity. OpenAI ChatGPT Work / Codex generated substantial portions of the design, implementation, tests, UI and documentation and assisted with research and review. The Git history records the actual workspace identity.
+**Sole participant and maintainer** — Dudekula Riyaz ([@codemage05](https://github.com/codemage05)). Riyaz scoped the scheduling problem, chose local AWS SAM when cloud provisioning was blocked, configured Docker and SAM on Pop!_OS, ran the release benchmark and checked a React request against its Lambda invocation in the SAM log.
 
-Data adapted from Open-Meteo, Copernicus CAMS Global and GeoNames under CC BY 4.0. CAMS ENSEMBLE credited as required by Open-Meteo. See the [data notes](docs/DATA.md) for sources, changes and licence links. Direct dependencies include React and Vite (MIT), Lucide React (ISC and MIT), Manrope (SIL OFL), Pydantic (MIT), HTTPX (BSD), Boto3 and the cloud-only AWS CRT (Apache-2.0), pytest, Prettier and Ruff (MIT). Local builds use AWS SAM CLI (Apache-2.0). Testing also used Playwright, Chromium, cfn-lint and Amazon DynamoDB Local. Third-party tools remain subject to their own licences. No licence for redistribution of original project code has been selected yet.
+**AI tools** — OpenAI ChatGPT Work and Codex generated substantial portions of the design, implementation, UI, tests and documentation. They also assisted with research and review. All 30 commits through `7ff76db` record Codex as both Git author and committer. That identity records tool use. Riyaz entered the event alone.
+
+## Licence and data
+
+The [MIT licence](LICENSE) covers original project code. Forecasts, city data and third-party packages retain their own terms. Data adapted from Open-Meteo, Copernicus CAMS Global and GeoNames under CC BY 4.0. CAMS ENSEMBLE credited as requested by Open-Meteo. See [third-party credits](THIRD_PARTY.md) and [data provenance](docs/DATA.md).
 
 ## Rehearse with the actual Lambda package
 
