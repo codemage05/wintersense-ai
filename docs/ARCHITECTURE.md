@@ -61,6 +61,16 @@ For New Delhi at 15:00 versus 15:30 the hour from 15:30 to 16:30 cancels entirel
 
 Each comparison is independent. A positive margin against one baseline cannot prove that the chosen start stays globally optimal.
 
+## Nearby starts
+
+If the preferred session scores strictly higher, the ranker projects the same feasible list onto the 15-minute grid within 30 minutes of the best start, including the best start itself. Thirty minutes is a scheduling convenience. These slots may overlap. The existing disjoint backups and ranking remain unchanged.
+
+For every checked slot S the browser minimises the signed difference between the preferred score and S using the same shared-hour calculation. Only positive minima qualify. The displayed lower bound is the smallest of the qualifying minima. The list spells out the actual times so a gap stays visible. An empty list means no checked start has a strict advantage throughout the test. An invalid comparison suppresses the analysis. With a PM2.5 ceiling we skip this calculation because a perturbation could change feasibility.
+
+A separate check minimises S minus the nominal winner. A negative value means this challenger can beat the winner under an allowed change. Zero permits a tie. Different challengers may win in different scenarios. No claim about unchecked starts follows.
+
+For fixed feasibility, simply raising every concentration by the same amount adds that amount times the duration to every equal-length score. Optimising those upper scores would preserve their ranking. The comparison instead allows hours to differ within the hypothetical bound while applying each hour consistently to all sessions.
+
 ## Next engineering questions
 
 1. How often do later forecast runs change the recommendation? Retain successive, timestamped forecasts and measure start-time changes before considering a re-planning alert.

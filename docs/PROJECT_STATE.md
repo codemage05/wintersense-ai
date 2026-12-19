@@ -1,4 +1,4 @@
-# WinterSense AI • 18 December 2026
+# WinterSense AI • 19 December 2026
 
 > Read the latest entry first. Earlier deployment instructions and counts are historical. The current demo uses SAM locally. Cloud changes remain paused.
 
@@ -113,3 +113,12 @@ Work passed 156 Python tests and eight Node tests. Host Python and the packaged 
 Riyaz tested the audited release at `7ff76db` in a separate checkout. The SAM HTTP checks passed. The terminal summary and the report panel for the 11:30 IST run agreed on 96 matches, 61 recommendations and 35 abstentions. The 288 warm loopback calls measured 27.775 ms median and 35.062 ms p95. After the local server restarted, the Hyderabad click showed the same eight-character Lambda request prefix in React and the SAM log. This verifies a local request path. The earlier timing summaries describe different runs.
 
 The approved MIT terms for original code and separate data and package credits are recorded in [LICENSE](../LICENSE) and [THIRD_PARTY.md](../THIRD_PARTY.md). The README identifies Riyaz as the sole participant and describes the use of ChatGPT Work and Codex. Historical commit identities are preserved.
+
+
+## 19 December · Nearby-start release candidate
+
+The published fallback is `cab89d3`. The isolated feature branch is `feature/nearby-starts`. It uses existing feasible sessions, preserves rankings and backups, and adds only an optional response projection and local comparison. Cloud provisioning and inference remain paused.
+
+Work checks on the implementation passed 166 Python tests and 11 frontend tests, the React build, ZIP packaging, SAM validation, template lint, SAM build and three isolated host replays. All 96 prior decision responses matched the fallback after excluding timing, request IDs and the optional field. Host and ZIP HTTP benchmarks each matched 61 recommendations and 35 abstentions. The independent [nearby audit](../evaluation/README.md#nearby-start-audit) matched both paths. The packaged rehearsal passed the 34.5 duration change and invalid HTTP check. Browser checks covered 1440, 1024, 390 and 320 px widths, including a deliberately omitted intermediate slot.
+
+The Work environment lacks a Docker runtime. No new SAM container measurements are claimed here. Run the [SAM checks](SAM.md#nearby-start-verification) on the recording laptop, then verify the visible invocation ID and saved report timestamp. The old laptop timings belong only to the previous build. No participant observations have been assumed.

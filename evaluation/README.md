@@ -51,3 +51,11 @@ The laptop terminal summary and the saved SAM panel at 11:30 IST both showed 96 
 Click **Benchmark** beside the SAM indicator. The Vite server reads the saved local report each time. It checks its runtime label, case records, baseline summaries, decision counts, timestamp format, number of requests and latency ordering. It returns only aggregates. This is a consistency check on a local file, with no claim of independent attestation. A failed subsequent benchmark may leave an older valid file. Read the timestamp and use the terminal summary for the run being presented.
 
 Run `npm --prefix frontend test` to exercise the local report reader and the pairwise forecast test. The latter checks the Delhi replay, ties, zero floor, missing hours and inconsistent proxies. A separate quarter-hour calculation compares the analytic endpoints to every high/low combination for four synthetic hours across 294 pairs of sessions and four slider values. The 18,816 combinations are mathematical checks and do not increase the 96-case forecast benchmark.
+
+## Nearby start audit
+
+With Python 3.12 and Node installed, run `python -m evaluation.nearby` for host dispatch. Use `--package` against the running ZIP rehearsal or `--sam` against SAM local. These checks are separate from the timed benchmark. The HTTP versions make 96 replay calls plus two duration cases. They do not update the saved report.
+
+The Python reference enumerates feasible starts in quarter-hour cells, confirms the exact compact list and recomputes both sessions for every high/low combination of their distinct hourly samples. A shared sample takes one value in each scenario. Concentrations are floored at zero. Compare these extrema with the actual JS module at 0, 0.5, 1.75, 5.5 and 25 µg/m³. These checks reuse the same inputs. Only 46 cases are eligible for nearby comparison. The other 50 check suppression. At ±5.5, the 18 December Delhi replay has five qualifying starts with a minimum lead of 44.30 µg·h/m³. Hyderabad has none.
+
+The two additional calls test an unchanged 34.5 µg/m³ planning ceiling in Delhi. Only the duration changes. At 90 minutes, 0 of 43 starts fit. At 60 minutes, 1 of 45 fits. These examples do not change the original 96-case evaluation.

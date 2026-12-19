@@ -24,11 +24,13 @@ Start with [the clean checkout steps](docs/SAM.md#clean-checkout-only) for first
 
 Use **Hyderabad**, **Compare Delhi** and **Strict limit** to reproduce the three decisions. No AWS account is required. The [project log](docs/PROJECT_STATE.md) records the Pop!_OS Docker run and separates it from the host-only development checks.
 
-**Audited laptop run on 19 December 2026** · The React planner returned the expected New Delhi comparison through SAM. All 96 scheduling cases matched a second calculation on the same inputs. The planner beat the earliest minimum-PM2.5 start in 20 of 61 feasible cases and tied in 41. The mean reduction was 0.377 µg·h/m³, with a median of zero. Of 35 abstentions, 24 used a deliberately extreme ceiling. Across 288 warm loopback requests, median latency was 27.775 ms and p95 was 35.062 ms. [Evaluation and limits](evaluation/README.md).
+**Earlier laptop run on 19 December 2026 (7ff76db, before nearby starts)** · The React planner returned the expected New Delhi comparison through SAM. All 96 scheduling cases matched a second calculation on the same inputs. The planner beat the earliest minimum-PM2.5 start in 20 of 61 feasible cases and tied in 41. The mean reduction was 0.377 µg·h/m³, with a median of zero. Of 35 abstentions, 24 used a deliberately extreme ceiling. Across 288 warm loopback requests, median latency was 27.775 ms and p95 was 35.062 ms. [Evaluation and limits](evaluation/README.md).
 
 ### Explore the decision
 
 - Select **Compare Delhi → Test forecast changes**. Try ±1.75 and ±5.5 µg/m³. The 15:00 choice can trade places with 15:30 while retaining a large advantage over 07:00. These are hypothetical changes to hourly forecasts, with no probability attached.
+- At ±5.5, **Nearby starts** lists five actual times, including the recommendation. Even the smallest lead over 07:00 in this test is 44.30 µg·h/m³. The ranking within those five can change. [How the comparison works](docs/ARCHITECTURE.md#nearby-starts).
+- Still on Compare Delhi, set a planning ceiling of **34.5 µg/m³**. All 43 starts for 90 minutes fail. Change only the duration to 60 minutes. Exactly one start fits, 15:30. This example tests a constraint, without assigning medical meaning to the number.
 - Select **Benchmark** beside the SAM indicator to see the last matching local report. The timestamp, measurements and baseline counts come from your saved run. No login or hosted backend is needed.
 
 ## Python-only run on Pop!_OS
@@ -56,6 +58,7 @@ npm --prefix frontend test
 ruff check backend tests evaluation infrastructure sam-local
 python -m evaluation.benchmark
 python -m evaluation.replay_audit
+python -m evaluation.nearby
 git log --oneline
 ```
 
@@ -75,7 +78,7 @@ The activity label records organiser intent. All activities use the same environ
 
 **Sole participant and maintainer** — Dudekula Riyaz ([@codemage05](https://github.com/codemage05)). Riyaz scoped the scheduling problem, chose local AWS SAM when cloud provisioning was blocked, configured Docker and SAM on Pop!_OS, ran the release benchmark and checked a React request against its Lambda invocation in the SAM log.
 
-**AI tools** — OpenAI ChatGPT Work and Codex generated substantial portions of the design, implementation, UI, tests and documentation. They also assisted with research and review. All 30 commits through `7ff76db` record Codex as both Git author and committer. That identity records tool use. Riyaz entered the event alone.
+**AI tools** — OpenAI ChatGPT Work and Codex generated substantial portions of the design, implementation, UI, tests and documentation. They also assisted with research and review. All 31 commits through `cab89d3` record Codex as both Git author and committer. The nearby-start implementation, its automated checks and accompanying release documentation also used Codex. See the Git log for individual contributions. That identity records tool use. Riyaz entered the event alone.
 
 ## Licence and data
 

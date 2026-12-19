@@ -106,3 +106,15 @@ sam local invoke Planner --template .aws-sam/local-build/template.yaml --event .
 The local template has unauthenticated routes for loopback use. Never deploy or sync it. The separate [cloud design and restrictions](AWS.md) use `infrastructure/template.yaml`, IAM-authorised routes and the original billing checks.
 
 [AWS SAM validate](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-validate.html) · [Build](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-build.html) · [Invoke](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-local-invoke.html) · [Start API](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-local-start-api.html)
+
+## Nearby start verification
+
+Stop any previous SAM or Vite listener before switching checkouts. Run the clean checkout block once for the new directory. In Terminal 1 run `bash sam.sh start`, which includes both build and local invoke. In Terminal 2 run `bash sam.sh ui`. In Terminal 3 use the same project directory and run the following.
+
+```bash
+.venv/bin/python -m evaluation.nearby --sam && bash sam.sh benchmark
+```
+
+The first check calls only loopback port 3000. It requires SAM transport headers and checks the actual API data with Node and an independent reference. Expect 46 eligible, 50 suppressed, five bounds, and the Delhi 34.5 example. The second check remains the original 96-case benchmark with separate timings. Stop if either check fails. Click Compare Delhi again to get a fresh Lambda invocation. Verify the eight characters with Terminal 1 and check the new benchmark timestamp.
+
+For the fallback, stop both listeners and start them in the previously verified checkout. The original build supports the duration demonstration but has no nearby list. Never use a report from another checkout.
