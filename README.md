@@ -2,7 +2,7 @@
 
 **Find a lower-exposure time for a whole outdoor practice session.**
 
-Solo AWS Winter Hacks project by [Dudekula Riyaz](https://github.com/codemage05). [My role and AI assistance](#solo-participation-and-ai-assistance) · [MIT licence](LICENSE) · [Third-party credits](THIRD_PARTY.md)
+Solo AWS Winter Hacks project by [Riyaz Dudekula](https://github.com/codemage05). [My role and AI assistance](#solo-participation-and-ai-assistance) · [MIT licence](LICENSE) · [Third-party credits](THIRD_PARTY.md)
 
 [Watch the demo](https://youtu.be/vf7ZG2D2sSc) · [How I checked the Delhi decision](docs/ENGINEERING_DECISIONS.md) · [Benchmark and limits](evaluation/README.md)
 
@@ -84,7 +84,7 @@ The activity label records organiser intent. All activities use the same environ
 
 ## Solo participation and AI assistance
 
-**Sole participant and maintainer** — Dudekula Riyaz ([@codemage05](https://github.com/codemage05)). Riyaz scoped the scheduling problem, chose local AWS SAM when cloud provisioning was blocked, configured Docker and SAM on Pop!_OS, ran the release benchmark and checked a React request against its Lambda invocation in the SAM log.
+**Sole participant and maintainer** — Riyaz Dudekula ([@codemage05](https://github.com/codemage05)). Riyaz scoped the scheduling problem, chose local AWS SAM when cloud provisioning was blocked, configured Docker and SAM on Pop!_OS, ran the release benchmark and checked a React request against its Lambda invocation in the SAM log.
 
 **AI tools** — OpenAI ChatGPT Work and Codex generated substantial portions of the design, implementation, UI, tests and documentation. They also assisted with research and review. All 31 commits through `cab89d3` record Codex as both Git author and committer. The nearby-start implementation, its automated checks and accompanying release documentation also used Codex. See the Git log for individual contributions. That identity records tool use. Riyaz entered the event alone.
 
