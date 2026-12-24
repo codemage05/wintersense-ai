@@ -4,6 +4,12 @@
 
 Solo AWS Winter Hacks project by [Dudekula Riyaz](https://github.com/codemage05). [My role and AI assistance](#solo-participation-and-ai-assistance) · [MIT licence](LICENSE) · [Third-party credits](THIRD_PARTY.md)
 
+[Watch the demo](https://youtu.be/vf7ZG2D2sSc) · [How I checked the Delhi decision](docs/ENGINEERING_DECISIONS.md) · [Benchmark and limits](evaluation/README.md)
+
+**My contribution.** I scoped the scheduling problem, ran the planner locally with Docker and AWS SAM, and checked how forecast changes could reverse the ranking of nearby starts. The [decision record](docs/ENGINEERING_DECISIONS.md) walks through my calculations and the tests I ran. ChatGPT and Codex assisted substantially with implementation, tests and documentation.
+
+**One scheduling example.** In a saved Delhi forecast, a PM2.5 ceiling of 34.5 µg/m³ ruled out all 43 starts for a 90-minute session. Keeping the ceiling fixed and shortening practice to an hour left one option, 15:30–16:30 IST.
+
 A college captain has one ground and needs 90 minutes of cricket practice between 06:00 and 18:00. WinterSense checks regional PM2.5, precipitation and wind forecasts for every overlapping hour. It ranks feasible starts, compares the preferred time and explains when no window qualifies.
 
 This is a timing-focused variation on [Winter Hacks’ Clear Air Window](https://www.wemakedevs.org/aws/winter). We use one regional forecast per city. We cannot compare grounds or report station freshness. WinterSense AI is the project name. The application uses deterministic scheduling on external model forecasts. It trains no model and calls no generative model in this demo.
@@ -24,7 +30,7 @@ Start with [the clean checkout steps](docs/SAM.md#clean-checkout-only) for first
 
 Use **Hyderabad**, **Compare Delhi** and **Strict limit** to reproduce the three decisions. No AWS account is required. The [project log](docs/PROJECT_STATE.md) records the Pop!_OS Docker run and separates it from the host-only development checks.
 
-**SAM local on 19 December 2026, 18:52 IST** · All 96 scheduling cases matched a second calculation on the same inputs, with 61 recommendations and 35 abstentions. Of those abstentions, 24 used a deliberately extreme ceiling. Across 288 warm loopback HTTP requests, median latency was 27.034 ms and p95 was 38.614 ms. The planner beat the earliest minimum-PM2.5 start in 20 of 61 feasible cases and tied in 41. The mean reduction was 0.377 µg·h/m³, with a median of zero. [Evaluation and limits](evaluation/README.md).
+**SAM local on 19 December 2026, 18:52 IST** · All 96 scheduling cases matched a second calculation on the same inputs, with 61 recommendations and 35 abstentions. This checks the scheduling logic. Forecast accuracy and cloud performance were outside the evaluation. Of those abstentions, 24 used a deliberately extreme ceiling. Across 288 warm loopback HTTP requests, median latency was 27.034 ms and p95 was 38.614 ms. The planner beat the earliest minimum-PM2.5 start in 20 of 61 feasible cases and tied in 41. The mean reduction was 0.377 µg·h/m³, with a median of zero. [Evaluation and limits](evaluation/README.md).
 
 The separate nearby-start check matched the reference at five hypothetical bounds across 46 eligible and 50 suppressed cases. [Engineering decisions and test authorship](docs/ENGINEERING_DECISIONS.md).
 
